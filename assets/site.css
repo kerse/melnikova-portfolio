@@ -160,9 +160,10 @@ p,
   display: flex;
   align-items: end;
   justify-content: space-between;
-  border-bottom: 1.5px solid;
+  border-bottom: 1px solid #c9cacc;
 }
 .bio {
+  z-index: 1;
   width: 55.6%;
   padding: 2.7cqw 0 4cqw;
 }
@@ -178,8 +179,9 @@ p,
   margin-top: 2.25cqw;
 }
 .portrait {
-  width: 43.25%;
-  aspect-ratio: 1.05;
+  width: 46%;
+  aspect-ratio: 0.97;
+  margin: -6.3cqw 0 0 -3cqw;
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
@@ -189,9 +191,9 @@ p,
 }
 .portrait img {
   position: absolute;
-  left: -12%;
+  right: -8.5cqw;
   top: -7%;
-  width: 121%;
+  width: 62.8cqw;
   max-width: none;
   /* Match the paper white of the studio backdrop to the page. */
   filter: brightness(1.016);
@@ -218,6 +220,7 @@ p,
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr auto 1fr;
   gap: 1.8cqw;
 }
 .project,
@@ -327,9 +330,6 @@ p,
 }
 .butter .pic :is(img, video):first-child {
   transform: rotate(-5deg) translateY(3%);
-}
-.project.sky {
-  min-height: 26cqw;
 }
 .project.sky .pic {
   padding-top: 3.4cqw;
@@ -628,7 +628,10 @@ dialog button:hover {
     width: 56.5%;
   }
   .portrait {
-    width: 42%;
+    width: 45%;
+  }
+  .portrait img {
+    width: 61cqw;
   }
   .bio h1 {
     font-size: 11.6cqw;
@@ -686,8 +689,14 @@ dialog button:hover {
     line-height: 1.42;
   }
   .portrait {
-    width: min(78%, 330px);
+    width: min(93.6%, 396px);
+    aspect-ratio: 1.26;
     margin: 4cqw auto 0;
+  }
+  .portrait img {
+    width: 121%;
+    right: -9%;
+    top: -11%;
   }
   #work h2,
   .experience h2 {
@@ -696,6 +705,7 @@ dialog button:hover {
   }
   .grid {
     grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
     gap: 4.3cqw;
   }
   .grid .project {
