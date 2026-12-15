@@ -1,0 +1,19 @@
+# Ekaterina Melnikova
+
+[Visit the portfolio](https://kerse.github.io/melnikova-portfolio/)
+
+A static product design portfolio with four case studies and an about page. HTML, CSS and JavaScript are served directly from the root of the main branch on GitHub Pages. No build or account credentials are required.
+
+## Local preview
+
+Run `python -m http.server 8000` from this folder and open [localhost](http://localhost:8000).
+
+## Files
+
+- Each HTML file is a complete page. The project cards in `index.html` and the next-project links connect the case studies.
+- `assets/site.css` defines the responsive layout. The home page presents the original portrait in monochrome using a browser filter. The full color photograph is on the about page.
+- `assets/site.js` provides keyboard-accessible image previews and pauses other demos when a recording starts.
+- `assets/images` and `assets/videos` contain the portfolio artwork, demonstration clips and stills from those clips. The videos have no audio track.
+- Manrope and Newsreader are hosted locally with their SIL Open Font Licenses in `assets/fonts`.
+
+The portfolio content and artwork are presented for review. Product names and marks belong to their respective owners.

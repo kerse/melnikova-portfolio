@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Resident notifications — Ekaterina Melnikova</title>
+    <meta
+      name="description"
+      content="When a pipe bursts, property managers can alert just the residents affected."
+    />
+    <meta name="theme-color" content="#fcf8f2" />
+    <meta property="og:title" content="Resident notifications — Ekaterina Melnikova" />
+    <meta
+      property="og:description"
+      content="When a pipe bursts, property managers can alert just the residents affected."
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body class="notifications">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand blue" href="index.html" aria-label="Ekaterina Melnikova, home">Product Designer</a>
+      <nav aria-label="Main">
+        <a href="index.html#work">Work</a>
+        <a href="about.html">About</a>
+        <a class="link" href="Ekaterina-Melnikova-CV.pdf">
+          CV
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M4 20 20 4M5 4h15v15" />
+          </svg>
+        </a>
+        <a class="blue link" href="mailto:domofeel@gmail.com">
+          Get in touch
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M4 20 20 4M5 4h15v15" />
+          </svg>
+        </a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="study sage">
+        <a class="back" href="index.html#work">← All work</a>
+        <div class="lead">
+          <h1>Resident notifications</h1>
+          <p>
+            I designed a way for property managers to send announcements, payment reminders and surveys
+            straight to residents’ phones. The hardest part was deciding who should receive each message.
+          </p>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt>Project</dt>
+            <dd>Mykuca · Web · 2024</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>Product designer, from research through rollout</dd>
+          </div>
+          <div>
+            <dt>Payment reminder workflow</dt>
+            <dd>90–120 minutes → 12 minutes</dd>
+          </div>
+        </dl>
+        <nav class="jump" aria-label="Case study sections">
+          <a href="#recipients">Choosing recipients</a>
+          <a href="#testing">Testing</a>
+          <a href="#surveys">Surveys</a>
+          <a href="#impact">Results</a>
+        </nav>
+        <figure>
+          <div class="stage desktop">
+            <video
+              aria-label="Choosing apartments and reviewing recipients"
+              controls
+              playsinline
+              muted
+              preload="none"
+              width="1420"
+              height="1040"
+              poster="assets/images/accommodation-settings.webp"
+              src="assets/videos/accommodation-settings.mp4"
+            >
+              <a href="assets/videos/accommodation-settings.mp4">
+                Watch Choosing apartments and reviewing recipients
+              </a>
+            </video>
+          </div>
+          <figcaption>
+            Select apartments across buildings and check the recipient list before sending.
+          </figcaption>
+        </figure>
+        <section id="recipients" class="chapter">
+          <div class="column">
+            <h2>A burst pipe changes who needs to know</h2>
+            <div>
+              <p>
+                A power outage might affect an entire entrance. A burst pipe can affect a vertical stack of
+                apartments on different floors. Sending everyone the same alert can leave residents wondering
+                whether their home is affected.
+              </p>
+              <p>
+                I worked with engineers to understand how the database connected each apartment to its
+                entrance and water riser. That gave us useful shortcuts. An administrator could select a whole
+                entrance, all the apartments on a riser, or individual units.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section id="testing" class="chapter">
+          <div class="column">
+            <h2>One list across many buildings</h2>
+            <div>
+              <p>
+                I tested the prototype for distributing messages across buildings with three administrators.
+                For the more detailed apartment selector, I tested with four. A complication was that a
+                parking space, a storage room and an apartment could all have the same number.
+              </p>
+              <p>
+                I separated the unit types into tabs. The Chosen panel keeps selected addresses visible while
+                the administrator moves between buildings. They can remove a unit from the panel or deselect
+                it in the grid.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a
+                class="zoom"
+                href="assets/images/accommodation-settings.webp"
+                aria-label="Enlarge image — Apartments grouped by entrance with two addresses in the Chosen panel"
+              >
+                <img
+                  src="assets/images/accommodation-settings.webp"
+                  alt="Apartments grouped by entrance with two addresses in the Chosen panel"
+                  width="1420"
+                  height="1040"
+                  class=""
+                  loading="lazy"
+                />
+              </a>
+            </div>
+            <figcaption>
+              The selected units stay grouped by address. Open the image for a closer look.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="surveys" class="chapter">
+          <div class="column">
+            <h2>From paper forms to in-app surveys</h2>
+            <div>
+              <p>
+                Administrators used to print questionnaires, deliver them, collect the answers and calculate
+                the results. For service checks, they would work through a list of about a hundred phone
+                numbers.
+              </p>
+              <p>
+                I used Google Forms as a reference when discussing the scope with developers. We agreed on
+                single choice, multiple choice and free text, including a write-in option alongside a list. I
+                also proposed drafts and scheduled start and end times.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage desktop">
+              <video
+                aria-label="Creating a resident survey in the admin console"
+                controls
+                playsinline
+                muted
+                preload="none"
+                width="1420"
+                height="1050"
+                poster="assets/images/polling.webp"
+                src="assets/videos/polling.mp4"
+              >
+                <a href="assets/videos/polling.mp4">Watch Creating a resident survey in the admin console</a>
+              </video>
+            </div>
+            <figcaption>Building a survey and selecting who receives it in the mobile app.</figcaption>
+          </figure>
+        </section>
+        <section id="impact" class="chapter">
+          <div class="column">
+            <h2>What changed after launch</h2>
+            <div>
+              <p>
+                Within the first month, the time administrators spent notifying residents about unpaid bills
+                fell from 90–120 minutes to 12. Instead of calling people one by one, they could publish one
+                reminder to a selected group.
+              </p>
+              <p>
+                Over eight months, the team reported an 8% drop in call center workload and a 26% increase in
+                resident satisfaction (CSAT). Digital surveys saved roughly eight hours of staff time per
+                survey.
+              </p>
+              <p>
+                The recipient selector also became a shared pattern. Other parts of the admin console could
+                reuse the same way of selecting buildings and units.
+              </p>
+            </div>
+          </div>
+        </section>
+      </article>
+      <a href="wall-tablet.html" class="more lilac">
+        <span>Next case study</span>
+        <strong>
+          Smart home tablet
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M4 20 20 4M5 4h15v15" />
+          </svg>
+        </strong>
+      </a>
+    </main>
+    <footer>
+      <a class="mail blue link" href="mailto:domofeel@gmail.com">
+        domofeel@gmail.com
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M4 20 20 4M5 4h15v15" />
+        </svg>
+      </a>
+      <span>Novi Sad, Serbia</span>
+      <a class="link" href="https://www.linkedin.com/in/kate-mel-71645a23a/">
+        LinkedIn
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M4 20 20 4M5 4h15v15" />
+        </svg>
+      </a>
+      <a class="link" href="Ekaterina-Melnikova-CV.pdf">
+        CV
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path d="M4 20 20 4M5 4h15v15" />
+        </svg>
+      </a>
+    </footer>
+  </body>
+</html>
