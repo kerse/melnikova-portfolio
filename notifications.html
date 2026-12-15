@@ -6,38 +6,34 @@
     <title>Resident notifications — Ekaterina Melnikova</title>
     <meta
       name="description"
-      content="When a pipe bursts, property managers can alert just the residents affected."
+      content="Payment reminders took 12 minutes instead of 90–120. For a burst pipe, staff could alert just the homes affected."
     />
     <meta name="theme-color" content="#fcf8f2" />
     <meta property="og:title" content="Resident notifications — Ekaterina Melnikova" />
     <meta
       property="og:description"
-      content="When a pipe bursts, property managers can alert just the residents affected."
+      content="Payment reminders took 12 minutes instead of 90–120. For a burst pipe, staff could alert just the homes affected."
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css" />
-    <script src="assets/site.js" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=3" />
+    <script src="assets/site.js?v=3" defer></script>
   </head>
   <body class="notifications">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a class="brand blue" href="index.html" aria-label="Ekaterina Melnikova, home">Product Designer</a>
       <nav aria-label="Main">
-        <a href="index.html#work">Work</a>
-        <a href="about.html">About</a>
-        <a class="link" href="Ekaterina-Melnikova-CV.pdf">
-          CV
+        <a href="index.html#work">Work</a><a href="about.html">About</a
+        ><a class="link" href="Ekaterina-Melnikova-CV.pdf"
+          >CV
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </a>
-        <a class="blue link" href="mailto:domofeel@gmail.com">
-          Get in touch
+            <path d="M4 20 20 4M5 4h15v15" /></svg></a
+        ><a class="blue link" href="mailto:domofeel@gmail.com"
+          >Get in touch
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </a>
+            <path d="M4 20 20 4M5 4h15v15" /></svg
+        ></a>
       </nav>
     </header>
     <main id="main">
@@ -46,8 +42,9 @@
         <div class="lead">
           <h1>Resident notifications</h1>
           <p>
-            I designed a way for property managers to send announcements, payment reminders and surveys
-            straight to residents’ phones. The hardest part was deciding who should receive each message.
+            I designed a publishing tool for property managers. It replaced monthly calls about overdue bills,
+            let staff warn just the homes affected by a burst pipe, and brought paper surveys into the
+            residents’ app.
           </p>
         </div>
         <dl class="facts">
@@ -57,71 +54,244 @@
           </div>
           <div>
             <dt>My role</dt>
-            <dd>Product designer, from research through rollout</dd>
+            <dd>Product designer, from discovery through rollout</dd>
           </div>
           <div>
-            <dt>Payment reminder workflow</dt>
+            <dt>Time spent sending payment reminders</dt>
             <dd>90–120 minutes → 12 minutes</dd>
           </div>
         </dl>
-        <nav class="jump" aria-label="Case study sections">
-          <a href="#recipients">Choosing recipients</a>
-          <a href="#testing">Testing</a>
-          <a href="#surveys">Surveys</a>
-          <a href="#impact">Results</a>
+        <nav class="jump" id="contents" aria-label="Case study sections">
+          <a href="#discovery">Discovery</a><a href="#goals">Hypotheses</a
+          ><a href="#surveys">Survey builder</a><a href="#testing">Testing</a
+          ><a href="#recipients">Choosing apartments</a><a href="#impact">Results</a>
         </nav>
         <figure>
           <div class="stage desktop">
             <video
-              aria-label="Choosing apartments and reviewing recipients"
+              aria-label="Reviewing selected apartments across two buildings before sending an update."
               controls
               playsinline
               muted
+              loop
               preload="none"
               width="1420"
               height="1040"
               poster="assets/images/accommodation-settings.webp"
               src="assets/videos/accommodation-settings.mp4"
             >
-              <a href="assets/videos/accommodation-settings.mp4">
-                Watch Choosing apartments and reviewing recipients
-              </a>
+              <a href="assets/videos/accommodation-settings.mp4"
+                >Play video — Reviewing selected apartments across two buildings before sending an update.</a
+              >
             </video>
           </div>
           <figcaption>
-            Select apartments across buildings and check the recipient list before sending.
+            Reviewing selected apartments across two buildings before sending an update.
           </figcaption>
         </figure>
-        <section id="recipients" class="chapter">
+        <section id="context" class="chapter">
           <div class="column">
-            <h2>A burst pipe changes who needs to know</h2>
+            <h2>One channel for a whole estate</h2>
             <div>
               <p>
-                A power outage might affect an entire entrance. A burst pipe can affect a vertical stack of
-                apartments on different floors. Sending everyone the same alert can leave residents wondering
-                whether their home is affected.
+                Mykuca is the property management platform at Zhelezno, a real estate developer. Zhelezno
+                reported that the platform served over 40,000 residents across 540,000 m² of real estate.
+                Residents already used the app to pay bills, book services and manage devices. Property
+                managers worked in a separate web console.
               </p>
               <p>
-                I worked with engineers to understand how the database connected each apartment to its
-                entrance and water riser. That gave us useful shortcuts. An administrator could select a whole
-                entrance, all the apartments on a riser, or individual units.
+                I worked with the product owner, stakeholders and administrators to understand why so much
+                communication still happened by phone and on paper. The business wanted to reach residents
+                sooner, bring communication into a channel it controlled and cut the volume of calls during
+                outages.
+              </p>
+              <p>
+                I compared existing tools, mapped how administrators worked and turned those findings into
+                hypotheses, flows and wireframes. I tested clickable prototypes with administrators, worked
+                through implementation with engineers and followed the results after launch.
               </p>
             </div>
           </div>
         </section>
-        <section id="testing" class="chapter">
+        <div class="phase">
+          <img loading="lazy" alt="" width="960" height="640" src="assets/images/phase-1.webp" />
+          <div>
+            <h2>Discover</h2>
+            <p>What were staff actually doing each time they needed to reach a resident?</p>
+          </div>
+        </div>
+        <section id="discovery" class="chapter">
           <div class="column">
-            <h2>One list across many buildings</h2>
+            <h2>Five jobs behind one request</h2>
             <div>
               <p>
-                I tested the prototype for distributing messages across buildings with three administrators.
-                For the more detailed apartment selector, I tested with four. A complication was that a
-                parking space, a storage room and an apartment could all have the same number.
+                “Send a notification” could mean contacting a single driver right now or collecting hundreds
+                of answers over several days. I separated those jobs before deciding which controls the
+                publishing tool needed.
+              </p>
+            </div>
+          </div>
+          <div class="notes">
+            <div>
+              <h3>Monthly payment reminders</h3>
+              <p>
+                Administrators called residents with unpaid bills across several buildings and cities. A round
+                of calls took 90–120 minutes, and some people still couldn’t be reached.
+              </p>
+            </div>
+            <div>
+              <h3>An emergency shutdown</h3>
+              <p>
+                When a pipe burst, staff might have to shut off the water before repairs began. Residents who
+                didn’t know what had happened called the office at the same time.
+              </p>
+            </div>
+            <div>
+              <h3>A vote in one building</h3>
+              <p>
+                To elect a council chair, staff printed questionnaires, distributed them, collected the
+                responses and counted votes by hand. A single round could take several working days.
+              </p>
+            </div>
+            <div>
+              <h3>Monthly service checks</h3>
+              <p>
+                Staff worked through a list of about 100 phone numbers. Many calls went unanswered. People who
+                did pick up could find repeated calls intrusive.
+              </p>
+            </div>
+            <div>
+              <h3>One car in the way</h3>
+              <p>
+                A parked car could hold up a snow removal crew for hours. If the owner missed a call, staff
+                needed another way to contact just that person.
+              </p>
+            </div>
+          </div>
+        </section>
+        <div class="phase">
+          <img loading="lazy" alt="" width="960" height="640" src="assets/images/phase-2.webp" />
+          <div>
+            <h2>Define</h2>
+            <p>Which parts of this work could move into the app, and how would we know it helped?</p>
+          </div>
+        </div>
+        <section id="goals" class="chapter">
+          <div class="column">
+            <h2>Two ideas to test</h2>
+            <div>
+              <p>
+                One idea changed how staff gathered answers. The other changed how they selected an audience.
+                Both relied on residents already having a way to receive messages in Mykuca.
               </p>
               <p>
-                I separated the unit types into tabs. The Chosen panel keeps selected addresses visible while
-                the administrator moves between buildings. They can remove a unit from the panel or deselect
-                it in the grid.
+                I set out the expected effects separately. These were estimates for planning, so the figures
+                below describe what I hoped would change before we built the feature.
+              </p>
+            </div>
+          </div>
+          <div class="notes">
+            <div>
+              <h3>Replacing phone calls</h3>
+              <p>
+                I wanted to find out how much time staff could save by sending one reminder to a group and
+                collecting service feedback through the app. We could compare the time spent on each task
+                against the monthly round of calls.
+              </p>
+            </div>
+            <div>
+              <h3>Moving surveys into the app</h3>
+              <p>
+                I expected to save eight staff hours per survey and projected a 12% improvement in
+                satisfaction if people could answer on their phones.
+              </p>
+            </div>
+            <div>
+              <h3>Targeting emergency updates</h3>
+              <p>
+                I estimated a 14% reduction in call center workload and 40% fewer call-outs if staff could
+                share repair times with affected households.
+              </p>
+            </div>
+            <div>
+              <h3>Reaching one household</h3>
+              <p>
+                For urgent work such as clearing a yard, I estimated a 5% improvement in turnaround. For
+                timely, relevant updates overall, my initial satisfaction target was a 30% increase.
+              </p>
+            </div>
+          </div>
+        </section>
+        <div class="phase">
+          <img loading="lazy" alt="" width="960" height="640" src="assets/images/phase-3.webp" />
+          <div>
+            <h2>Develop</h2>
+            <p>
+              How do you make a form flexible enough for a vote and an audience precise enough for a single
+              apartment?
+            </p>
+          </div>
+        </div>
+        <section id="surveys" class="chapter">
+          <div class="column">
+            <h2>Building a survey from scratch</h2>
+            <div>
+              <p>
+                I used Google Forms to show the developers the kinds of questions administrators needed. We
+                reviewed my wireframes together and agreed on five response formats. A resident could pick one
+                option, pick several or write an answer. Both kinds of lists could also include a write-in
+                option.
+              </p>
+              <p>
+                I proposed letting staff save a draft and set two times for the publication. The first
+                determined when the survey appeared in the app. The second determined when it disappeared, so
+                a vote could close without someone having to take it down manually.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage desktop">
+              <video
+                aria-label="Adding multiple-choice, free-text and single-choice questions to a resident survey."
+                controls
+                playsinline
+                muted
+                loop
+                preload="none"
+                width="1420"
+                height="1050"
+                poster="assets/images/polling.webp"
+                src="assets/videos/polling.mp4"
+              >
+                <a href="assets/videos/polling.mp4"
+                  >Play video — Adding multiple-choice, free-text and single-choice questions to a resident
+                  survey.</a
+                >
+              </video>
+            </div>
+            <figcaption>
+              Adding multiple-choice, free-text and single-choice questions to a resident survey.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="testing" class="chapter">
+          <div class="column">
+            <h2>From a whole city to one entrance</h2>
+            <div>
+              <p>
+                An administrator might want to send one announcement to every resident, to several residential
+                complexes in different cities, or to a handful of buildings across those complexes. I drew the
+                selection flow and tested a clickable prototype with three administrators.
+              </p>
+              <p>
+                I revised the flow and walked developers through it. The existing backend could already
+                represent these combinations. That let me finish the screens and write the interaction
+                specification without waiting for a new address model.
+              </p>
+              <p>
+                Selecting individual units raised another problem. The same number could refer to an
+                apartment, a storage room, a parking space or a commercial unit. I put each type on its own
+                tab and tested this more detailed prototype with four administrators.
               </p>
             </div>
           </div>
@@ -130,110 +300,166 @@
               <a
                 class="zoom"
                 href="assets/images/accommodation-settings.webp"
-                aria-label="Enlarge image — Apartments grouped by entrance with two addresses in the Chosen panel"
-              >
-                <img
+                aria-label="Enlarge image — Selected units grouped by address beside the apartment grid"
+                ><img
                   src="assets/images/accommodation-settings.webp"
-                  alt="Apartments grouped by entrance with two addresses in the Chosen panel"
+                  alt="Selected units grouped by address beside the apartment grid"
                   width="1420"
                   height="1040"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
             </div>
             <figcaption>
-              The selected units stay grouped by address. Open the image for a closer look.
+              A separate Chosen panel keeps addresses visible while the administrator moves between buildings.
             </figcaption>
           </figure>
         </section>
-        <section id="surveys" class="chapter">
+        <section id="recipients" class="chapter">
           <div class="column">
-            <h2>From paper forms to in-app surveys</h2>
+            <h2>A burst pipe changes who needs to know</h2>
             <div>
               <p>
-                Administrators used to print questionnaires, deliver them, collect the answers and calculate
-                the results. For service checks, they would work through a list of about a hundred phone
-                numbers.
+                A power outage might affect one entrance. A burst pipe might affect a vertical stack of
+                apartments on different floors. I sat down with engineers to understand how the database
+                connected each unit to its entrance and water riser. Those relationships became shortcuts in
+                the interface.
               </p>
               <p>
-                I used Google Forms as a reference when discussing the scope with developers. We agreed on
-                single choice, multiple choice and free text, including a write-in option alongside a list. I
-                also proposed drafts and scheduled start and end times.
+                Staff can select a building, an entrance, every apartment on a riser, or individual units.
+                They can also select all units of one type, such as storage rooms. I kept the combined
+                audience visible while they moved between addresses.
               </p>
             </div>
           </div>
           <figure>
             <div class="stage desktop">
               <video
-                aria-label="Creating a resident survey in the admin console"
+                aria-label="Removing a selected apartment from the grid or the Chosen panel."
                 controls
                 playsinline
                 muted
+                loop
                 preload="none"
                 width="1420"
-                height="1050"
-                poster="assets/images/polling.webp"
-                src="assets/videos/polling.mp4"
+                height="1040"
+                poster="assets/images/accommodation-settings.webp"
+                src="assets/videos/accommodation-settings.mp4"
               >
-                <a href="assets/videos/polling.mp4">Watch Creating a resident survey in the admin console</a>
+                <a href="assets/videos/accommodation-settings.mp4"
+                  >Play video — Removing a selected apartment from the grid or the Chosen panel.</a
+                >
               </video>
             </div>
-            <figcaption>Building a survey and selecting who receives it in the mobile app.</figcaption>
+            <figcaption>Removing a selected apartment from the grid or the Chosen panel.</figcaption>
           </figure>
+          <div class="follow">
+            <h3>Correcting a list before sending</h3>
+            <p>
+              Clicking an address in Chosen returns the administrator to that building. Clicking the cross
+              next to a unit or selecting it again in the grid removes it. Clear all starts over. I documented
+              these interactions for development after reviewing the prototype with the team.
+            </p>
+          </div>
         </section>
+        <div class="phase">
+          <img loading="lazy" alt="" width="960" height="640" src="assets/images/phase-4.webp" />
+          <div>
+            <h2>Deliver</h2>
+            <p>What changed once administrators could use the new publishing tools?</p>
+          </div>
+        </div>
         <section id="impact" class="chapter">
           <div class="column">
-            <h2>What changed after launch</h2>
+            <h2>From a round of calls to one reminder</h2>
             <div>
               <p>
-                Within the first month, the time administrators spent notifying residents about unpaid bills
-                fell from 90–120 minutes to 12. Instead of calling people one by one, they could publish one
-                reminder to a selected group.
+                Within the first month, an administrator could prepare and send a payment reminder to a
+                selected group in 12 minutes. The previous round of individual calls took 90–120 minutes. That
+                comparison covers staff time spent on reminders. Delivery and opening times were outside that
+                measurement.
               </p>
               <p>
-                Over eight months, the team reported an 8% drop in call center workload and a 26% increase in
-                resident satisfaction (CSAT). Digital surveys saved roughly eight hours of staff time per
-                survey.
+                After launch we gathered administrator feedback and followed the team’s operational metrics.
+                Several things changed together, including the channel, targeting and survey tools. The
+                figures below reflect the wider rollout.
               </p>
+            </div>
+          </div>
+          <div class="notes">
+            <div>
+              <h3>8% less call center work</h3>
               <p>
-                The recipient selector also became a shared pattern. Other parts of the admin console could
-                reuse the same way of selecting buildings and units.
+                Over eight months the team reported an 8% decrease in call center workload and a 15% reduction
+                in call-outs. Staff could tell affected residents about an outage and the expected repair time
+                in one message.
+              </p>
+            </div>
+            <div>
+              <h3>26% higher resident CSAT</h3>
+              <p>
+                The team reported a 26% increase in resident satisfaction over the same eight months. I can’t
+                isolate the effect of the apartment selector on this figure.
+              </p>
+            </div>
+            <div>
+              <h3>Three hours a month</h3>
+              <p>
+                The reported monthly saving per administrator on service feedback was about three hours once
+                the team could collect responses in the app.
+              </p>
+            </div>
+            <div>
+              <h3>Eight hours per survey</h3>
+              <p>
+                Staff no longer had to distribute paper forms, collect them and calculate results by hand. The
+                estimated saving was eight working hours for each survey.
               </p>
             </div>
           </div>
         </section>
+        <section id="lessons" class="chapter">
+          <div class="column">
+            <h2>What stayed useful</h2>
+            <div>
+              <p>
+                The selection pattern went on to be used in other parts of the admin console. The detail I’d
+                take into another project is the water riser. I could have designed a neat address picker and
+                still made someone select a dozen apartments by hand.
+              </p>
+              <p>
+                Talking to administrators gave me the situation. Talking to engineers showed me which
+                relationships the product already understood. Bringing those conversations together early gave
+                us a practical way to select the right homes.
+              </p>
+            </div>
+          </div>
+        </section>
+        <a class="up" href="#contents" aria-label="Back to case sections" title="Case sections">↑</a>
       </article>
-      <a href="wall-tablet.html" class="more lilac">
-        <span>Next case study</span>
-        <strong>
-          Smart home tablet
+      <a href="wall-tablet.html" class="more lilac"
+        ><span>Next case study</span
+        ><strong
+          >Smart home tablet
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </strong>
-      </a>
+            <path d="M4 20 20 4M5 4h15v15" /></svg></strong
+      ></a>
     </main>
     <footer>
-      <a class="mail blue link" href="mailto:domofeel@gmail.com">
-        domofeel@gmail.com
+      <a class="mail blue link" href="mailto:domofeel@gmail.com"
+        >domofeel@gmail.com
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
-      <span>Novi Sad, Serbia</span>
-      <a class="link" href="https://www.linkedin.com/in/kate-mel-71645a23a/">
-        LinkedIn
+          <path d="M4 20 20 4M5 4h15v15" /></svg></a
+      ><span>Novi Sad, Serbia</span
+      ><a class="link" href="https://www.linkedin.com/in/kate-mel-71645a23a/"
+        >LinkedIn
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
-      <a class="link" href="Ekaterina-Melnikova-CV.pdf">
-        CV
+          <path d="M4 20 20 4M5 4h15v15" /></svg></a
+      ><a class="link" href="Ekaterina-Melnikova-CV.pdf"
+        >CV
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
+          <path d="M4 20 20 4M5 4h15v15" /></svg
+      ></a>
     </footer>
   </body>
 </html>

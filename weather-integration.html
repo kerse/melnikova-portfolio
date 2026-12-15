@@ -3,48 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Weather in Yandex Maps — Ekaterina Melnikova</title>
+    <title>Weather in Yandex&nbsp;Maps — Ekaterina Melnikova</title>
     <meta
       name="description"
       content="I tested how drivers could compare forecasts along a route before choosing when to leave."
     />
     <meta name="theme-color" content="#fcf8f2" />
-    <meta property="og:title" content="Weather in Yandex Maps — Ekaterina Melnikova" />
+    <meta property="og:title" content="Weather in Yandex&nbsp;Maps — Ekaterina Melnikova" />
     <meta
       property="og:description"
       content="I tested how drivers could compare forecasts along a route before choosing when to leave."
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css" />
-    <script src="assets/site.js" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=3" />
+    <script src="assets/site.js?v=3" defer></script>
   </head>
   <body class="weather-integration">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a class="brand blue" href="index.html" aria-label="Ekaterina Melnikova, home">Product Designer</a>
       <nav aria-label="Main">
-        <a href="index.html#work">Work</a>
-        <a href="about.html">About</a>
-        <a class="link" href="Ekaterina-Melnikova-CV.pdf">
-          CV
+        <a href="index.html#work">Work</a><a href="about.html">About</a
+        ><a class="link" href="Ekaterina-Melnikova-CV.pdf"
+          >CV
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </a>
-        <a class="blue link" href="mailto:domofeel@gmail.com">
-          Get in touch
+            <path d="M4 20 20 4M5 4h15v15" /></svg></a
+        ><a class="blue link" href="mailto:domofeel@gmail.com"
+          >Get in touch
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </a>
+            <path d="M4 20 20 4M5 4h15v15" /></svg
+        ></a>
       </nav>
     </header>
     <main id="main">
       <article class="study sky">
         <a class="back" href="index.html#work">← All work</a>
         <div class="lead">
-          <h1>Weather in Yandex Maps</h1>
+          <h1>Weather in Yandex&nbsp;Maps</h1>
           <p>
             How could people see what the weather would be like along a route, at the time they would actually
             get there? I explored that question as an external product designer on a research project for
@@ -65,228 +61,102 @@
             <dd>Research, tested prototypes and handoff</dd>
           </div>
         </dl>
-        <nav class="jump" aria-label="Case study sections">
-          <a href="#research">Research</a>
-          <a href="#timing">Route planning</a>
-          <a href="#testing">Usability testing</a>
-          <a href="#handoff">Handoff</a>
+        <nav class="jump" id="contents" aria-label="Case study sections">
+          <a href="#research">Research</a><a href="#journeys">Journeys</a><a href="#hypotheses">Hypotheses</a
+          ><a href="#timing">Wireframes</a><a href="#testing">Usability testing</a
+          ><a href="#final">Final prototypes</a><a href="#handoff">Handoff</a>
         </nav>
         <figure>
-          <div class="stage phones">
+          <div class="stage phones reels">
             <video
-              aria-label="Changing the route departure time"
+              aria-label="Exploring the hourly weather layer"
               controls
               playsinline
               muted
+              loop
+              preload="none"
+              width="544"
+              height="1080"
+              poster="assets/images/big-common-weather.webp"
+              src="assets/videos/big-common-weather.mp4"
+            >
+              <a href="assets/videos/big-common-weather.mp4"
+                >Play video — Exploring the hourly weather layer</a
+              ></video
+            ><video
+              aria-label="Changing the departure time"
+              controls
+              playsinline
+              muted
+              loop
               preload="none"
               width="544"
               height="1080"
               poster="assets/images/big-route-map-timescroll.webp"
               src="assets/videos/big-route-map-timescroll.mp4"
             >
-              <a href="assets/videos/big-route-map-timescroll.mp4">Watch Changing the route departure time</a>
-            </video>
-            <video
-              aria-label="Weather at points along a route"
+              <a href="assets/videos/big-route-map-timescroll.mp4"
+                >Play video — Changing the departure time</a
+              ></video
+            ><video
+              aria-label="Reviewing the forecast at each stop"
               controls
               playsinline
               muted
+              loop
               preload="none"
               width="544"
               height="1080"
               poster="assets/images/big-route-map-opened-timescroll.webp"
               src="assets/videos/big-route-map-opened-timescroll.mp4"
             >
-              <a href="assets/videos/big-route-map-opened-timescroll.mp4">
-                Watch Weather at points along a route
-              </a>
-            </video>
-            <video
-              aria-label="Opening the hourly forecast"
-              controls
-              playsinline
-              muted
-              preload="none"
-              width="544"
-              height="1080"
-              poster="assets/images/final-weather-data-opened.webp"
-              src="assets/videos/final-weather-data-opened.mp4"
-            >
-              <a href="assets/videos/final-weather-data-opened.mp4">Watch Opening the hourly forecast</a>
+              <a href="assets/videos/big-route-map-opened-timescroll.mp4"
+                >Play video — Reviewing the forecast at each stop</a
+              >
             </video>
           </div>
           <figcaption>
-            Comparing departure times, seeing the forecast along a route and expanding the weather panel.
+            Three ways to check the forecast. Explore the local map, compare departure times or inspect
+            individual stops.
           </figcaption>
         </figure>
+        <section id="brief" class="chapter">
+          <div class="column">
+            <h2>Why bring weather into Maps?</h2>
+            <div>
+              <p>
+                Yandex already had a weather service and a maps app. I wanted to understand when weather could
+                change a decision someone was making in Maps. Should I walk now, wait for a shower to pass, or
+                leave earlier for a long drive?
+              </p>
+              <p>
+                The product questions concerned loyalty, repeat use and whether a weather warning might
+                interrupt an intended action, such as building a route, visiting a website or calling a
+                business. Could we offer another useful option at that moment?
+              </p>
+              <p>
+                I considered route building, daily, weekly and monthly activity and retention as possible ways
+                to evaluate the feature. My work covered research, design, prototype testing and a handoff to
+                the product team.
+              </p>
+            </div>
+          </div>
+        </section>
+        <div class="phase">
+          <img loading="lazy" alt="" width="960" height="640" src="assets/images/phase-1.webp" />
+          <div>
+            <h2>Discover</h2>
+            <p>How do people move between weather and navigation when making plans?</p>
+          </div>
+        </div>
         <section id="research" class="chapter">
           <div class="column">
-            <h2>Two different weather questions</h2>
+            <h2>A glance or a whole journey</h2>
             <div>
               <p>
-                I interviewed four people aged 25–44 living in Russia and Serbia. All four worked in IT. I
-                treated those conversations as a starting point for exploring behavior, with a narrow sample
-                that could not represent every driver or pedestrian.
-              </p>
-              <p>
-                A person heading out on foot might want to know when the rain will stop here. A driver also
-                needs to know what will happen further along the road. I compared 2GIS, Google Maps, Weather
-                on the Way and CarPlay, mapped the two journeys and wrote 15 job stories.
-              </p>
-            </div>
-          </div>
-          <figure>
-            <div class="stage pair equal">
-              <a
-                class="zoom"
-                href="assets/images/cjm.png"
-                aria-label="Enlarge image — Customer journey map for the driver"
-              >
-                <img
-                  src="assets/images/cjm.png"
-                  alt="Customer journey map for the driver"
-                  width="3306"
-                  height="2204"
-                  class=""
-                  loading="lazy"
-                />
-              </a>
-              <a
-                class="zoom"
-                href="assets/images/job-stories.png"
-                aria-label="Enlarge image — Job stories for planning a trip"
-              >
-                <img
-                  src="assets/images/job-stories.png"
-                  alt="Job stories for planning a trip"
-                  width="3306"
-                  height="2204"
-                  class=""
-                  loading="lazy"
-                />
-              </a>
-            </div>
-            <figcaption>
-              The driver journey and examples of the job stories I used to explore the feature.
-            </figcaption>
-          </figure>
-          <details>
-            <summary>Explore priorities and wireframes</summary>
-            <figure>
-              <div class="stage pair equal">
-                <a
-                  class="zoom"
-                  href="assets/images/effort-matrix.png"
-                  aria-label="Enlarge image — Impact and effort matrix"
-                >
-                  <img
-                    src="assets/images/effort-matrix.png"
-                    alt="Impact and effort matrix"
-                    width="1424"
-                    height="948"
-                    class=""
-                    loading="lazy"
-                  />
-                </a>
-                <a
-                  class="zoom"
-                  href="assets/images/weather-data-for-drivers.png"
-                  aria-label="Enlarge image — Wireframes for the driver journey"
-                >
-                  <img
-                    src="assets/images/weather-data-for-drivers.png"
-                    alt="Wireframes for the driver journey"
-                    width="3306"
-                    height="2204"
-                    class=""
-                    loading="lazy"
-                  />
-                </a>
-              </div>
-              <figcaption>
-                I discussed the effort behind each option with developers. Forecasts along a route needed more
-                work than an hourly layer for one location.
-              </figcaption>
-            </figure>
-          </details>
-        </section>
-        <section id="timing" class="chapter">
-          <div class="column">
-            <h2>A forecast that moves with the trip</h2>
-            <div>
-              <p>
-                I linked the time of departure to the estimated time of arrival at each point. Moving the
-                departure time updates the weather on the route. A driver can compare options while still
-                planning the journey.
-              </p>
-              <p>
-                An alert on the route screen calls attention to weather ahead. Opening the panel shows the
-                timing and forecast at up to eight points. For people who just want the local forecast,
-                tapping the temperature opens the hourly view and precipitation layer together.
-              </p>
-            </div>
-          </div>
-          <figure>
-            <div class="stage phones">
-              <video
-                aria-label="Route planning test prototype"
-                controls
-                playsinline
-                muted
-                preload="none"
-                width="528"
-                height="1080"
-                poster="assets/images/testing-flow-2.webp"
-                src="assets/videos/testing-flow-2.mp4"
-              >
-                <a href="assets/videos/testing-flow-2.mp4">Watch Route planning test prototype</a>
-              </video>
-              <video
-                aria-label="Changing the departure time"
-                controls
-                playsinline
-                muted
-                preload="none"
-                width="544"
-                height="1080"
-                poster="assets/images/route-weather-time-chips.webp"
-                src="assets/videos/route-weather-time-chips.mp4"
-              >
-                <a href="assets/videos/route-weather-time-chips.mp4">Watch Changing the departure time</a>
-              </video>
-              <video
-                aria-label="Forecast at several places along the route"
-                controls
-                playsinline
-                muted
-                preload="none"
-                width="544"
-                height="1080"
-                poster="assets/images/route-weather-on-the-route.webp"
-                src="assets/videos/route-weather-on-the-route.mp4"
-              >
-                <a href="assets/videos/route-weather-on-the-route.mp4">
-                  Watch Forecast at several places along the route
-                </a>
-              </video>
-            </div>
-            <figcaption>
-              An early route prototype, the revised departure selector and the route breakdown.
-            </figcaption>
-          </figure>
-        </section>
-        <section id="testing" class="chapter">
-          <div class="column">
-            <h2>Nobody expanded the forecast</h2>
-            <div>
-              <p>
-                I tested clickable prototypes with five participants. None of them realized the weather panel
-                could be pulled up. I added a short hint that invited people to swipe up for more detail.
-              </p>
-              <p>
-                The earlier design also offered separate map layers for temperature, wind and rain.
-                Participants found the amount of information confusing. I kept precipitation on the map,
-                grouped the remaining readings in the panel and made the weather alerts more prominent.
+                I compared Yandex Maps with 2GIS, Google Maps, Weather on the Way and CarPlay. I looked at how
+                people found weather information, what they could see without leaving a route and what
+                happened when the forecast changed.
               </p>
             </div>
           </div>
@@ -294,139 +164,809 @@
             <div class="stage detailshot">
               <a
                 class="zoom"
-                href="assets/images/improvements.png"
-                aria-label="Enlarge image — Forecast before and after usability testing"
-              >
-                <img
-                  src="assets/images/improvements.png"
-                  alt="Forecast before and after usability testing"
+                href="assets/images/competitor-feature-analysis.png"
+                aria-label="Enlarge image — Competitor feature analysis"
+                ><img
+                  src="assets/images/competitor-feature-analysis.png"
+                  alt="Competitor feature analysis"
+                  width="3306"
+                  height="2204"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              My feature comparison included the information shown at each stop and the way apps highlighted
+              risks.
+            </figcaption>
+          </figure>
+          <a
+            class="board"
+            href="https://www.figma.com/design/hxsInPYOxMKhFXqGh3JPAL/Yandex-%E2%80%A2-Maps-%E2%80%A2-English-version?node-id=2040-6320"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Open the competitor analysis in Figma
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+          <div class="follow">
+            <h3>What a driver needs</h3>
+            <p>
+              Weather on the Way stood out because the forecast followed the trip. It showed precipitation,
+              temperature, wind and visibility at different points, highlighted difficult stretches and
+              offered route alternatives. That gave me a more useful question than “What’s the weather at the
+              destination?”
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a
+                class="zoom"
+                href="assets/images/weather-along-the-route.png"
+                aria-label="Enlarge image — Weather along the route competitor analysis"
+                ><img
+                  src="assets/images/weather-along-the-route.png"
+                  alt="Weather along the route competitor analysis"
+                  width="3306"
+                  height="2204"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              Weather on the Way connects a forecast to the road and the expected time of travel.
+            </figcaption>
+          </figure>
+          <div class="follow">
+            <h3>What someone nearby needs</h3>
+            <p>
+              Google Maps and 2GIS offered a lighter entry point. A temperature or precipitation icon gave a
+              quick reading, with more detail a tap away. Someone deciding whether to leave home could get an
+              answer without planning a journey.
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a
+                class="zoom"
+                href="assets/images/common-weather-info.png"
+                aria-label="Enlarge image — Common weather info competitor analysis"
+                ><img
+                  src="assets/images/common-weather-info.png"
+                  alt="Common weather info competitor analysis"
+                  width="3306"
+                  height="2204"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>Local conditions and the entry points to a more detailed forecast.</figcaption>
+          </figure>
+        </section>
+        <section id="interviews" class="chapter">
+          <div class="column">
+            <h2>Four conversations, two contexts</h2>
+            <div>
+              <p>
+                I interviewed four people aged 25–44 living in Russia and Serbia. All four worked in IT. I
+                treated these conversations as a starting point for exploring behavior. This small, narrow
+                sample couldn’t represent everyone who walks or drives.
+              </p>
+              <p>
+                I asked how people checked the weather at home, outdoors and while traveling. I wanted to know
+                when they switched apps, what felt unclear, where maps frustrated them and which missing
+                information might give them a reason to come back.
+              </p>
+              <p>
+                I grouped the situations into two personas. Someone setting out on foot might need to know
+                when the rain will stop here. A driver might need to know whether a storm will reach a stretch
+                of highway before they do.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a
+                class="zoom"
+                href="assets/images/user-personas.png"
+                aria-label="Enlarge image — User personas"
+                ><img
+                  src="assets/images/user-personas.png"
+                  alt="User personas"
+                  width="3306"
+                  height="2204"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>The two personas capture different goals, frustrations and decisions.</figcaption>
+          </figure>
+          <a
+            class="board"
+            href="https://www.figma.com/design/hxsInPYOxMKhFXqGh3JPAL/Yandex-%E2%80%A2-Maps-%E2%80%A2-English-version?node-id=2040-6488"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Open the personas in Figma
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+        </section>
+        <div class="phase">
+          <img loading="lazy" alt="" width="960" height="640" src="assets/images/phase-2.webp" />
+          <div>
+            <h2>Define</h2>
+            <p>At what point could a forecast change the trip someone was about to take?</p>
+          </div>
+        </div>
+        <section id="journeys" class="chapter">
+          <div class="column">
+            <h2>Finding the decision points</h2>
+            <div>
+              <p>
+                I built a journey map for each persona. For the pedestrian, the weather could change the
+                choice between walking and taking transport. For the driver, departure time mattered because
+                the conditions further along the route could be very different by the time they arrived.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a class="zoom" href="assets/images/cjm.png" aria-label="Enlarge image — Customer Journey Maps"
+                ><img
+                  src="assets/images/cjm.png"
+                  alt="Customer Journey Maps"
+                  width="3306"
+                  height="2204"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>The driver journey maps actions, questions and moments of frustration.</figcaption>
+          </figure>
+          <a
+            class="board"
+            href="https://www.figma.com/design/hxsInPYOxMKhFXqGh3JPAL/Yandex-%E2%80%A2-Maps-%E2%80%A2-English-version?node-id=2040-6812"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Explore both journeys in Figma
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+          <div class="follow">
+            <h3>From journeys to 15 job stories</h3>
+            <p>
+              I wrote 15 job stories about the situations people were in, what they were trying to do and why.
+              Some involved navigation or voice commands. I narrowed the weather work to the moments where a
+              forecast could actually change someone’s plan.
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a class="zoom" href="assets/images/job-stories.png" aria-label="Enlarge image — Job stories"
+                ><img
+                  src="assets/images/job-stories.png"
+                  alt="Job stories"
+                  width="3306"
+                  height="2204"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              Examples from the wider set of job stories, including navigation and voice control.
+            </figcaption>
+          </figure>
+          <a
+            class="board"
+            href="https://www.figma.com/design/hxsInPYOxMKhFXqGh3JPAL/Yandex-%E2%80%A2-Maps-%E2%80%A2-English-version?node-id=2040-6813"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Read the job stories in Figma
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+        </section>
+        <section id="hypotheses" class="chapter">
+          <div class="column">
+            <h2>Five hypotheses to explore</h2>
+            <div>
+              <p>
+                I separated everyday weather checks from the needs of drivers on longer trips. The percentage
+                changes on these original cards were proposed targets for future measurement. They were never
+                measured results from this research project.
+              </p>
+            </div>
+          </div>
+          <div class="notes">
+            <div>
+              <h3>A quick local reading</h3>
+              <p>Could a temperature and precipitation icon save people a trip to another app?</p>
+            </div>
+            <div>
+              <h3>Weather on the map</h3>
+              <p>Would a layer make it easier to understand where rain or wind was heading?</p>
+            </div>
+            <div>
+              <h3>A timely hint</h3>
+              <p>Could a short message about an approaching shower help someone decide how to travel?</p>
+            </div>
+            <div>
+              <h3>Forecasts along a route</h3>
+              <p>
+                Would knowing what to expect at different points help long-distance drivers choose a route or
+                departure time?
+              </p>
+            </div>
+            <div>
+              <h3>A change on the road</h3>
+              <p>
+                Could an alert about an approaching storm help a driver reconsider the next part of a trip?
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage hypotheses">
+              <a
+                class="zoom"
+                href="assets/images/hypothesis-no1.png"
+                aria-label="Enlarge image — Hypothesis №1"
+                ><img
+                  src="assets/images/hypothesis-no1.png"
+                  alt="Hypothesis №1"
+                  width="1424"
+                  height="948"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/hypothesis-no2.png"
+                aria-label="Enlarge image — Hypothesis №2"
+                ><img
+                  src="assets/images/hypothesis-no2.png"
+                  alt="Hypothesis №2"
+                  width="1424"
+                  height="948"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/hypothesis-no3.png"
+                aria-label="Enlarge image — Hypothesis №3"
+                ><img
+                  src="assets/images/hypothesis-no3.png"
+                  alt="Hypothesis №3"
+                  width="1424"
+                  height="948"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/hypothesis-no4.png"
+                aria-label="Enlarge image — Hypothesis №4"
+                ><img
+                  src="assets/images/hypothesis-no4.png"
+                  alt="Hypothesis №4"
+                  width="1424"
+                  height="948"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/hypothesis-no5.png"
+                aria-label="Enlarge image — Hypothesis №5"
+                ><img
+                  src="assets/images/hypothesis-no5.png"
+                  alt="Hypothesis №5"
                   width="1424"
                   height="948"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
             </div>
             <figcaption>
-              The tested wireframe and the revised interface, with notes on what changed.
+              The original research hypotheses and proposed metrics, grouped by the situations they address.
             </figcaption>
           </figure>
-          <details>
-            <summary>Compare navigation alerts</summary>
-            <figure>
-              <div class="stage phones">
-                <a
-                  class="zoom"
-                  href="assets/images/screen-13.png"
-                  aria-label="Enlarge image — Route before the alert"
-                >
-                  <img
-                    src="assets/images/screen-13.png"
-                    alt="Route before the alert"
-                    width="439"
-                    height="870"
-                    class=""
-                    loading="lazy"
-                  />
-                </a>
-                <a
-                  class="zoom"
-                  href="assets/images/route-2.png"
-                  aria-label="Enlarge image — Route with the alert"
-                >
-                  <img
-                    src="assets/images/route-2.png"
-                    alt="Route with the alert"
-                    width="439"
-                    height="870"
-                    class=""
-                    loading="lazy"
-                  />
-                </a>
-              </div>
-              <figcaption>The route view with and without an upcoming weather alert.</figcaption>
-            </figure>
-          </details>
+          <div class="follow">
+            <h3>What could come first?</h3>
+            <p>
+              I discussed effort with developers. A weather layer could reuse existing data, while matching a
+              forecast to arrival times along a route took more work. We kept all five ideas and proposed
+              starting with the existing weather layers, then adding a temperature widget. We placed the more
+              complex route forecasts and alerts later in the sequence.
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a
+                class="zoom"
+                href="assets/images/effort-matrix.png"
+                aria-label="Enlarge image — Impact / Effort Matrix"
+                ><img
+                  src="assets/images/effort-matrix.png"
+                  alt="Impact / Effort Matrix"
+                  width="1424"
+                  height="948"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              Impact and effort informed the proposed sequence. The product team retained the release
+              decision.
+            </figcaption>
+          </figure>
         </section>
+        <div class="phase">
+          <img loading="lazy" alt="" width="960" height="640" src="assets/images/phase-3.webp" />
+          <div>
+            <h2>Develop</h2>
+            <p>Could people find the forecast and understand how it changed with time?</p>
+          </div>
+        </div>
+        <section id="timing" class="chapter">
+          <div class="column">
+            <h2>Two paths into the forecast</h2>
+            <div>
+              <p>
+                For a local check, I brought the hourly forecast and precipitation layer together. Tapping the
+                temperature opened both. The timeline then controlled the map, so someone could see when rain
+                was expected to reach a particular area.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a
+                class="zoom"
+                href="assets/images/general-weather-data.png"
+                aria-label="Enlarge image — General weather data flow and wireframes"
+                ><img
+                  src="assets/images/general-weather-data.png"
+                  alt="General weather data flow and wireframes"
+                  width="3306"
+                  height="2204"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              The local flow starts with the temperature widget and opens the map layer and weather sheet
+              together.
+            </figcaption>
+          </figure>
+          <a
+            class="board"
+            href="https://www.figma.com/design/hxsInPYOxMKhFXqGh3JPAL/Yandex-%E2%80%A2-Maps-%E2%80%A2-English-version?node-id=2040-8679"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Follow the local weather flow in Figma
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+          <div class="follow">
+            <h3>A forecast that travels with you</h3>
+            <p>
+              For a route, I linked the selected departure time to the estimated arrival at each point. A hint
+              on the route selection screen surfaced weather ahead. Moving the departure time recalculated the
+              forecasts, so people could compare options before starting. The same approach could also work
+              for walks.
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a
+                class="zoom"
+                href="assets/images/weather-data-for-drivers.png"
+                aria-label="Enlarge image — Weather data for drivers flow and wireframes"
+                ><img
+                  src="assets/images/weather-data-for-drivers.png"
+                  alt="Weather data for drivers flow and wireframes"
+                  width="3306"
+                  height="2204"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              The route-planning flow connects the starting time with forecasts further along the journey.
+            </figcaption>
+          </figure>
+          <a
+            class="board"
+            href="https://www.figma.com/design/hxsInPYOxMKhFXqGh3JPAL/Yandex-%E2%80%A2-Maps-%E2%80%A2-English-version?node-id=2040-8682"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Follow the route flow in Figma
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+        </section>
+        <section id="testing" class="chapter">
+          <div class="column">
+            <h2>Nobody expanded the forecast</h2>
+            <div>
+              <p>
+                I made two clickable prototypes from the wireframes and ran usability sessions with five
+                participants. I watched how people found the forecast, whether they could inspect more detail
+                and how they approached the route view.
+              </p>
+              <p>
+                None of the five participants realized they could pull up the weather panel. Important
+                information was sitting just below the part they could see.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage phones reels">
+              <video
+                aria-label="Early local weather prototype"
+                controls
+                playsinline
+                muted
+                loop
+                preload="none"
+                width="528"
+                height="1080"
+                poster="assets/images/testing-flow-1.webp"
+                src="assets/videos/testing-flow-1.mp4"
+              >
+                <a href="assets/videos/testing-flow-1.mp4"
+                  >Play video — Early local weather prototype</a
+                ></video
+              ><video
+                aria-label="Early route weather prototype"
+                controls
+                playsinline
+                muted
+                loop
+                preload="none"
+                width="528"
+                height="1080"
+                poster="assets/images/testing-flow-2.webp"
+                src="assets/videos/testing-flow-2.mp4"
+              >
+                <a href="assets/videos/testing-flow-2.mp4">Play video — Early route weather prototype</a>
+              </video>
+            </div>
+            <figcaption>
+              The two early prototypes used for testing, before the visual and interaction changes.
+            </figcaption>
+          </figure>
+          <div class="follow">
+            <h3>Making the next action visible</h3>
+            <p>
+              I left the next row, “Gusts up to”, partly visible at the bottom of the sheet. It gives people a
+              glimpse of what they’ll find if they swipe up. In the route view I also made room for the
+              weather panel by hiding the start button while someone was inspecting the forecast.
+            </p>
+          </div>
+          <div class="follow">
+            <h3>Reducing the number of layers</h3>
+            <p>
+              Separate layers for temperature, wind and rain made the map confusing in testing. I kept
+              precipitation on the map and removed the layer switcher. In the sheet I grouped related
+              readings, removed the confusing second temperature line and fitted wind speed and direction onto
+              one line. I also adjusted the typography and made alerts more prominent. These are the changes I
+              handed over. The five sessions describe the earlier design.
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a
+                class="zoom"
+                href="assets/images/improvements.png"
+                aria-label="Enlarge image — Improvements and final UI"
+                ><img
+                  src="assets/images/improvements.png"
+                  alt="Improvements and final UI"
+                  width="1424"
+                  height="948"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              The tested wireframe beside the revised interface, with notes on the changes.
+            </figcaption>
+          </figure>
+          <a
+            class="board"
+            href="https://www.figma.com/design/hxsInPYOxMKhFXqGh3JPAL/Yandex-%E2%80%A2-Maps-%E2%80%A2-English-version?node-id=2073-24450"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Inspect the changes in Figma
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+        </section>
+        <section id="final" class="chapter">
+          <div class="column">
+            <h2>The local forecast in motion</h2>
+            <div>
+              <p>
+                Tapping the widget opens an hourly forecast and a precipitation map. Scrolling along the
+                timeline updates both views together. Expanding the sheet reveals more readings for the
+                selected hour. A link in its upper right opens the ten-day forecast.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage phones reels">
+              <video
+                aria-label="Hourly precipitation moving across the map"
+                controls
+                playsinline
+                muted
+                loop
+                preload="none"
+                width="544"
+                height="1080"
+                poster="assets/images/final-weather-data-map.webp"
+                src="assets/videos/final-weather-data-map.mp4"
+              >
+                <a href="assets/videos/final-weather-data-map.mp4"
+                  >Play video — Hourly precipitation moving across the map</a
+                ></video
+              ><video
+                aria-label="Detailed weather readings linked to the selected hour"
+                controls
+                playsinline
+                muted
+                loop
+                preload="none"
+                width="544"
+                height="1080"
+                poster="assets/images/final-weather-data-opened.webp"
+                src="assets/videos/final-weather-data-opened.mp4"
+              >
+                <a href="assets/videos/final-weather-data-opened.mp4"
+                  >Play video — Detailed weather readings linked to the selected hour</a
+                ></video
+              ><video
+                aria-label="Opening the ten-day forecast"
+                controls
+                playsinline
+                muted
+                loop
+                preload="none"
+                width="544"
+                height="1080"
+                poster="assets/images/final-10-day-forecast.webp"
+                src="assets/videos/final-10-day-forecast.mp4"
+              >
+                <a href="assets/videos/final-10-day-forecast.mp4"
+                  >Play video — Opening the ten-day forecast</a
+                >
+              </video>
+            </div>
+            <figcaption>
+              The precipitation timeline, expanded weather sheet and ten-day outlook in the final design.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="route" class="chapter">
+          <div class="column">
+            <h2>Choosing when to leave</h2>
+            <div>
+              <p>
+                When difficult weather is expected, an alert on the route screen tells the driver when it
+                starts and how long it could last. A weather icon on the route button gives another way to
+                spot it.
+              </p>
+              <p>
+                Tapping the widget opens points along the route. The driver can try a later departure or
+                select Best option for the nearest time with better weather. Swiping up shows up to eight
+                places, with the arrival time and forecast for each. Changing the departure time updates the
+                list as well as the map.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage phones reels">
+              <video
+                aria-label="Seeing a weather warning when choosing a route"
+                controls
+                playsinline
+                muted
+                loop
+                preload="none"
+                width="544"
+                height="1080"
+                poster="assets/images/route-weather-alarm.webp"
+                src="assets/videos/route-weather-alarm.mp4"
+              >
+                <a href="assets/videos/route-weather-alarm.mp4"
+                  >Play video — Seeing a weather warning when choosing a route</a
+                ></video
+              ><video
+                aria-label="Comparing departure times"
+                controls
+                playsinline
+                muted
+                loop
+                preload="none"
+                width="544"
+                height="1080"
+                poster="assets/images/route-weather-time-chips.webp"
+                src="assets/videos/route-weather-time-chips.mp4"
+              >
+                <a href="assets/videos/route-weather-time-chips.mp4"
+                  >Play video — Comparing departure times</a
+                ></video
+              ><video
+                aria-label="Checking weather at individual points along the route"
+                controls
+                playsinline
+                muted
+                loop
+                preload="none"
+                width="544"
+                height="1080"
+                poster="assets/images/route-weather-on-the-route.webp"
+                src="assets/videos/route-weather-on-the-route.mp4"
+              >
+                <a href="assets/videos/route-weather-on-the-route.mp4"
+                  >Play video — Checking weather at individual points along the route</a
+                >
+              </video>
+            </div>
+            <figcaption>The route warning, departure selector and location-by-location breakdown.</figcaption>
+          </figure>
+        </section>
+        <section id="navigation" class="chapter">
+          <div class="column">
+            <h2>After the trip starts</h2>
+            <div>
+              <p>
+                For navigation, I proposed a spoken alert about severe weather alongside the usual directions.
+                When audio is off, an on-screen alert gives the expected start and duration. It stays visible
+                until the driver dismisses it.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage phones">
+              <a
+                class="zoom"
+                href="assets/images/screen-13.png"
+                aria-label="Enlarge image — Weather alert while driving screen"
+                ><img
+                  src="assets/images/screen-13.png"
+                  alt="Weather alert while driving screen"
+                  width="439"
+                  height="870"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/route-2.png"
+                aria-label="Enlarge image — Route weather alert screen"
+                ><img
+                  src="assets/images/route-2.png"
+                  alt="Route weather alert screen"
+                  width="439"
+                  height="870"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              Two states of the navigation screen, with the weather alert shown on the right.
+            </figcaption>
+          </figure>
+        </section>
+        <div class="phase">
+          <img loading="lazy" alt="" width="960" height="640" src="assets/images/phase-4.webp" />
+          <div>
+            <h2>Deliver</h2>
+            <p>What did the product team need to evaluate the work and take it forward?</p>
+          </div>
+        </div>
         <section id="handoff" class="chapter">
           <div class="column">
             <h2>What I handed over</h2>
             <div>
               <p>
-                I delivered the research findings, prototype, final screens and component specifications to
-                the team. I walked developers through the interactions and clarified details in response to
-                their questions.
-              </p>
-              <p>
-                My involvement ended at handoff. The product team owned implementation and release decisions.
+                I prepared the research findings, prototypes, final layouts and component definitions. I
+                documented how the new weather controls fit the existing interface, including the states for
+                forecast panels and route alerts.
               </p>
             </div>
           </div>
           <figure>
-            <div class="stage pair equal">
-              <a
-                class="zoom"
-                href="assets/images/ui-kit.png"
-                aria-label="Enlarge image — Weather components and styles"
-              >
-                <img
+            <div class="stage detailshot">
+              <a class="zoom" href="assets/images/ui-kit.png" aria-label="Enlarge image — UI Kit"
+                ><img
                   src="assets/images/ui-kit.png"
-                  alt="Weather components and styles"
+                  alt="UI Kit"
                   width="3306"
                   height="2204"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
+            </div>
+            <figcaption>
+              The components and styles for forecast controls, alerts and weather details.
+            </figcaption>
+          </figure>
+          <a
+            class="board"
+            href="https://www.figma.com/design/hxsInPYOxMKhFXqGh3JPAL/Yandex-%E2%80%A2-Maps-%E2%80%A2-English-version?node-id=281-3788"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Open the component library in Figma
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+          <div class="follow">
+            <h3>Walking through the interactions</h3>
+            <p>
+              I shared the prototype with developers and walked them through the behavior, spacing and
+              transitions. Their questions helped me clarify the specification and adjust the layouts before
+              the final handoff.
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
               <a
                 class="zoom"
                 href="assets/images/specification.png"
-                aria-label="Enlarge image — Weather interface behavior and spacing specifications"
-              >
-                <img
+                aria-label="Enlarge image — Weather integration specification"
+                ><img
                   src="assets/images/specification.png"
-                  alt="Weather interface behavior and spacing specifications"
+                  alt="Weather integration specification"
                   width="3306"
                   height="2204"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
             </div>
-            <figcaption>Components and interaction specifications from the handoff.</figcaption>
+            <figcaption>Interaction specifications for the map and the weather sheet.</figcaption>
           </figure>
+          <a
+            class="board"
+            href="https://www.figma.com/design/hxsInPYOxMKhFXqGh3JPAL/Yandex-%E2%80%A2-Maps-%E2%80%A2-English-version?node-id=333-9882"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Read the specification in Figma
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M4 20 20 4M5 4h15v15" /></svg
+          ></a>
+          <div class="follow">
+            <h3>My role ended at handoff</h3>
+            <p>
+              I delivered the research and design recommendations as an external product designer. The Yandex
+              Maps team owned implementation and release decisions. I didn’t oversee development or measure
+              post-launch results.
+            </p>
+          </div>
         </section>
+        <a class="up" href="#contents" aria-label="Back to case sections" title="Case sections">↑</a>
       </article>
-      <a href="notifications.html" class="more sage">
-        <span>Next case study</span>
-        <strong>
-          Resident notifications
+      <a href="notifications.html" class="more sage"
+        ><span>Next case study</span
+        ><strong
+          >Resident notifications
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </strong>
-      </a>
+            <path d="M4 20 20 4M5 4h15v15" /></svg></strong
+      ></a>
     </main>
     <footer>
-      <a class="mail blue link" href="mailto:domofeel@gmail.com">
-        domofeel@gmail.com
+      <a class="mail blue link" href="mailto:domofeel@gmail.com"
+        >domofeel@gmail.com
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
-      <span>Novi Sad, Serbia</span>
-      <a class="link" href="https://www.linkedin.com/in/kate-mel-71645a23a/">
-        LinkedIn
+          <path d="M4 20 20 4M5 4h15v15" /></svg></a
+      ><span>Novi Sad, Serbia</span
+      ><a class="link" href="https://www.linkedin.com/in/kate-mel-71645a23a/"
+        >LinkedIn
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
-      <a class="link" href="Ekaterina-Melnikova-CV.pdf">
-        CV
+          <path d="M4 20 20 4M5 4h15v15" /></svg></a
+      ><a class="link" href="Ekaterina-Melnikova-CV.pdf"
+        >CV
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
+          <path d="M4 20 20 4M5 4h15v15" /></svg
+      ></a>
     </footer>
   </body>
 </html>

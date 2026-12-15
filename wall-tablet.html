@@ -13,28 +13,24 @@
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css" />
-    <script src="assets/site.js" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=3" />
+    <script src="assets/site.js?v=3" defer></script>
   </head>
   <body class="wall-tablet">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a class="brand blue" href="index.html" aria-label="Ekaterina Melnikova, home">Product Designer</a>
       <nav aria-label="Main">
-        <a href="index.html#work">Work</a>
-        <a href="about.html">About</a>
-        <a class="link" href="Ekaterina-Melnikova-CV.pdf">
-          CV
+        <a href="index.html#work">Work</a><a href="about.html">About</a
+        ><a class="link" href="Ekaterina-Melnikova-CV.pdf"
+          >CV
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </a>
-        <a class="blue link" href="mailto:domofeel@gmail.com">
-          Get in touch
+            <path d="M4 20 20 4M5 4h15v15" /></svg></a
+        ><a class="blue link" href="mailto:domofeel@gmail.com"
+          >Get in touch
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </a>
+            <path d="M4 20 20 4M5 4h15v15" /></svg
+        ></a>
       </nav>
     </header>
     <main id="main">
@@ -44,7 +40,7 @@
           <h1>Smart home tablet</h1>
           <p>
             A wall tablet has a fixed place in someone’s home. I designed its first interface so the controls
-            for a device would fit on one screen, whichever way the tablet was mounted.
+            for each device would fit on one screen, whichever way the tablet was mounted.
           </p>
         </div>
         <dl class="facts">
@@ -61,197 +57,366 @@
             <dd>Two orientations · Three themes</dd>
           </div>
         </dl>
-        <nav class="jump" aria-label="Case study sections">
-          <a href="#grid">Layout</a>
-          <a href="#rotation">Orientation</a>
-          <a href="#favorites">Favorites</a>
-          <a href="#calls">Intercom</a>
+        <nav class="jump" id="contents" aria-label="Case study sections">
+          <a href="#scope">First release</a><a href="#grid">Device grid</a><a href="#rotation">Orientation</a
+          ><a href="#favorites">Favorites</a><a href="#cameras">Cameras</a><a href="#calls">Intercom calls</a>
         </nav>
         <figure>
           <div class="stage desktop">
             <video
-              aria-label="Cycling through all three tablet themes"
+              aria-label="The same Favorites dashboard in light, purple and dark themes."
               controls
               playsinline
               muted
+              loop
               preload="none"
               width="1728"
               height="1080"
               poster="assets/images/hero.webp"
               src="assets/videos/hero.mp4"
             >
-              <a href="assets/videos/hero.mp4">Watch Cycling through all three tablet themes</a>
+              <a href="assets/videos/hero.mp4"
+                >Play video — The same Favorites dashboard in light, purple and dark themes.</a
+              >
             </video>
           </div>
           <figcaption>The same Favorites dashboard in light, purple and dark themes.</figcaption>
         </figure>
+        <section id="scope" class="chapter">
+          <div class="column">
+            <h2>A new screen in the home</h2>
+            <div>
+              <p>
+                Zhelezno was building a smart residential building. Each apartment came with a set of devices
+                connected through a hub. Mykuca already had a mobile app for residents and an admin console
+                for staff. The wall tablet became the third place where those systems met.
+              </p>
+              <p>
+                Residents could already use a phone to submit requests, read updates, answer surveys and
+                manage devices. Staff used the web console for everything from service requests to cameras,
+                meter readings and device registration. I had to decide which of those interactions belonged
+                on a wall.
+              </p>
+            </div>
+          </div>
+          <div class="notes">
+            <div>
+              <h3>For the first release</h3>
+              <p>
+                Engineers registered devices to apartments from the console. Residents could configure
+                devices, pin them to Favorites, watch live cameras, open doors, gates and barriers, and check
+                the weather.
+              </p>
+            </div>
+            <div>
+              <h3>For a later version</h3>
+              <p>
+                Plans included letting residents add devices themselves, create routines on the tablet, browse
+                camera recordings and register a license plate for automatic entry. These were outside the
+                first release.
+              </p>
+            </div>
+          </div>
+        </section>
         <section id="grid" class="chapter">
           <div class="column">
             <h2>Making room for eight parameters</h2>
             <div>
               <p>
-                A device could send up to four required controls or indicators and four optional readings. A
-                simple switch might use only one of those slots. A more complex device needed nearly all of
-                them.
+                My brief was to support three themes and two mounting orientations. Every control and reading
+                sent by the backend had to fit without making someone scroll through a device page.
               </p>
               <p>
-                I moved the power switch next to the device name. I combined the battery percentage and
-                low-battery warning in a single widget. That left up to three required and three optional
-                widgets to arrange on the grid.
+                I mapped the requirements for each device. A device could have one to four required controls
+                or indicators, plus up to four optional readings. A switch might only need one control. A more
+                complex device could fill all eight slots.
               </p>
             </div>
           </div>
           <figure>
-            <div class="stage pair">
+            <div class="stage detailshot">
+              <a
+                class="zoom"
+                href="assets/images/device-grid.avif"
+                aria-label="Enlarge image — Grid for mandatory and optional smart device parameters"
+                ><img
+                  src="assets/images/device-grid.avif"
+                  alt="Grid for mandatory and optional smart device parameters"
+                  width="1333"
+                  height="1023"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              The device inventory separates required controls from optional status readings.
+            </figcaption>
+          </figure>
+          <div class="follow">
+            <h3>Two changes made the grid work</h3>
+            <p>
+              I moved the power switch next to the device name. I also combined the battery percentage and
+              low-battery warning in one widget. That left room for up to three required widgets and three
+              supporting ones. The backend data determines which widgets appear and how much space each gets.
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
               <a
                 class="zoom"
                 href="assets/images/blinds-screen.avif"
-                aria-label="Enlarge image — Landscape grid for device controls"
-              >
-                <img
+                aria-label="Enlarge image — Horizontal smart blinds device screen"
+                ><img
                   src="assets/images/blinds-screen.avif"
-                  alt="Landscape grid for device controls"
+                  alt="Horizontal smart blinds device screen"
                   width="1280"
                   height="800"
                   class=""
                   loading="lazy"
-                />
-              </a>
-              <a
-                class="zoom"
-                href="assets/images/portrait-grid.avif"
-                aria-label="Enlarge image — Portrait grid with lighting controls and sensor readings"
-              >
-                <img
-                  src="assets/images/portrait-grid.avif"
-                  alt="Portrait grid with lighting controls and sensor readings"
-                  width="656"
-                  height="1052"
-                  class=""
-                  loading="lazy"
-                />
-              </a>
+              /></a>
             </div>
             <figcaption>
-              The landscape and portrait grids separate required controls from supporting information.
+              The landscape grid gives the primary control the most room and groups supporting readings beside
+              it.
             </figcaption>
           </figure>
-          <details>
-            <summary>Explore the device requirements</summary>
-            <figure>
-              <div class="stage detailshot">
-                <a
-                  class="zoom"
-                  href="assets/images/device-grid.avif"
-                  aria-label="Enlarge image — Smart device list"
-                >
-                  <img
-                    src="assets/images/device-grid.avif"
-                    alt="Smart device list"
-                    width="1333"
-                    height="1023"
-                    class=""
-                    loading="lazy"
-                  />
-                </a>
-              </div>
-              <figcaption>The supported devices and their controls.</figcaption>
-            </figure>
-          </details>
         </section>
         <section id="rotation" class="chapter">
           <div class="column">
             <h2>The same controls, turned sideways</h2>
             <div>
               <p>
-                I made widget width flexible and kept the height consistent between orientations. The data
-                available for each device determines which widgets appear and where they sit.
+                The shutter control needs space for a finger to travel along the dial. Signal strength and
+                battery level only need to be read. Giving each value an equal share of the screen would have
+                made the most important interaction harder.
               </p>
               <p>
-                The shutters screen shows the trade-off. The main control needs room for a finger to move
-                along the dial. Signal strength and battery status only need to be read.
+                I kept widget heights consistent in both orientations and let widths change. The layout adapts
+                to the available parameters, so the device keeps its controls when the available space
+                changes.
               </p>
             </div>
           </div>
           <figure>
-            <div class="stage pair">
+            <div class="stage desktop">
               <video
-                aria-label="Landscape shutter control"
+                aria-label="Landscape interaction. The large dial controls the shutters while the smaller widgets keep status information visible."
                 controls
                 playsinline
                 muted
+                loop
                 preload="none"
                 width="1728"
                 height="1080"
                 poster="assets/images/blinds-demo.webp"
                 src="assets/videos/blinds-demo.mp4"
               >
-                <a href="assets/videos/blinds-demo.mp4">Watch Landscape shutter control</a>
+                <a href="assets/videos/blinds-demo.mp4"
+                  >Play video — Landscape interaction. The large dial controls the shutters while the smaller
+                  widgets keep status information visible.</a
+                >
               </video>
-              <video
-                aria-label="Portrait shutter control"
+            </div>
+            <figcaption>
+              Landscape interaction. The large dial controls the shutters while the smaller widgets keep
+              status information visible.
+            </figcaption>
+          </figure>
+          <figure>
+            <div class="stage upright">
+              <a
+                class="zoom"
+                href="assets/images/portrait-grid.avif"
+                aria-label="Enlarge image — Portrait grid with several control sizes"
+                ><img
+                  src="assets/images/portrait-grid.avif"
+                  alt="Portrait grid with several control sizes"
+                  width="656"
+                  height="1052"
+                  class=""
+                  loading="lazy" /></a
+              ><video
+                aria-label="Shutter control on a portrait tablet"
                 controls
                 playsinline
                 muted
+                loop
                 preload="none"
                 width="900"
                 height="1440"
                 poster="assets/images/portrait-demo.webp"
                 src="assets/videos/portrait-demo.mp4"
               >
-                <a href="assets/videos/portrait-demo.mp4">Watch Portrait shutter control</a>
+                <a href="assets/videos/portrait-demo.mp4"
+                  >Play video — Shutter control on a portrait tablet</a
+                >
               </video>
             </div>
-            <figcaption>Compare the shutter control in landscape and portrait.</figcaption>
+            <figcaption>
+              Two portrait examples. The grid study shows how multiple controls fit, while the demo shows a
+              single dial for the shutters.
+            </figcaption>
           </figure>
         </section>
         <section id="favorites" class="chapter">
           <div class="column">
-            <h2>A short path to everyday actions</h2>
+            <h2>Everyday actions at a glance</h2>
             <div>
               <p>
-                In the first release, engineers registered devices to apartments. Residents could configure a
-                device and pin it to Favorites. They could rearrange tiles, while the weather tile kept its
-                larger footprint.
+                A resident can open a device and tap the star in the upper right to pin it to Favorites. I
+                reused the grid on the home screen so controls would feel familiar there too.
               </p>
               <p>
-                I put common actions directly on each tile and kept the full controls on the device page. A
-                resident could check a sensor or switch a device on without leaving Favorites.
+                For the first version, residents could rearrange tiles, but resizing was outside the scope.
+                The weather tile kept a larger footprint. Larger interactive cards were an option for later
+                releases.
               </p>
             </div>
           </div>
           <figure>
-            <div class="stage pair equal">
+            <div class="stage detailshot">
               <a
                 class="zoom"
                 href="assets/images/favorites-grid.avif"
-                aria-label="Enlarge image — Favorites grid and dashboard"
-              >
-                <img
+                aria-label="Enlarge image — Favorites page main screen grid"
+                ><img
                   src="assets/images/favorites-grid.avif"
-                  alt="Favorites grid and dashboard"
+                  alt="Favorites page main screen grid"
                   width="1325"
                   height="828"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
+            </div>
+            <figcaption>
+              The home screen grid, with a larger weather tile and space for rearranging devices.
+            </figcaption>
+          </figure>
+          <div class="follow">
+            <h3>Deciding how much belongs on a tile</h3>
+            <p>
+              A resident can check a sensor reading, view a camera or switch a device on directly from
+              Favorites. The full device page holds the other settings. I mapped what the small version of
+              each device needed to show and which actions could happen in place.
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
               <a
                 class="zoom"
                 href="assets/images/widget-options.avif"
-                aria-label="Enlarge image — Device widget variants"
-              >
-                <img
+                aria-label="Enlarge image — Smart device widget options"
+                ><img
                   src="assets/images/widget-options.avif"
-                  alt="Device widget variants"
+                  alt="Smart device widget options"
                   width="1325"
                   height="1313"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
             </div>
-            <figcaption>The dashboard grid and a selection of device tiles.</figcaption>
+            <figcaption>Tile variants for sensors, controls, weather and cameras.</figcaption>
+          </figure>
+          <figure>
+            <div class="stage widgetboard">
+              <div>
+                <img
+                  src="assets/images/widget-functions.avif"
+                  alt="Examples of widget functions"
+                  width="1320"
+                  height="974"
+                  class=""
+                  loading="lazy"
+                /><video
+                  aria-label="How Favorites tiles respond for different device types"
+                  controls
+                  playsinline
+                  muted
+                  loop
+                  preload="none"
+                  width="1238"
+                  height="1080"
+                  poster="assets/images/favorites-demo.webp"
+                  src="assets/videos/favorites-demo.mp4"
+                >
+                  <a href="assets/videos/favorites-demo.mp4"
+                    >Play video — How Favorites tiles respond for different device types</a
+                  >
+                </video>
+              </div>
+            </div>
+            <figcaption>
+              The quick controls change with the device. A sensor reports its state, while a controllable
+              device offers an action.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="cameras" class="chapter">
+          <div class="column">
+            <h2>Monitoring a camera or opening a door</h2>
+            <div>
+              <p>
+                Intercoms often have cameras, which made these two parts of the interface look similar. The
+                reason for opening them is different. Someone might check several camera feeds but need to
+                unlock one particular entrance. I gave them separate pages in the menu and kept the grid
+                consistent.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a class="zoom" href="assets/images/intercoms.avif" aria-label="Enlarge image — Intercoms page"
+                ><img
+                  src="assets/images/intercoms.avif"
+                  alt="Intercoms page"
+                  width="1325"
+                  height="828"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>An intercom can have a live feed or just a door control.</figcaption>
+          </figure>
+          <figure>
+            <div class="stage detailshot">
+              <a class="zoom" href="assets/images/cameras.avif" aria-label="Enlarge image — Cameras page"
+                ><img
+                  src="assets/images/cameras.avif"
+                  alt="Cameras page"
+                  width="1325"
+                  height="828"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              The camera page prioritizes live images. Archived footage was outside the first release.
+            </figcaption>
+          </figure>
+          <div class="follow">
+            <h3>Working around the video feed</h3>
+            <p>
+              Camera feeds often carry a date, name or camera type in the upper left and lower right corners.
+              I arranged the controls around those areas. Residents can move between intercoms using the
+              arrows at the top, unlock the selected door, mute a feed or pin it to Favorites.
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a
+                class="zoom"
+                href="assets/images/intercom-video.avif"
+                aria-label="Enlarge image — Intercom video and controls"
+                ><img
+                  src="assets/images/intercom-video.avif"
+                  alt="Intercom video and controls"
+                  width="1325"
+                  height="828"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>Browsing an intercom feed with navigation, audio and door controls.</figcaption>
           </figure>
         </section>
         <section id="calls" class="chapter">
@@ -259,111 +424,81 @@
             <h2>When the doorbell interrupts</h2>
             <div>
               <p>
-                A call needs to surface even if the resident is changing another setting. With a camera, the
-                video takes over the screen. Without a camera, the current screen stays behind a smaller
-                dialog.
-              </p>
-              <p>
-                Both versions offer the same choices — answer, unlock the door or end the call. During a video
-                call the resident stays connected to the intercom that rang.
+                A call needs to surface even if someone is halfway through changing another setting. With a
+                camera, the video takes over the screen. I removed the controls for switching intercoms here
+                so the resident stays connected to the entrance that actually rang.
               </p>
             </div>
           </div>
           <figure>
-            <div class="stage pair equal">
+            <div class="stage detailshot">
               <a
                 class="zoom"
                 href="assets/images/video-call.avif"
-                aria-label="Enlarge image — Incoming video call on the wall tablet"
-              >
-                <img
+                aria-label="Enlarge image — Incoming intercom video call"
+                ><img
                   src="assets/images/video-call.avif"
-                  alt="Incoming video call on the wall tablet"
+                  alt="Incoming intercom video call"
                   width="1325"
                   height="828"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
+            </div>
+            <figcaption>
+              Incoming video call. The three controls end the call, unlock the door or answer.
+            </figcaption>
+          </figure>
+          <div class="follow">
+            <h3>The same choices without a camera</h3>
+            <p>
+              For an audio-only intercom there’s no feed to expand. A compact dialog sits over the current
+              screen. The resident still finds the same three actions in the same order.
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
               <a
                 class="zoom"
                 href="assets/images/audio-call.avif"
-                aria-label="Enlarge image — Incoming audio call over the current screen"
-              >
-                <img
+                aria-label="Enlarge image — Incoming intercom audio call"
+                ><img
                   src="assets/images/audio-call.avif"
-                  alt="Incoming audio call over the current screen"
+                  alt="Incoming intercom audio call"
                   width="1280"
                   height="800"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
             </div>
-            <figcaption>Video and audio calls share the same three actions.</figcaption>
+            <figcaption>An incoming audio call keeps the current page in the background.</figcaption>
           </figure>
-          <details>
-            <summary>Compare intercoms and cameras</summary>
-            <figure>
-              <div class="stage pair equal">
-                <a class="zoom" href="assets/images/intercoms.avif" aria-label="Enlarge image — Intercoms">
-                  <img
-                    src="assets/images/intercoms.avif"
-                    alt="Intercoms"
-                    width="1325"
-                    height="828"
-                    class=""
-                    loading="lazy"
-                  />
-                </a>
-                <a class="zoom" href="assets/images/cameras.avif" aria-label="Enlarge image — Cameras">
-                  <img
-                    src="assets/images/cameras.avif"
-                    alt="Cameras"
-                    width="1325"
-                    height="828"
-                    class=""
-                    loading="lazy"
-                  />
-                </a>
-              </div>
-              <figcaption>
-                The two views use a similar structure, with different controls for each purpose.
-              </figcaption>
-            </figure>
-          </details>
         </section>
+        <a class="up" href="#contents" aria-label="Back to case sections" title="Case sections">↑</a>
       </article>
-      <a href="smart-scenarios.html" class="more butter">
-        <span>Next case study</span>
-        <strong>
-          Smart scenarios
+      <a href="smart-scenarios.html" class="more butter"
+        ><span>Next case study</span
+        ><strong
+          >Smart scenarios
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </strong>
-      </a>
+            <path d="M4 20 20 4M5 4h15v15" /></svg></strong
+      ></a>
     </main>
     <footer>
-      <a class="mail blue link" href="mailto:domofeel@gmail.com">
-        domofeel@gmail.com
+      <a class="mail blue link" href="mailto:domofeel@gmail.com"
+        >domofeel@gmail.com
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
-      <span>Novi Sad, Serbia</span>
-      <a class="link" href="https://www.linkedin.com/in/kate-mel-71645a23a/">
-        LinkedIn
+          <path d="M4 20 20 4M5 4h15v15" /></svg></a
+      ><span>Novi Sad, Serbia</span
+      ><a class="link" href="https://www.linkedin.com/in/kate-mel-71645a23a/"
+        >LinkedIn
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
-      <a class="link" href="Ekaterina-Melnikova-CV.pdf">
-        CV
+          <path d="M4 20 20 4M5 4h15v15" /></svg></a
+      ><a class="link" href="Ekaterina-Melnikova-CV.pdf"
+        >CV
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
+          <path d="M4 20 20 4M5 4h15v15" /></svg
+      ></a>
     </footer>
   </body>
 </html>

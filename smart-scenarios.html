@@ -16,28 +16,24 @@
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css" />
-    <script src="assets/site.js" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=3" />
+    <script src="assets/site.js?v=3" defer></script>
   </head>
   <body class="smart-scenarios">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a class="brand blue" href="index.html" aria-label="Ekaterina Melnikova, home">Product Designer</a>
       <nav aria-label="Main">
-        <a href="index.html#work">Work</a>
-        <a href="about.html">About</a>
-        <a class="link" href="Ekaterina-Melnikova-CV.pdf">
-          CV
+        <a href="index.html#work">Work</a><a href="about.html">About</a
+        ><a class="link" href="Ekaterina-Melnikova-CV.pdf"
+          >CV
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </a>
-        <a class="blue link" href="mailto:domofeel@gmail.com">
-          Get in touch
+            <path d="M4 20 20 4M5 4h15v15" /></svg></a
+        ><a class="blue link" href="mailto:domofeel@gmail.com"
+          >Get in touch
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </a>
+            <path d="M4 20 20 4M5 4h15v15" /></svg
+        ></a>
       </nav>
     </header>
     <main id="main">
@@ -46,8 +42,8 @@
         <div class="lead">
           <h1>Smart scenarios</h1>
           <p>
-            I designed a way for residents to automate their smart devices. The same rules also had to work in
-            a web console where an engineer could prepare a demonstration for a prospective buyer.
+            I designed a way for residents to automate their smart devices. An engineer could also set up a
+            routine in a demonstration apartment and leave it for the future resident to edit on their phone.
           </p>
         </div>
         <dl class="facts">
@@ -64,71 +60,168 @@
             <dd>2,000 active users at the time of the case study</dd>
           </div>
         </dl>
-        <nav class="jump" aria-label="Case study sections">
-          <a href="#logic">Logic</a>
-          <a href="#conditions">Conditions</a>
-          <a href="#actions">Actions</a>
-          <a href="#console">Engineer console</a>
+        <nav class="jump" id="contents" aria-label="Case study sections">
+          <a href="#flows">User flows</a><a href="#logic">Device logic</a><a href="#conditions">Conditions</a
+          ><a href="#actions">Actions</a><a href="#review">Review</a
+          ><a href="#devices">Sensors and controls</a><a href="#console">Engineer console</a>
         </nav>
         <figure>
-          <div class="stage phones">
-            <a
-              class="zoom"
-              href="assets/images/begin-02.png"
-              aria-label="Enlarge image — New routine with When and Then sections"
-            >
-              <img
-                src="assets/images/begin-02.png"
-                alt="New routine with When and Then sections"
-                width="624"
-                height="1269"
-                class=""
-                fetchpriority="high"
-              />
-            </a>
+          <div class="stage phones reels">
             <video
-              aria-label="Building a smart home routine"
+              aria-label="Starting a routine"
               controls
               playsinline
               muted
+              loop
+              preload="none"
+              width="708"
+              height="1440"
+              poster="assets/images/intro-01.webp"
+              src="assets/videos/intro-01.mp4"
+            >
+              <a href="assets/videos/intro-01.mp4">Play video — Starting a routine</a></video
+            ><video
+              aria-label="Setting a condition"
+              controls
+              playsinline
+              muted
+              loop
               preload="none"
               width="708"
               height="1440"
               poster="assets/images/intro-02.webp"
               src="assets/videos/intro-02.mp4"
             >
-              <a href="assets/videos/intro-02.mp4">Watch Building a smart home routine</a>
-            </video>
-            <a
-              class="zoom"
-              href="assets/images/final-01.png"
-              aria-label="Enlarge image — Completed routine showing two alternative conditions"
+              <a href="assets/videos/intro-02.mp4">Play video — Setting a condition</a></video
+            ><video
+              aria-label="Choosing an action"
+              controls
+              playsinline
+              muted
+              loop
+              preload="none"
+              width="708"
+              height="1440"
+              poster="assets/images/intro-03.webp"
+              src="assets/videos/intro-03.mp4"
             >
-              <img
-                src="assets/images/final-01.png"
-                alt="Completed routine showing two alternative conditions"
-                width="624"
-                height="1269"
-                class=""
-                fetchpriority="high"
-              />
-            </a>
+              <a href="assets/videos/intro-03.mp4">Play video — Choosing an action</a>
+            </video>
           </div>
-          <figcaption>A routine starts with a name, a condition and an action.</figcaption>
+          <figcaption>Three parts of building a routine in the residents’ app.</figcaption>
         </figure>
+        <section id="flows" class="chapter">
+          <div class="column">
+            <h2>One routine, two people</h2>
+            <div>
+              <p>
+                Mykuca residents already used the app to control devices, open doors, view cameras and contact
+                the management company. A routine let them set up something once and let the devices respond
+                on their own.
+              </p>
+              <p>
+                The building’s engineers needed the same capability on the web. An engineer showing an
+                apartment to a buyer might prepare a routine before the visit. If the buyer later wanted to
+                change it, the routine needed to make sense without the engineer there.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage detailshot">
+              <a
+                class="zoom"
+                href="assets/images/competitive-analysis.png"
+                aria-label="Enlarge image — Competitive analysis"
+                ><img
+                  src="assets/images/competitive-analysis.png"
+                  alt="Competitive analysis"
+                  width="3191"
+                  height="4176"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              I compared how other smart home apps handled automation and kept the options our devices could
+              support.
+            </figcaption>
+          </figure>
+          <div class="follow">
+            <h3>What has to happen before Save?</h3>
+            <p>
+              I mapped two related decisions. First, what starts the routine? Second, what should happen next?
+              I followed both paths through device selection, parameter settings and the return to the editor.
+            </p>
+          </div>
+          <figure>
+            <div class="stage pair equal">
+              <a
+                class="zoom"
+                href="assets/images/user-flow-01.png"
+                aria-label="Enlarge image — Smart scenarios user flow chart"
+                ><img
+                  src="assets/images/user-flow-01.png"
+                  alt="Smart scenarios user flow chart"
+                  width="3191"
+                  height="2451"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/user-flow-02.png"
+                aria-label="Enlarge image — Smart scenarios user flow details"
+                ><img
+                  src="assets/images/user-flow-02.png"
+                  alt="Smart scenarios user flow details"
+                  width="3191"
+                  height="2337"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              Two branches of the routine builder. Open either diagram to follow the branches.
+            </figcaption>
+          </figure>
+          <div class="follow">
+            <h3>Checking the logic with developers</h3>
+            <p>
+              Once the paths were clear, I turned the main steps into wireframes. We reviewed the screens with
+              developers against the devices the app could actually talk to. This gave us a way to check the
+              interaction before polishing the controls.
+            </p>
+          </div>
+          <figure>
+            <div class="stage tallboard">
+              <a
+                class="zoom"
+                href="assets/images/prototype.png"
+                aria-label="Enlarge image — Wireframe sequence for building a routine"
+                ><img
+                  src="assets/images/prototype.png"
+                  alt="Wireframe sequence for building a routine"
+                  width="3191"
+                  height="5727"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>The wireframes take a routine from the list through setup and review.</figcaption>
+          </figure>
+        </section>
         <section id="logic" class="chapter">
           <div class="column">
             <h2>What can trigger what?</h2>
             <div>
               <p>
-                A temperature sensor can supply a reading. A heater can take a target temperature. Some
-                devices can do both. I mapped those capabilities with the developers for every supported
-                device.
+                We knew the supported devices in advance. I went through each one with developers and mapped
+                which values it could report and which values it could change. A sensor can provide a reading,
+                a heater can accept a target temperature, and some devices can do both.
               </p>
               <p>
-                We kept the first version of the rule simple. A numeric trigger checks whether a reading is
-                above or below a threshold. An action sets a specific value. For instance, when the room
-                temperature drops below 18 °C, set the heater to 22 °C.
+                For the first version, we limited numeric triggers to above or below a threshold. An action
+                sets an exact value. For example, when the room drops below 18 °C, set the heater to 22 °C.
+                The distinction determined which controls a resident saw on each side of the rule.
               </p>
             </div>
           </div>
@@ -137,82 +230,85 @@
               <a
                 class="zoom"
                 href="assets/images/device-list.png"
-                aria-label="Enlarge image — Devices and supported conditions and actions"
-              >
-                <img
+                aria-label="Enlarge image — Condition and action device list"
+                ><img
                   src="assets/images/device-list.png"
-                  alt="Devices and supported conditions and actions"
+                  alt="Condition and action device list"
                   width="1322"
                   height="2099"
                   class=""
-                  loading="lazy"
-                />
-              </a>
-              <a
+                  loading="lazy" /></a
+              ><a
                 class="zoom"
-                href="assets/images/user-flow-01.png"
-                aria-label="Enlarge image — User flow for creating and changing a scenario"
-              >
-                <img
-                  src="assets/images/user-flow-01.png"
-                  alt="User flow for creating and changing a scenario"
-                  width="3191"
-                  height="2451"
+                href="assets/images/condition-action-logic.png"
+                aria-label="Enlarge image — Conditions and actions operation logic"
+                ><img
+                  src="assets/images/condition-action-logic.png"
+                  alt="Conditions and actions operation logic"
+                  width="1545"
+                  height="479"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
             </div>
-            <figcaption>From a device capability table to the flow for building a routine.</figcaption>
+            <figcaption>
+              The capability table and the distinction between comparing a reading and setting a value.
+            </figcaption>
           </figure>
-          <details>
-            <summary>Explore the wireframes and rules</summary>
-            <figure>
-              <div class="stage pair equal">
-                <a
-                  class="zoom"
-                  href="assets/images/prototype.png"
-                  aria-label="Enlarge image — Mobile wireframes"
-                >
-                  <img
-                    src="assets/images/prototype.png"
-                    alt="Mobile wireframes"
-                    width="3191"
-                    height="5727"
-                    class=""
-                    loading="lazy"
-                  />
-                </a>
-                <a
-                  class="zoom"
-                  href="assets/images/condition-action-logic.png"
-                  aria-label="Enlarge image — Thresholds and target values"
-                >
-                  <img
-                    src="assets/images/condition-action-logic.png"
-                    alt="Thresholds and target values"
-                    width="1545"
-                    height="479"
-                    class=""
-                    loading="lazy"
-                  />
-                </a>
-              </div>
-              <figcaption>Early screens and a comparison of numeric conditions and actions.</figcaption>
-            </figure>
-          </details>
+        </section>
+        <section id="start" class="chapter">
+          <div class="column">
+            <h2>Giving a routine a name</h2>
+            <div>
+              <p>
+                The plus button starts a new scenario. A resident gives it a name and picks an icon. The empty
+                editor already shows the two parts they need to fill in, so they can see how a trigger and an
+                action will fit together.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage phones">
+              <a
+                class="zoom"
+                href="assets/images/begin-01.png"
+                aria-label="Enlarge image — Smart scenarios list"
+                ><img
+                  src="assets/images/begin-01.png"
+                  alt="Smart scenarios list"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a class="zoom" href="assets/images/begin-02.png" aria-label="Enlarge image — Start screen"
+                ><img
+                  src="assets/images/begin-02.png"
+                  alt="Start screen"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a class="zoom" href="assets/images/begin-03.png" aria-label="Enlarge image — Choosing an icon"
+                ><img
+                  src="assets/images/begin-03.png"
+                  alt="Choosing an icon"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>The scenario list, the empty editor and the icon picker.</figcaption>
+          </figure>
         </section>
         <section id="conditions" class="chapter">
           <div class="column">
-            <h2>Making the rule readable</h2>
+            <h2>When should it run?</h2>
             <div>
               <p>
-                Residents could start a routine at a particular time or use a reading from a device. With
-                several conditions, the important question is whether any one of them is enough.
-              </p>
-              <p>
-                Residents can choose “All” or “At least one” during setup. The summary joins the conditions
-                with “And” or “Or”. That way a resident can read the rule back before saving it.
+                A resident can pick a time, a device reading or a combination of the two. In the schedule,
+                they choose a time and which days it applies to. If there are several conditions, they can
+                require all of them or allow any one to start the routine.
               </p>
             </div>
           </div>
@@ -220,94 +316,194 @@
             <div class="stage phones">
               <a
                 class="zoom"
-                href="assets/images/condition-05.png"
-                aria-label="Enlarge image — Air sensor parameters"
-              >
-                <img
-                  src="assets/images/condition-05.png"
-                  alt="Air sensor parameters"
+                href="assets/images/condition-01.png"
+                aria-label="Enlarge image — Condition setting"
+                ><img
+                  src="assets/images/condition-01.png"
+                  alt="Condition setting"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/condition-02.png"
+                aria-label="Enlarge image — Condition type"
+                ><img
+                  src="assets/images/condition-02.png"
+                  alt="Condition type"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/condition-03.png"
+                aria-label="Enlarge image — Time condition"
+                ><img
+                  src="assets/images/condition-03.png"
+                  alt="Time condition"
                   width="624"
                   height="1269"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
+            </div>
+            <figcaption>
+              Choosing how to combine conditions, selecting a trigger type and setting a weekly schedule.
+            </figcaption>
+          </figure>
+          <div class="follow">
+            <h3>Following a sensor reading</h3>
+            <p>
+              For a device condition, the resident chooses a room and sensor, then picks one of its readings.
+              The air sensor offers several. Choosing temperature brings up a threshold control with a choice
+              of above or below.
+            </p>
+          </div>
+          <figure>
+            <div class="stage phones">
               <a
+                class="zoom"
+                href="assets/images/condition-04.png"
+                aria-label="Enlarge image — Condition list"
+                ><img
+                  src="assets/images/condition-04.png"
+                  alt="Condition list"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/condition-05.png"
+                aria-label="Enlarge image — Air sensor selection"
+                ><img
+                  src="assets/images/condition-05.png"
+                  alt="Air sensor selection"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
                 class="zoom"
                 href="assets/images/condition-06.png"
-                aria-label="Enlarge image — More than 23 degrees selected"
-              >
-                <img
+                aria-label="Enlarge image — Temperature condition"
+                ><img
                   src="assets/images/condition-06.png"
-                  alt="More than 23 degrees selected"
+                  alt="Temperature condition"
                   width="624"
                   height="1269"
                   class=""
                   loading="lazy"
-                />
-              </a>
-              <a
-                class="zoom"
-                href="assets/images/final-02.png"
-                aria-label="Enlarge image — Two conditions that must both be met"
-              >
-                <img
-                  src="assets/images/final-02.png"
-                  alt="Two conditions that must both be met"
-                  width="624"
-                  height="1269"
-                  class=""
-                  loading="lazy"
-                />
-              </a>
+              /></a>
             </div>
-            <figcaption>Picking a sensor, choosing a threshold and reviewing an And rule.</figcaption>
+            <figcaption>
+              An example of a temperature condition. The resident selects a sensor and sets the threshold to
+              23 °C.
+            </figcaption>
           </figure>
-          <details>
-            <summary>See how a schedule starts</summary>
-            <figure>
-              <div class="stage phones">
-                <a
-                  class="zoom"
-                  href="assets/images/begin-03.png"
-                  aria-label="Enlarge image — Choosing an icon"
-                >
-                  <img
-                    src="assets/images/begin-03.png"
-                    alt="Choosing an icon"
-                    width="624"
-                    height="1269"
-                    class=""
-                    loading="lazy"
-                  />
-                </a>
-                <a
-                  class="zoom"
-                  href="assets/images/condition-03.png"
-                  aria-label="Enlarge image — Setting the days and time"
-                >
-                  <img
-                    src="assets/images/condition-03.png"
-                    alt="Setting the days and time"
-                    width="624"
-                    height="1269"
-                    class=""
-                    loading="lazy"
-                  />
-                </a>
-              </div>
-              <figcaption>Naming a routine and choosing the days it should run.</figcaption>
-            </figure>
-          </details>
         </section>
         <section id="actions" class="chapter">
           <div class="column">
-            <h2>What happens if a device fails?</h2>
+            <h2>What if a device fails?</h2>
             <div>
               <p>
-                Some routines need a pause between steps. Others should stop as soon as a device fails. I made
-                a delay an explicit step and let residents choose whether the remaining actions would run
-                after an error.
+                A routine can run one action or a sequence. Sometimes the timing between two actions matters.
+                Sometimes a failed first step means the rest should stop. I made a pause a step in its own
+                right and let the resident decide whether to continue after an error.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage phones">
+              <a class="zoom" href="assets/images/action-01.png" aria-label="Enlarge image — Action settings"
+                ><img
+                  src="assets/images/action-01.png"
+                  alt="Action settings"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/action-02.png"
+                aria-label="Enlarge image — Action selection"
+                ><img
+                  src="assets/images/action-02.png"
+                  alt="Action selection"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a class="zoom" href="assets/images/action-03.png" aria-label="Enlarge image — Postpone action"
+                ><img
+                  src="assets/images/action-03.png"
+                  alt="Postpone action"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              Error handling, the choice between a device and a delay, and the delay picker.
+            </figcaption>
+          </figure>
+          <div class="follow">
+            <h3>Setting the value a device should receive</h3>
+            <p>
+              Once a resident selects a device, only the parameters it can change appear. For a chandelier,
+              switching it on, changing the brightness and choosing a color need different controls.
+            </p>
+          </div>
+          <figure>
+            <div class="stage phones">
+              <a class="zoom" href="assets/images/action-04.png" aria-label="Enlarge image — Action list"
+                ><img
+                  src="assets/images/action-04.png"
+                  alt="Action list"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/action-05.png"
+                aria-label="Enlarge image — Chandelier action"
+                ><img
+                  src="assets/images/action-05.png"
+                  alt="Chandelier action"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/action-06.png"
+                aria-label="Enlarge image — Chandelier setting"
+                ><img
+                  src="assets/images/action-06.png"
+                  alt="Chandelier setting"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>
+              A separate lighting example. Select the fixture, choose its color parameter and set the color.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="review" class="chapter">
+          <div class="column">
+            <h2>Reading the rule back</h2>
+            <div>
+              <p>
+                “All” and “At least one” are quick choices during setup. For the final check, I wanted
+                residents to be able to read the conditions as a sentence. The summary connects them with And
+                when every condition must hold, or Or when one is enough.
               </p>
             </div>
           </div>
@@ -315,48 +511,190 @@
             <div class="stage phones">
               <a
                 class="zoom"
-                href="assets/images/action-01.png"
-                aria-label="Enlarge image — Action sequence and error settings"
-              >
-                <img
-                  src="assets/images/action-01.png"
-                  alt="Action sequence and error settings"
+                href="assets/images/final-01.png"
+                aria-label="Enlarge image — At least one condition is completed"
+                ><img
+                  src="assets/images/final-01.png"
+                  alt="At least one condition is completed"
                   width="624"
                   height="1269"
                   class=""
-                  loading="lazy"
-                />
-              </a>
-              <a
+                  loading="lazy" /></a
+              ><a
                 class="zoom"
-                href="assets/images/action-03.png"
-                aria-label="Enlarge image — Delay before an action"
-              >
-                <img
-                  src="assets/images/action-03.png"
-                  alt="Delay before an action"
+                href="assets/images/final-02.png"
+                aria-label="Enlarge image — All conditions are completed"
+                ><img
+                  src="assets/images/final-02.png"
+                  alt="All conditions are completed"
                   width="624"
                   height="1269"
                   class=""
                   loading="lazy"
-                />
-              </a>
-              <a
-                class="zoom"
-                href="assets/images/action-06.png"
-                aria-label="Enlarge image — Light color selection"
-              >
-                <img
-                  src="assets/images/action-06.png"
-                  alt="Light color selection"
-                  width="624"
-                  height="1269"
-                  class=""
-                  loading="lazy"
-                />
-              </a>
+              /></a>
             </div>
-            <figcaption>Choosing an action, setting a delay and picking a light color.</figcaption>
+            <figcaption>
+              Two different saved configurations showing how Or and And change the meaning of a routine.
+            </figcaption>
+          </figure>
+        </section>
+        <section id="devices" class="chapter">
+          <div class="column">
+            <h2>A control for each kind of input</h2>
+            <div>
+              <p>
+                An air sensor reports numbers that can be compared with a threshold. A leak sensor has a small
+                set of states. I used the same path to reach each device and changed the final step to match
+                what the hardware could report.
+              </p>
+            </div>
+          </div>
+          <figure>
+            <div class="stage phones">
+              <a class="zoom" href="assets/images/sensors-01.png" aria-label="Enlarge image — Air sensor"
+                ><img
+                  src="assets/images/sensors-01.png"
+                  alt="Air sensor"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/sensors-02.png"
+                aria-label="Enlarge image — Air sensor threshold for carbon dioxide"
+                ><img
+                  src="assets/images/sensors-02.png"
+                  alt="Air sensor threshold for carbon dioxide"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/sensors-03.png"
+                aria-label="Enlarge image — Air sensor humidity threshold"
+                ><img
+                  src="assets/images/sensors-03.png"
+                  alt="Air sensor humidity threshold"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>Air sensor inputs and examples of numeric thresholds.</figcaption>
+          </figure>
+          <figure>
+            <div class="stage phones">
+              <a class="zoom" href="assets/images/sensors-04.png" aria-label="Enlarge image — Leakage sensor"
+                ><img
+                  src="assets/images/sensors-04.png"
+                  alt="Leakage sensor"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/sensors-05.png"
+                aria-label="Enlarge image — Leakage sensor condition"
+                ><img
+                  src="assets/images/sensors-05.png"
+                  alt="Leakage sensor condition"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>A leak sensor needs a choice of states in place of a numeric dial.</figcaption>
+          </figure>
+          <div class="follow">
+            <h3>A switch, a dial or a color wheel</h3>
+            <p>
+              The same distinction matters on the action side. A heater can be switched on or given a target
+              temperature. A light can accept a color or a brightness level. The parameter determines which
+              control appears next.
+            </p>
+          </div>
+          <figure>
+            <div class="stage phones">
+              <a
+                class="zoom"
+                href="assets/images/action-devices-01.png"
+                aria-label="Enlarge image — Heater device"
+                ><img
+                  src="assets/images/action-devices-01.png"
+                  alt="Heater device"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/action-devices-02.png"
+                aria-label="Enlarge image — Heater setting"
+                ><img
+                  src="assets/images/action-devices-02.png"
+                  alt="Heater setting"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/action-devices-03.png"
+                aria-label="Enlarge image — Heater action"
+                ><img
+                  src="assets/images/action-devices-03.png"
+                  alt="Heater action"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>Heater actions include a specific temperature and an on/off setting.</figcaption>
+          </figure>
+          <figure>
+            <div class="stage phones">
+              <a
+                class="zoom"
+                href="assets/images/action-devices-04.png"
+                aria-label="Enlarge image — Chandelier device"
+                ><img
+                  src="assets/images/action-devices-04.png"
+                  alt="Chandelier device"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/action-devices-05.png"
+                aria-label="Enlarge image — Chandelier action setting"
+                ><img
+                  src="assets/images/action-devices-05.png"
+                  alt="Chandelier action setting"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy" /></a
+              ><a
+                class="zoom"
+                href="assets/images/action-devices-06.png"
+                aria-label="Enlarge image — Chandelier parameter setting"
+                ><img
+                  src="assets/images/action-devices-06.png"
+                  alt="Chandelier parameter setting"
+                  width="624"
+                  height="1269"
+                  class=""
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>A chandelier offers separate controls for color and brightness.</figcaption>
           </figure>
         </section>
         <section id="console" class="chapter">
@@ -364,80 +702,80 @@
             <h2>From a sales demo to a usable routine</h2>
             <div>
               <p>
-                An engineer can choose an apartment in the web console and build a routine for a
-                demonstration. I used the same conditions, action sequence and timing rules on both platforms.
-              </p>
-              <p>
-                The resident can open that routine on their phone and change it. They don’t have to recreate
-                the engineer’s setup from scratch.
+                In the web console, the chief engineer can choose any registered apartment, see its scenarios
+                and prepare one for a demonstration. I kept the conditions, device parameters, timing and
+                action sequence consistent across the web editor and the app.
               </p>
             </div>
           </div>
           <figure>
-            <div class="stage pair equal">
+            <div class="stage detailshot">
               <a
                 class="zoom"
                 href="assets/images/admin-list.png"
-                aria-label="Enlarge image — Scenario list for an apartment"
-              >
-                <img
+                aria-label="Enlarge image — Admin panel scenario list"
+                ><img
                   src="assets/images/admin-list.png"
-                  alt="Scenario list for an apartment"
+                  alt="Admin panel scenario list"
                   width="2130"
                   height="1311"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
+            </div>
+            <figcaption>An engineer can find the scenarios associated with an apartment.</figcaption>
+          </figure>
+          <div class="follow">
+            <h3>What the resident inherits</h3>
+            <p>
+              When the engineer saves a routine, the resident can open it on their phone, adjust its
+              conditions or change its actions. They don’t have to recreate the demonstration from scratch.
+              The team reported 2,000 active users of the scenarios section at the time of this case study.
+            </p>
+          </div>
+          <figure>
+            <div class="stage detailshot">
               <a
                 class="zoom"
                 href="assets/images/admin-new.png"
-                aria-label="Enlarge image — Web form for creating a scenario"
-              >
-                <img
+                aria-label="Enlarge image — Create a new scenario in the admin panel"
+                ><img
                   src="assets/images/admin-new.png"
-                  alt="Web form for creating a scenario"
+                  alt="Create a new scenario in the admin panel"
                   width="2130"
                   height="2297"
                   class=""
                   loading="lazy"
-                />
-              </a>
+              /></a>
             </div>
-            <figcaption>The engineer’s list and the web editor for an individual apartment.</figcaption>
+            <figcaption>The apartment editor brings the same device logic into a web form.</figcaption>
           </figure>
         </section>
+        <a class="up" href="#contents" aria-label="Back to case sections" title="Case sections">↑</a>
       </article>
-      <a href="weather-integration.html" class="more sky">
-        <span>Next case study</span>
-        <strong>
-          Weather in Yandex Maps
+      <a href="weather-integration.html" class="more sky"
+        ><span>Next case study</span
+        ><strong
+          >Weather in Yandex&nbsp;Maps
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-            <path d="M4 20 20 4M5 4h15v15" />
-          </svg>
-        </strong>
-      </a>
+            <path d="M4 20 20 4M5 4h15v15" /></svg></strong
+      ></a>
     </main>
     <footer>
-      <a class="mail blue link" href="mailto:domofeel@gmail.com">
-        domofeel@gmail.com
+      <a class="mail blue link" href="mailto:domofeel@gmail.com"
+        >domofeel@gmail.com
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
-      <span>Novi Sad, Serbia</span>
-      <a class="link" href="https://www.linkedin.com/in/kate-mel-71645a23a/">
-        LinkedIn
+          <path d="M4 20 20 4M5 4h15v15" /></svg></a
+      ><span>Novi Sad, Serbia</span
+      ><a class="link" href="https://www.linkedin.com/in/kate-mel-71645a23a/"
+        >LinkedIn
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
-      <a class="link" href="Ekaterina-Melnikova-CV.pdf">
-        CV
+          <path d="M4 20 20 4M5 4h15v15" /></svg></a
+      ><a class="link" href="Ekaterina-Melnikova-CV.pdf"
+        >CV
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-          <path d="M4 20 20 4M5 4h15v15" />
-        </svg>
-      </a>
+          <path d="M4 20 20 4M5 4h15v15" /></svg
+      ></a>
     </footer>
   </body>
 </html>
