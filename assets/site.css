@@ -358,13 +358,15 @@ footer {
 }
 .about-intro {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: center;
   gap: 8cqw;
   padding: 4cqw 0 6cqw;
   border-bottom: 1px solid;
 }
 .about-intro > img {
+  width: 100%;
+  min-width: 0;
   border-radius: var(--round);
 }
 .about-intro p,
@@ -375,8 +377,16 @@ footer {
 }
 .contacts {
   flex-wrap: wrap;
-  gap: 22px;
+  gap: 6px clamp(12px, 1.7cqw, 22px);
   font-weight: 650;
+}
+@media (max-width: 740px) {
+  .contacts {
+    font-size: 15px;
+  }
+  .contacts a {
+    min-height: 44px;
+  }
 }
 .experience h2 {
   margin: 5cqw 0 3cqw;
@@ -436,11 +446,22 @@ figcaption {
 .facts {
   display: grid;
   grid-template-columns: 1fr 1.12fr 1.12fr;
-  gap: 4cqw;
+  column-gap: 4cqw;
   border-block: 1px solid var(--rule);
   padding: 1.85cqw 0;
   font-size: clamp(16px, 1.57cqw, 21px);
   letter-spacing: -0.025em;
+}
+@media (min-width: 671px) {
+  .facts > div {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+  .facts dt {
+    align-self: end;
+    text-wrap: balance;
+  }
 }
 dt {
   font-size: 0.83em;
@@ -495,13 +516,23 @@ dd {
     margin-bottom: 2px;
   }
   .jump-links {
-    column-gap: 16px;
+    display: block;
+    text-wrap: balance;
+    margin-right: -16px;
+  }
+  .jump-links a {
+    margin-right: 16px;
+    white-space: nowrap;
+    vertical-align: middle;
   }
 }
 @media (max-width: 370px) {
   .jump-links {
     font-size: 14px;
-    column-gap: 12px;
+    margin-right: -12px;
+  }
+  .jump-links a {
+    margin-right: 12px;
   }
 }
 /* Keep questions, chapter copy and supporting text on the same axis. */
@@ -647,7 +678,10 @@ dialog button:hover {
   }
   footer {
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 4px 14px;
+  }
+  footer a {
+    min-height: 44px;
   }
   .mail {
     width: 100%;
@@ -786,18 +820,26 @@ dialog button:hover {
     padding-top: 7cqw;
   }
   .lead {
-    margin: 7cqw 0;
+    margin: min(7cqw, 26px) 0;
   }
   .lead h1 {
-    font-size: 12.2cqw;
+    font-size: clamp(35px, 12.2cqw, 48px);
   }
   .facts {
     grid-template-columns: 1fr;
-    padding: 5cqw 0;
-    gap: 3cqw;
+    padding: min(5cqw, 18px) 0;
+    gap: 12px;
   }
   .chapter figure {
     margin-top: 6cqw;
+  }
+}
+@media (min-width: 480px) and (max-width: 670px) {
+  .facts > div {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    column-gap: 4cqw;
+    align-items: baseline;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1164,8 +1206,33 @@ dialog button:disabled {
     text-underline-offset: 0.2em;
   }
 }
-@media (min-width: 880px) {
-  .stage.detailshot:not(.research-board, .portrait-board, .inventory) .zoom {
+/* Avoid a scroll bar and controls for a board that almost fits. */
+@container (min-width: 610px) {
+  .inventory .zoom {
+    width: min(100%, 630px);
+  }
+}
+@container (min-width: 640px) {
+  .comparison .zoom {
+    width: 100%;
+  }
+  .tallboard .zoom {
+    width: min(100%, 670px);
+  }
+}
+@container (min-width: 660px) {
+  .wall-tablet .detailshot .zoom {
+    width: 100%;
+  }
+}
+@container (min-width: 740px) {
+  .portrait-board .zoom {
+    width: min(100%, 860px);
+  }
+}
+@container (min-width: 760px) {
+  .detailshot:where(:not(.research-board, .portrait-board, .inventory)) .zoom,
+  .wall-tablet :is(#grid, #favorites) .detailshot .zoom {
     width: 100%;
   }
 }
@@ -1207,13 +1274,12 @@ dialog button:disabled {
   gap: 5cqw;
 }
 @media (max-width: 1000px) {
-  .stage.phones:not(.reels) {
-    --card: clamp(258px, 46cqw, 340px);
-    --pad: calc((100% - var(--card)) / 2);
-    padding-inline: var(--pad);
+  .stage.phones {
+    --card: clamp(298px, 46cqw, 340px);
+    padding-inline: calc((100% - var(--card)) / 2);
     scroll-snap-type: x mandatory;
   }
-  .stage.phones:not(.reels) > * {
+  .stage.phones > * {
     width: var(--card);
     scroll-snap-align: center;
     scroll-snap-stop: always;
@@ -1223,8 +1289,7 @@ dialog button:disabled {
   .desktop video {
     width: 100%;
   }
-  .stage:is(.phones, .upright),
-  .stage.phones:not(.reels) {
+  .stage:is(.phones, .upright) {
     --card: min(73cqw, 298px);
     --pad: calc((100% - var(--card)) / 2);
     padding: 6cqw var(--pad);
