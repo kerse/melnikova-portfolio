@@ -184,18 +184,17 @@ p,
   position: relative;
   overflow: hidden;
 }
-.key {
-  position: absolute;
-  width: 0;
-  height: 0;
+.index {
+  --paper: #fff;
 }
 .portrait img {
   position: absolute;
-  left: -15%;
-  top: -11%;
-  width: 132%;
+  left: -12%;
+  top: -7%;
+  width: 121%;
   max-width: none;
-  filter: url(#studio);
+  /* Match the paper white of the studio backdrop to the page. */
+  filter: brightness(1.016);
 }
 #work h2 {
   margin: 3.34cqw 0 2.35cqw;
