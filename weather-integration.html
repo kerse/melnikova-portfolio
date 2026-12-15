@@ -16,8 +16,8 @@
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css?v=3" />
-    <script src="assets/site.js?v=3" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=5" />
+    <script src="assets/site.js?v=5" defer></script>
   </head>
   <body class="weather-integration">
     <a class="skip" href="#main">Skip to content</a>
@@ -61,10 +61,14 @@
             <dd>Research, tested prototypes and handoff</dd>
           </div>
         </dl>
-        <nav class="jump" id="contents" aria-label="Case study sections">
-          <a href="#research">Research</a><a href="#journeys">Journeys</a><a href="#hypotheses">Hypotheses</a
-          ><a href="#timing">Wireframes</a><a href="#testing">Usability testing</a
-          ><a href="#final">Final prototypes</a><a href="#handoff">Handoff</a>
+        <nav class="jump" id="contents" aria-label="Jump to a section">
+          <span>Jump to <span aria-hidden="true">↓</span></span>
+          <div class="jump-links">
+            <a href="#research">Research</a><a href="#journeys">Journeys</a
+            ><a href="#hypotheses">Hypotheses</a><a href="#timing">Wireframes</a
+            ><a href="#testing">Usability testing</a><a href="#final">Final prototypes</a
+            ><a href="#handoff">Handoff</a>
+          </div>
         </nav>
         <figure>
           <div class="stage phones reels">
@@ -161,7 +165,7 @@
             </div>
           </div>
           <figure>
-            <div class="stage detailshot">
+            <div class="stage detailshot research-board">
               <a
                 class="zoom"
                 href="assets/images/competitor-feature-analysis.png"
@@ -265,7 +269,7 @@
             </div>
           </div>
           <figure>
-            <div class="stage detailshot">
+            <div class="stage detailshot research-board">
               <a
                 class="zoom"
                 href="assets/images/user-personas.png"
@@ -310,7 +314,7 @@
             </div>
           </div>
           <figure>
-            <div class="stage detailshot">
+            <div class="stage detailshot research-board">
               <a class="zoom" href="assets/images/cjm.png" aria-label="Enlarge image — Customer Journey Maps"
                 ><img
                   src="assets/images/cjm.png"
@@ -409,51 +413,101 @@
               <a
                 class="zoom"
                 href="assets/images/hypothesis-no1.png"
-                aria-label="Enlarge image — Hypothesis №1"
+                aria-label="Open original hypothesis 1"
+                aria-describedby="hypothesis-1"
                 ><img
                   src="assets/images/hypothesis-no1.png"
                   alt="Hypothesis №1"
                   width="1424"
                   height="948"
                   class=""
-                  loading="lazy" /></a
+                  loading="lazy"
+                /><span class="hypothesis-copy" id="hypothesis-1"
+                  ><strong>Hypothesis №1</strong
+                  ><span
+                    ><b>Solution</b>Show the temperature on the map. Tapping it opens a detailed
+                    forecast.</span
+                  ><span><b>Proposed target</b>Weekly active users +12%</span
+                  ><span><b>Audience</b>Pedestrians and public transport users</span
+                  ><span
+                    ><b>Reason</b>People could check for rain without opening a browser or another weather
+                    app.</span
+                  ><span class="original">View original</span></span
+                ></a
               ><a
                 class="zoom"
                 href="assets/images/hypothesis-no2.png"
-                aria-label="Enlarge image — Hypothesis №2"
+                aria-label="Open original hypothesis 2"
+                aria-describedby="hypothesis-2"
                 ><img
                   src="assets/images/hypothesis-no2.png"
                   alt="Hypothesis №2"
                   width="1424"
                   height="948"
                   class=""
-                  loading="lazy" /></a
+                  loading="lazy"
+                /><span class="hypothesis-copy" id="hypothesis-2"
+                  ><strong>Hypothesis №2</strong
+                  ><span
+                    ><b>Solution</b>Add hourly layers for rain and wind alongside parking and traffic.</span
+                  ><span><b>Proposed target</b>Daily active users +9%</span
+                  ><span><b>Audience</b>Pedestrians and public transport users</span
+                  ><span
+                    ><b>Reason</b>People could use a popular Yandex Weather feature without switching
+                    apps.</span
+                  ><span class="original">View original</span></span
+                ></a
               ><a
                 class="zoom"
                 href="assets/images/hypothesis-no3.png"
-                aria-label="Enlarge image — Hypothesis №3"
+                aria-label="Open original hypothesis 3"
+                aria-describedby="hypothesis-3"
                 ><img
                   src="assets/images/hypothesis-no3.png"
                   alt="Hypothesis №3"
                   width="1424"
                   height="948"
                   class=""
-                  loading="lazy" /></a
+                  loading="lazy"
+                /><span class="hypothesis-copy" id="hypothesis-3"
+                  ><strong>Hypothesis №3</strong
+                  ><span
+                    ><b>Solution</b>Show a hint like “Snowfall will start in 15 minutes” when people choose
+                    how to travel.</span
+                  ><span><b>Proposed target</b>Weekly active users +10%</span
+                  ><span><b>Audience</b>Pedestrians and public transport users</span
+                  ><span
+                    ><b>Reason</b>A timely forecast could help people decide whether to walk or take
+                    transport.</span
+                  ><span class="original">View original</span></span
+                ></a
               ><a
                 class="zoom"
                 href="assets/images/hypothesis-no4.png"
-                aria-label="Enlarge image — Hypothesis №4"
+                aria-label="Open original hypothesis 4"
+                aria-describedby="hypothesis-4"
                 ><img
                   src="assets/images/hypothesis-no4.png"
                   alt="Hypothesis №4"
                   width="1424"
                   height="948"
                   class=""
-                  loading="lazy" /></a
+                  loading="lazy"
+                /><span class="hypothesis-copy" id="hypothesis-4"
+                  ><strong>Hypothesis №4</strong
+                  ><span
+                    ><b>Solution</b>Show forecasts for each section of a route at the expected time of
+                    arrival.</span
+                  ><span><b>Proposed target</b>Route building (GDU) +15%</span
+                  ><span><b>Audience</b>Truck drivers and long-distance motorists</span
+                  ><span><b>Reason</b>Drivers could plan around bad weather and choose a safer route.</span
+                  ><span class="original">View original</span></span
+                ></a
               ><a
                 class="zoom"
                 href="assets/images/hypothesis-no5.png"
-                aria-label="Enlarge image — Hypothesis №5"
+                aria-label="Open original hypothesis 5"
+                aria-describedby="hypothesis-5"
                 ><img
                   src="assets/images/hypothesis-no5.png"
                   alt="Hypothesis №5"
@@ -461,7 +515,19 @@
                   height="948"
                   class=""
                   loading="lazy"
-              /></a>
+                /><span class="hypothesis-copy" id="hypothesis-5"
+                  ><strong>Hypothesis №5</strong
+                  ><span
+                    ><b>Solution</b>Give drivers warnings about storms or icy roads, together with safety
+                    tips.</span
+                  ><span><b>Proposed target</b>Monthly active users +10%</span
+                  ><span><b>Audience</b>Truck drivers and long-distance motorists</span
+                  ><span
+                    ><b>Reason</b>Early warnings could help drivers avoid difficult conditions and reduce
+                    stress during a trip.</span
+                  ><span class="original">View original</span></span
+                ></a
+              >
             </div>
             <figcaption>
               The original research hypotheses and proposed metrics, grouped by the situations they address.
@@ -516,7 +582,7 @@
             </div>
           </div>
           <figure>
-            <div class="stage detailshot">
+            <div class="stage detailshot research-board">
               <a
                 class="zoom"
                 href="assets/images/general-weather-data.png"
@@ -554,7 +620,7 @@
             </p>
           </div>
           <figure>
-            <div class="stage detailshot">
+            <div class="stage detailshot research-board">
               <a
                 class="zoom"
                 href="assets/images/weather-data-for-drivers.png"
@@ -875,7 +941,7 @@
             </div>
           </div>
           <figure>
-            <div class="stage detailshot">
+            <div class="stage detailshot research-board">
               <a class="zoom" href="assets/images/ui-kit.png" aria-label="Enlarge image — UI Kit"
                 ><img
                   src="assets/images/ui-kit.png"
@@ -908,7 +974,7 @@
             </p>
           </div>
           <figure>
-            <div class="stage detailshot">
+            <div class="stage detailshot research-board">
               <a
                 class="zoom"
                 href="assets/images/specification.png"

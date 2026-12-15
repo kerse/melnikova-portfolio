@@ -168,37 +168,182 @@ if (up) {
   update();
 }
 
-for (const strip of document.querySelectorAll(".stage.phones")) {
+// Give the first visible, scrollable still a single gentle nudge.
+// Animate the artwork, never the reader's scroll position.
+let hintPlayed = false;
+const cue =
+  "IntersectionObserver" in window
+    ? new IntersectionObserver(
+        (entries) => {
+          for (const { target, intersectionRatio } of entries) {
+            if (
+              intersectionRatio < 0.24 ||
+              target.scrollWidth <= target.clientWidth + 2 ||
+              document.hidden ||
+              reduceMotion.matches
+            )
+              continue;
+            cue.disconnect();
+            if (hintPlayed || target.scrollLeft > 1 || !target.animate) return;
+            hintPlayed = true;
+            const offset = Math.min(
+              42,
+              target.clientWidth * 0.105,
+              (target.scrollWidth - target.clientWidth) * 0.8,
+            );
+            const animations = [...target.children].map((slide) =>
+              slide.animate(
+                [
+                  { transform: "translateX(0)", offset: 0 },
+                  { transform: "translateX(-" + offset + "px)", offset: 0.45 },
+                  { transform: "translateX(-" + offset + "px)", offset: 0.53 },
+                  { transform: "translateX(0)", offset: 1 },
+                ],
+                { duration: 880, easing: "ease-in-out", delay: 150 },
+              ),
+            );
+            const cancel = () => animations.forEach((a) => a.cancel());
+            const listeners = new AbortController();
+            for (const type of ["pointerdown", "keydown", "wheel", "scroll"])
+              target.addEventListener(type, cancel, { passive: true, signal: listeners.signal });
+            reduceMotion.addEventListener("change", cancel, { signal: listeners.signal });
+            Promise.allSettled(animations.map((a) => a.finished)).then(() => listeners.abort());
+            break;
+          }
+        },
+        { threshold: [0.24, 0.5] },
+      )
+    : null;
+
+for (const strip of document.querySelectorAll(
+  ".stage:is(.phones,.upright,.hypotheses,.detailshot,.tallboard,.flows)",
+)) {
   const slides = [...strip.children];
-  if (slides.length < 2) continue;
+  const single = slides.length === 1;
   const bar = document.createElement("div");
   bar.className = "strip-tools";
+  bar.hidden = true;
   bar.innerHTML =
-    '<span aria-live="polite"></span><button type="button" aria-label="Previous screen">←</button><button type="button" aria-label="Next screen">→</button>';
+    '<span aria-live="polite"></span><span class="meter" aria-hidden="true"><i></i></span><button type="button" aria-label="Scroll left">←</button><button type="button" aria-label="Scroll right">→</button>';
   strip.after(bar);
-  const [count, prev, next] = bar.children;
+  const [label, meter, prev, next] = bar.children;
+  const thumb = meter.firstElementChild;
+  const name = single
+    ? slides[0].querySelector("img").alt
+    : strip.parentElement.querySelector("figcaption").textContent.trim();
+  strip.setAttribute("role", "group");
+  strip.setAttribute("aria-label", name);
   let index = 0;
   function update() {
-    const mid = strip.getBoundingClientRect().left + strip.clientWidth / 2;
-    const distances = slides.map((item) =>
-      Math.abs(item.getBoundingClientRect().left + item.offsetWidth / 2 - mid),
-    );
-    index = distances.indexOf(Math.min(...distances));
-    count.textContent = index + 1 + " of " + slides.length;
-    prev.disabled = index === 0;
-    next.disabled = index === slides.length - 1;
+    const max = strip.scrollWidth - strip.clientWidth;
+    const left = Math.max(0, Math.min(max, strip.scrollLeft));
+    bar.hidden = max <= 2;
+    if (bar.hidden) return;
+    const mid = left + strip.clientWidth / 2;
+    const distance = slides.map((slide) => Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - mid));
+    index = distance.indexOf(Math.min(...distance));
+    const text = single
+      ? matchMedia("(pointer: coarse)").matches
+        ? "Swipe to explore"
+        : "Scroll to explore"
+      : index + 1 + " of " + slides.length;
+    if (label.textContent !== text) label.textContent = text;
+    thumb.style.width = (100 * strip.clientWidth) / strip.scrollWidth + "%";
+    thumb.style.left = (100 * left) / strip.scrollWidth + "%";
+    prev.disabled = left < 2;
+    next.disabled = max - left < 2;
   }
-  function move(delta) {
-    const slide = slides[index + delta];
-    if (slide)
-      strip.scrollTo({
-        left: slide.offsetLeft + (slide.offsetWidth - strip.clientWidth) / 2,
-        behavior: reduceMotion.matches ? "instant" : "smooth",
-      });
+  function move(direction) {
+    const item = slides[index];
+    const width = strip.clientWidth;
+    let target;
+    if (item.offsetWidth + 2 * parseFloat(getComputedStyle(strip).paddingLeft) > width + 2 || single) {
+      // Step through wide boards with overlap so labels stay in context.
+      const edge = parseFloat(getComputedStyle(strip).paddingLeft);
+      const start = item.offsetLeft - edge;
+      const end = item.offsetLeft + item.offsetWidth - width + edge;
+      const adjacent = slides[index + direction];
+      if (direction > 0 && strip.scrollLeft >= end - 3 && adjacent) target = adjacent.offsetLeft - edge;
+      else if (direction < 0 && strip.scrollLeft <= start + 3 && adjacent)
+        target = adjacent.offsetLeft + adjacent.offsetWidth - width + edge;
+      else target = Math.min(end, Math.max(start, strip.scrollLeft + width * 0.8 * direction));
+    } else {
+      const slide = slides[index + direction];
+      target = slide
+        ? slide.offsetLeft + (slide.offsetWidth - width) / 2
+        : direction > 0
+          ? strip.scrollWidth
+          : 0;
+    }
+    strip.scrollTo({ left: target, behavior: reduceMotion.matches ? "instant" : "smooth" });
   }
   prev.onclick = () => move(-1);
   next.onclick = () => move(1);
+  strip.addEventListener("keydown", (event) => {
+    if (bar.hidden || event.target.tagName === "VIDEO" || event.altKey || event.metaKey || event.ctrlKey)
+      return;
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  // Native touch scrolling, plus click-and-drag for a mouse. A drag must not open zoom.
+  let drag = null,
+    dragged = false;
+  strip.addEventListener("pointerdown", (e) => {
+    dragged = false;
+    if (!hintPlayed && strip.querySelector(".zoom") && !bar.hidden) {
+      hintPlayed = true;
+      cue?.disconnect();
+    }
+    if (e.pointerType !== "mouse" || e.button !== 0 || bar.hidden || !e.target.closest(".zoom")) return;
+    drag = { x: e.clientX, scroll: strip.scrollLeft };
+  });
+  strip.addEventListener("dragstart", (e) => {
+    if (drag) e.preventDefault();
+  });
+  strip.addEventListener("pointermove", (e) => {
+    if (!drag || !(e.buttons & 1)) return;
+    const dx = e.clientX - drag.x;
+    if (!dragged && Math.abs(dx) < 5) return;
+    if (!dragged) {
+      dragged = true;
+      strip.setPointerCapture(e.pointerId);
+      strip.classList.add("dragging");
+    }
+    strip.scrollLeft = drag.scroll - dx;
+  });
+  const release = () => {
+    drag = null;
+    strip.classList.remove("dragging");
+  };
+  strip.addEventListener("pointerup", release);
+  strip.addEventListener("pointercancel", release);
+  strip.addEventListener("lostpointercapture", release);
+  strip.addEventListener(
+    "click",
+    (e) => {
+      if (dragged && e.detail) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    true,
+  );
   strip.addEventListener("scroll", update, { passive: true });
-  new ResizeObserver(update).observe(strip);
+  const firstStill = strip.querySelector(".zoom img");
+  function observeHint() {
+    if (hintPlayed || !firstStill) return;
+    if (bar.hidden || !firstStill.naturalWidth) cue?.unobserve(strip);
+    else cue?.observe(strip);
+  }
+  // A slow connection should never spend the hint on a blank placeholder.
+  firstStill?.addEventListener("load", observeHint, { once: true });
+  const observer = new ResizeObserver(() => {
+    update();
+    observeHint();
+  });
+  observer.observe(strip);
+  observer.observe(slides[0]);
   update();
 }

@@ -16,8 +16,8 @@
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css?v=3" />
-    <script src="assets/site.js?v=3" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=5" />
+    <script src="assets/site.js?v=5" defer></script>
   </head>
   <body class="smart-scenarios">
     <a class="skip" href="#main">Skip to content</a>
@@ -60,10 +60,13 @@
             <dd>2,000 active users at the time of the case study</dd>
           </div>
         </dl>
-        <nav class="jump" id="contents" aria-label="Case study sections">
-          <a href="#flows">User flows</a><a href="#logic">Device logic</a><a href="#conditions">Conditions</a
-          ><a href="#actions">Actions</a><a href="#review">Review</a
-          ><a href="#devices">Sensors and controls</a><a href="#console">Engineer console</a>
+        <nav class="jump" id="contents" aria-label="Jump to a section">
+          <span>Jump to <span aria-hidden="true">↓</span></span>
+          <div class="jump-links">
+            <a href="#flows">User flows</a><a href="#logic">Device logic</a
+            ><a href="#conditions">Conditions</a><a href="#actions">Actions</a><a href="#review">Review</a
+            ><a href="#devices">Devices</a><a href="#console">Web console</a>
+          </div>
         </nav>
         <figure>
           <div class="stage phones reels">
@@ -127,7 +130,7 @@
             </div>
           </div>
           <figure>
-            <div class="stage detailshot">
+            <div class="stage detailshot portrait-board">
               <a
                 class="zoom"
                 href="assets/images/competitive-analysis.png"
@@ -154,7 +157,7 @@
             </p>
           </div>
           <figure>
-            <div class="stage pair equal">
+            <div class="stage flows">
               <a
                 class="zoom"
                 href="assets/images/user-flow-01.png"
@@ -226,7 +229,7 @@
             </div>
           </div>
           <figure>
-            <div class="stage pair equal">
+            <div class="stage detailshot inventory">
               <a
                 class="zoom"
                 href="assets/images/device-list.png"
@@ -237,8 +240,14 @@
                   width="1322"
                   height="2099"
                   class=""
-                  loading="lazy" /></a
-              ><a
+                  loading="lazy"
+              /></a>
+            </div>
+            <figcaption>Which devices can supply a condition, perform an action or do both?</figcaption>
+          </figure>
+          <figure>
+            <div class="stage detailshot comparison">
+              <a
                 class="zoom"
                 href="assets/images/condition-action-logic.png"
                 aria-label="Enlarge image — Conditions and actions operation logic"
@@ -251,9 +260,7 @@
                   loading="lazy"
               /></a>
             </div>
-            <figcaption>
-              The capability table and the distinction between comparing a reading and setting a value.
-            </figcaption>
+            <figcaption>Comparing a reading with a threshold and setting a specific value.</figcaption>
           </figure>
         </section>
         <section id="start" class="chapter">
@@ -734,7 +741,7 @@
             </p>
           </div>
           <figure>
-            <div class="stage detailshot">
+            <div class="stage detailshot portrait-board">
               <a
                 class="zoom"
                 href="assets/images/admin-new.png"
