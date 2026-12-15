@@ -178,23 +178,25 @@ if ("IntersectionObserver" in window) {
   // MP4 headers are at the front. Start buffering just before a clip enters.
   const warm = new IntersectionObserver(
     (entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting || !canPreview() || blocked()) continue;
+      // The narrow peek of a neighboring slide only needs its poster.
+      for (const { intersectionRatio, intersectionRect, boundingClientRect, target } of entries) {
+        if (intersectionRatio < 0.2 || intersectionRect.width < boundingClientRect.width * 0.4) continue;
+        if (!canPreview() || blocked()) continue;
         warm.unobserve(target);
         if (!target.readyState && target.paused) target.preload = "metadata";
       }
     },
-    { rootMargin: "240px 0px" },
+    { rootMargin: "240px 0px", threshold: [0.2, 0.4] },
   );
   const observer = new IntersectionObserver(
     (entries) => {
       for (const { target, intersectionRatio: ratio } of entries) {
         if (ratio >= 0.36) visible.add(target);
-        else if (ratio < 0.08) visible.delete(target);
+        else if (ratio < 0.2) visible.delete(target);
       }
       refreshDemos();
     },
-    { threshold: [0, 0.08, 0.36] },
+    { threshold: [0, 0.2, 0.36] },
   );
   for (const clip of demos) {
     warm.observe(clip);
