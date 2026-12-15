@@ -830,8 +830,10 @@ dialog button:hover {
 .project h3 {
   text-wrap: balance;
 }
-.project.sky h3 {
-  max-width: 32cqw;
+@media (min-width: 671px) {
+  .project.sky h3 {
+    max-width: 32cqw;
+  }
 }
 details {
   margin-top: 1.5em;
