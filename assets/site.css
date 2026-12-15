@@ -417,6 +417,8 @@ figcaption {
   margin-top: 0.22em;
 }
 .study {
+  --copy-width: 56.7cqw;
+  --column-gap: 6cqw;
   padding-top: 2.4cqw;
 }
 .back {
@@ -502,10 +504,14 @@ dd {
     column-gap: 12px;
   }
 }
-.column {
+/* Keep questions, chapter copy and supporting text on the same axis. */
+.column,
+.follow,
+.notes.rows > div,
+.phase {
   display: grid;
-  grid-template-columns: 1fr 1.52fr;
-  gap: 6cqw;
+  grid-template-columns: minmax(0, 1fr) calc(var(--copy-width) - var(--inset, 0px));
+  column-gap: var(--column-gap);
   align-items: start;
 }
 .column h2 {
@@ -646,9 +652,9 @@ dialog button:hover {
   .mail {
     width: 100%;
   }
-  .column {
-    gap: 3cqw;
-    grid-template-columns: 1fr 1.65fr;
+  .study {
+    --copy-width: 60.4cqw;
+    --column-gap: 3cqw;
   }
 }
 @media (max-width: 670px) {
@@ -768,9 +774,11 @@ dialog button:hover {
   .experience h3 {
     margin-top: 6px;
   }
-  .experience p,
-  .column h2 {
+  .experience p {
     margin-block: 14px;
+  }
+  .column h2 {
+    margin-bottom: 14px;
   }
   .more,
   .chapter {
@@ -819,40 +827,40 @@ dialog button:hover {
 }
 
 /* Long-form case studies */
-.phase {
-  display: grid;
-  grid-template-columns: 33% 1fr;
-  align-items: center;
-  gap: 5cqw;
+.chapter.with-phase {
+  border-top: 0;
+  padding-top: 0;
   margin-top: 7cqw;
+}
+.phase {
+  --inset: 1.65cqw;
+  align-items: center;
+  margin-bottom: 4.1cqw;
   background: var(--light);
   border-radius: var(--round);
-  padding: 2.2cqw;
+  padding: var(--inset);
 }
 .phase img {
   width: 100%;
   border-radius: calc(var(--round) * 0.7);
 }
 .phase h2 {
-  font-size: clamp(38px, 5.6cqw, 74px);
+  font-size: clamp(38px, 5cqw, 65px);
 }
 .phase p {
-  max-width: 37ch;
+  max-width: 40ch;
+  text-wrap: balance;
   font-size: clamp(17px, 2.05cqw, 26px);
   margin-top: 0.45em;
   line-height: 1.35;
   letter-spacing: -0.02em;
 }
-.phase + .chapter {
-  border-top: 0;
-  margin-top: 0;
-}
 .follow {
-  width: 56.7%;
-  margin: 4.6cqw 0 0 auto;
+  margin-top: 4.6cqw;
 }
 .follow h3,
 .notes h3 {
+  text-wrap: balance;
   font-size: clamp(21px, 2.2cqw, 30px);
   letter-spacing: -0.045em;
   line-height: 1.2;
@@ -876,11 +884,24 @@ dialog button:hover {
 .notes p {
   font-size: clamp(16px, 1.5cqw, 20px);
 }
-.notes > div:last-child:nth-child(odd) {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5cqw;
+.notes.rows {
+  display: block;
+}
+@media (min-width: 671px) {
+  .follow,
+  .notes.rows > div {
+    align-items: baseline;
+  }
+  .follow h3,
+  .notes.rows h3 {
+    margin-bottom: 0;
+  }
+  .notes.rows > div {
+    padding: 1.55cqw 0;
+  }
+  .notes.rows > div:last-child {
+    padding-bottom: 0;
+  }
 }
 .board {
   color: var(--blue);
@@ -926,39 +947,43 @@ dialog button:hover {
 .pic video {
   pointer-events: none;
 }
-@media (max-width: 790px) {
-  .follow {
-    width: 60%;
-  }
-}
 @media (max-width: 670px) {
+  .chapter.with-phase {
+    margin-top: 12cqw;
+  }
   .phase {
-    margin: 12cqw 0 1cqw;
-    padding: 5cqw;
-    display: grid;
-    grid-template-columns: 1fr;
-    position: relative;
+    /* The mobile content column takes 90% of the page. */
+    --gutter: calc(100cqw / 18);
+    margin: 0 calc(-1 * var(--gutter)) 8cqw;
+    padding: 5cqw var(--gutter);
+    border-radius: 0;
+    grid-template-columns: 1fr min(34cqw, 150px);
+    gap: 12px 14px;
+  }
+  .phase > div {
+    display: contents;
   }
   .phase img {
-    position: absolute;
-    right: 4cqw;
-    top: 4cqw;
-    width: 20cqw;
+    grid-column: 2;
+    grid-row: 1;
+    /* Show both diamonds without the tiny baked-in labels. */
+    aspect-ratio: 2.17;
+    object-fit: cover;
   }
   .phase h2 {
-    font-size: clamp(34px, 10.8cqw, 56px);
-    max-width: 67%;
-    margin: 1.6cqw 0 5cqw;
+    font-size: clamp(39px, 11.8cqw, 54px);
   }
   .phase p {
+    grid-column: 1 / -1;
+    max-width: none;
     margin-top: 0;
   }
   .follow {
-    width: 100%;
-    margin: 8cqw 0 0;
+    margin-top: 8cqw;
   }
+  .follow,
   .notes,
-  .notes > div:last-child:nth-child(odd) {
+  .notes.rows > div {
     display: block;
   }
   .notes {
