@@ -84,6 +84,7 @@ const saveData = () => navigator.connection?.saveData === true;
 const canPreview = () => !reduceMotion.matches && !saveData();
 const start = (video) => {
   video.muted = true;
+  video.loop = true;
   video.play().catch(() => {
     // A tap or keyboard activation can retry when autoplay is unavailable.
   });
@@ -100,6 +101,9 @@ for (const card of document.querySelectorAll(".project")) {
     video.width = Number(still.getAttribute("width"));
     video.height = Number(still.getAttribute("height"));
     const restore = () => {
+      playbackObserver?.unobserve(video);
+      demos.delete(video);
+      visible.delete(video);
       video.pause();
       if (video.isConnected) video.replaceWith(still);
     };
@@ -107,15 +111,15 @@ for (const card of document.querySelectorAll(".project")) {
     return { still, video, restore };
   });
   const show = () => {
-    if (!canPreview()) return;
+    if (!canPreview() || !playbackObserver) return;
     for (const { still, video } of previews) {
       if (!video.src) video.src = "assets/videos/" + still.dataset.preview + ".mp4";
       if (still.isConnected) {
         video.poster = still.currentSrc || still.src;
         still.replaceWith(video);
+        demos.add(video);
+        playbackObserver.observe(video);
       }
-      if (video.ended) video.currentTime = 0;
-      start(video);
     }
   };
   const hide = () => previews.forEach((item) => item.restore());
@@ -132,7 +136,8 @@ for (const card of document.querySelectorAll(".project")) {
 }
 
 // Warm only nearby content. Full-resolution stills are reserved for the viewer.
-const demos = document.querySelectorAll(".study video");
+const demos = new Set(document.querySelectorAll(".study video"));
+let playbackObserver;
 const visible = new Set();
 const held = new WeakSet();
 const manual = new WeakSet();
@@ -144,7 +149,7 @@ const blocked = () => document.hidden || modal?.open;
 function refreshDemos() {
   for (const clip of demos) {
     if (blocked() || !visible.has(clip)) suspend(clip);
-    else if ((manual.has(clip) || canPreview()) && !held.has(clip) && clip.paused && !clip.ended) start(clip);
+    else if ((manual.has(clip) || canPreview()) && !held.has(clip) && clip.paused) start(clip);
   }
 }
 const loadPoster = (clip) => {
@@ -188,9 +193,10 @@ if ("IntersectionObserver" in window) {
     },
     { rootMargin: "240px 0px", threshold: [0.2, 0.4] },
   );
-  const observer = new IntersectionObserver(
+  playbackObserver = new IntersectionObserver(
     (entries) => {
       for (const { target, intersectionRatio: ratio } of entries) {
+        if (!demos.has(target)) continue;
         if (ratio >= 0.36) visible.add(target);
         else if (ratio < 0.2) visible.delete(target);
       }
@@ -200,18 +206,18 @@ if ("IntersectionObserver" in window) {
   );
   for (const clip of demos) {
     warm.observe(clip);
-    observer.observe(clip);
+    playbackObserver.observe(clip);
   }
 } else {
   demos.forEach(loadPoster);
 }
 for (const clip of demos) {
   const toggle = () => {
-    if (clip.paused || clip.ended) {
-      if (clip.ended) clip.currentTime = 0;
+    if (blocked() || (playbackObserver && !visible.has(clip))) return;
+    if (clip.paused) {
       held.delete(clip);
       manual.add(clip);
-      visible.add(clip);
+      if (!playbackObserver) visible.add(clip);
       start(clip);
     } else {
       held.add(clip);
@@ -219,10 +225,6 @@ for (const clip of demos) {
       suspend(clip);
     }
   };
-  clip.addEventListener("ended", () => {
-    manual.delete(clip);
-    held.add(clip);
-  });
   clip.addEventListener("click", toggle);
   clip.addEventListener("keydown", (e) => {
     if (e.code === "Space" || e.key === "Enter") {
@@ -230,20 +232,7 @@ for (const clip of demos) {
       if (!e.repeat) toggle();
     }
   });
-  clip.addEventListener("pointerenter", (e) => {
-    if (
-      e.pointerType === "mouse" &&
-      canPreview() &&
-      !held.has(clip) &&
-      !blocked() &&
-      !clip.ended &&
-      clip.paused
-    ) {
-      visible.add(clip);
-      start(clip);
-    }
-  });
-  const state = () => clip.setAttribute("aria-pressed", String(!clip.paused && !clip.ended));
+  const state = () => clip.setAttribute("aria-pressed", String(!clip.paused));
   clip.addEventListener("play", state);
   clip.addEventListener("pause", state);
 }
