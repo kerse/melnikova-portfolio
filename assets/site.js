@@ -43,37 +43,62 @@ if (typeof HTMLDialogElement !== "undefined" && document.querySelector(".zoom"))
   view.onclick = (e) => {
     if (e.target === view) dialog.close();
   };
+
+  let request = 0;
+  dialog.addEventListener("close", () => {
+    request++;
+    image.removeAttribute("src");
+  });
   document.querySelectorAll(".zoom").forEach((link) => {
     link.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      image.src = link.href;
-      image.alt = link.querySelector("img").alt;
+
+      const thumb = link.querySelector("img");
+      const token = ++request;
+      const preview = thumb.currentSrc || thumb.src;
+      image.alt = thumb.alt;
+      image.src = thumb.naturalWidth ? preview : link.href;
+      if (image.src !== link.href) {
+        const full = new Image();
+        full.decoding = "async";
+        full.src = link.href;
+        full
+          .decode()
+          .then(() => {
+            if (token !== request || !dialog.open) return;
+            image.src = full.src;
+            if (level) size.disabled = level === 4 || image.offsetWidth >= full.naturalWidth * 1.6;
+          })
+          .catch(() => {
+            /* Keep the readable preview available. */
+          });
+      }
       dialog.showModal();
       resize(0);
     });
   });
 }
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const canPreview = () => !reduceMotion.matches && !navigator.connection?.saveData;
+const saveData = () => navigator.connection?.saveData === true;
+const canPreview = () => !reduceMotion.matches && !saveData();
 const start = (video) => {
   video.muted = true;
   video.play().catch(() => {
-    // Native controls remain available when the browser blocks autoplay.
+    // A tap or keyboard activation can retry when autoplay is unavailable.
   });
 };
 
-// Keep the original card stills until the visitor asks for a preview.
+// Use the still already selected by the browser while the preview buffers.
 for (const card of document.querySelectorAll(".project")) {
   const previews = [...card.querySelectorAll("[data-preview]")].map((still) => {
     const video = document.createElement("video");
-    video.muted = video.loop = video.playsInline = true;
+    video.muted = video.playsInline = true;
     video.preload = "none";
     video.setAttribute("aria-hidden", "true");
     video.className = still.className;
     video.width = Number(still.getAttribute("width"));
     video.height = Number(still.getAttribute("height"));
-    video.poster = still.src;
     const restore = () => {
       video.pause();
       if (video.isConnected) video.replaceWith(still);
@@ -85,7 +110,11 @@ for (const card of document.querySelectorAll(".project")) {
     if (!canPreview()) return;
     for (const { still, video } of previews) {
       if (!video.src) video.src = "assets/videos/" + still.dataset.preview + ".mp4";
-      if (still.isConnected) still.replaceWith(video);
+      if (still.isConnected) {
+        video.poster = still.currentSrc || still.src;
+        still.replaceWith(video);
+      }
+      if (video.ended) video.currentTime = 0;
       start(video);
     }
   };
@@ -102,57 +131,126 @@ for (const card of document.querySelectorAll(".project")) {
   window.addEventListener("pagehide", hide);
 }
 
-// Adjacent recordings illustrate parallel flows. Each can run, pause and seek independently.
+// Warm only nearby content. Full-resolution stills are reserved for the viewer.
 const demos = document.querySelectorAll(".study video");
 const visible = new Set();
-const autoPaused = new WeakSet();
 const held = new WeakSet();
-function suspend(clip) {
-  if (!clip.paused) {
-    autoPaused.add(clip);
-    clip.pause();
-  }
-}
+const manual = new WeakSet();
+const modal = document.querySelector("dialog");
+const suspend = (clip) => {
+  if (!clip.paused) clip.pause();
+};
+const blocked = () => document.hidden || modal?.open;
 function refreshDemos() {
   for (const clip of demos) {
-    if (document.hidden || document.querySelector("dialog[open]") || !visible.has(clip)) {
-      if (!document.fullscreenElement) suspend(clip);
-    } else if (canPreview() && !held.has(clip) && clip.paused) start(clip);
+    if (blocked() || !visible.has(clip)) suspend(clip);
+    else if ((manual.has(clip) || canPreview()) && !held.has(clip) && clip.paused && !clip.ended) start(clip);
   }
 }
-if (demos.length && "IntersectionObserver" in window) {
+const loadPoster = (clip) => {
+  if (!clip.dataset.poster) return;
+  const poster = new Image();
+  poster.decoding = "async";
+  poster.src = clip.dataset.poster;
+  delete clip.dataset.poster;
+  poster
+    .decode()
+    .then(() => {
+      if (!clip.readyState || clip.paused) clip.poster = poster.src;
+    })
+    .catch(() => {});
+};
+if ("IntersectionObserver" in window) {
+  const ahead = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        ahead.unobserve(target);
+        if (target.tagName === "VIDEO") loadPoster(target);
+        else if (!target.complete) target.loading = "eager";
+      }
+    },
+    { rootMargin: saveData() ? "80px 0px" : "950px 380px" },
+  );
+  for (const target of document.querySelectorAll('video[data-poster], .stage img[loading="lazy"]')) {
+    if (!target.closest(".hypotheses") || target.offsetWidth) ahead.observe(target);
+  }
+  // MP4 headers are at the front. Start buffering just before a clip enters.
+  const warm = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting || !canPreview() || blocked()) continue;
+        warm.unobserve(target);
+        if (!target.readyState && target.paused) target.preload = "metadata";
+      }
+    },
+    { rootMargin: "240px 0px" },
+  );
   const observer = new IntersectionObserver(
     (entries) => {
       for (const { target, intersectionRatio: ratio } of entries) {
         if (ratio >= 0.36) visible.add(target);
-        else if (ratio < 0.04) visible.delete(target);
+        else if (ratio < 0.08) visible.delete(target);
       }
       refreshDemos();
     },
-    { threshold: [0, 0.04, 0.36] },
+    { threshold: [0, 0.08, 0.36] },
   );
   for (const clip of demos) {
+    warm.observe(clip);
     observer.observe(clip);
-    clip.addEventListener("pause", () => {
-      if (!autoPaused.delete(clip) && !document.hidden) held.add(clip);
-    });
-    clip.addEventListener("play", () => held.delete(clip));
-    clip.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse" && canPreview() && !held.has(clip)) {
-        visible.add(clip);
-        start(clip);
-      }
-    });
   }
-  document.addEventListener("visibilitychange", refreshDemos);
-  document.addEventListener("fullscreenchange", refreshDemos);
-  const modal = document.querySelector("dialog");
-  if (modal) new MutationObserver(refreshDemos).observe(modal, { attributeFilter: ["open"] });
-  reduceMotion.addEventListener("change", () => {
-    if (reduceMotion.matches) demos.forEach(suspend);
-    else refreshDemos();
-  });
+} else {
+  demos.forEach(loadPoster);
 }
+for (const clip of demos) {
+  const toggle = () => {
+    if (clip.paused || clip.ended) {
+      if (clip.ended) clip.currentTime = 0;
+      held.delete(clip);
+      manual.add(clip);
+      visible.add(clip);
+      start(clip);
+    } else {
+      held.add(clip);
+      manual.delete(clip);
+      suspend(clip);
+    }
+  };
+  clip.addEventListener("ended", () => {
+    manual.delete(clip);
+    held.add(clip);
+  });
+  clip.addEventListener("click", toggle);
+  clip.addEventListener("keydown", (e) => {
+    if (e.code === "Space" || e.key === "Enter") {
+      e.preventDefault();
+      if (!e.repeat) toggle();
+    }
+  });
+  clip.addEventListener("pointerenter", (e) => {
+    if (
+      e.pointerType === "mouse" &&
+      canPreview() &&
+      !held.has(clip) &&
+      !blocked() &&
+      !clip.ended &&
+      clip.paused
+    ) {
+      visible.add(clip);
+      start(clip);
+    }
+  });
+  const state = () => clip.setAttribute("aria-pressed", String(!clip.paused && !clip.ended));
+  clip.addEventListener("play", state);
+  clip.addEventListener("pause", state);
+}
+document.addEventListener("visibilitychange", refreshDemos);
+if (modal) new MutationObserver(refreshDemos).observe(modal, { attributeFilter: ["open"] });
+reduceMotion.addEventListener("change", () => {
+  if (reduceMotion.matches) demos.forEach(suspend);
+  else refreshDemos();
+});
 
 const up = document.querySelector(".up");
 if (up) {
@@ -346,4 +444,10 @@ for (const strip of document.querySelectorAll(
   observer.observe(strip);
   observer.observe(slides[0]);
   update();
+}
+
+for (const img of document.querySelectorAll("img[style*='--preview']")) {
+  const ready = () => img.classList.add("ready");
+  if (img.complete && img.naturalWidth) ready();
+  else img.addEventListener("load", ready, { once: true });
 }

@@ -16,8 +16,10 @@
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css?v=5" />
-    <script src="assets/site.js?v=5" defer></script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/newsreader-460.woff2" />
+    <link rel="preload" as="image" href="assets/images/intro-01.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="assets/site.css?v=6" />
+    <script src="assets/site.js?v=6" defer></script>
   </head>
   <body class="smart-scenarios">
     <a class="skip" href="#main">Skip to content</a>
@@ -37,6 +39,7 @@
       </nav>
     </header>
     <main id="main">
+      <span hidden id="playback">Tap or press Space to pause, resume or replay this demo.</span>
       <article class="study butter">
         <a class="back" href="index.html#work">← All work</a>
         <div class="lead">
@@ -72,10 +75,13 @@
           <div class="stage phones reels">
             <video
               aria-label="Starting a routine"
-              controls
               playsinline
               muted
-              loop
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-describedby="playback"
+              style="--ratio: 0.491667"
               preload="none"
               width="708"
               height="1440"
@@ -85,27 +91,35 @@
               <a href="assets/videos/intro-01.mp4">Play video — Starting a routine</a></video
             ><video
               aria-label="Setting a condition"
-              controls
               playsinline
               muted
-              loop
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-describedby="playback"
+              style="--ratio: 0.491667"
               preload="none"
               width="708"
               height="1440"
-              poster="assets/images/intro-02.webp"
+              poster="data:image/webp;base64,UklGRloBAABXRUJQVlA4IE4BAADQCQCdASosAFkAPvVkqE6qpaOiONN8AVAeiWdkeQAMXLUUNOEJDpbl6UzLiSCdmCxqbitfkwPVWybSECT3T34OlHSwDiTSlmKA5UwEWNwAGdwDmheQxSAA/uv8ur27j3nE1H7RAqSKdy6h8sCZHRH9WUjaTTzr2hA35ecp35xGSgFuoMLEVfEtni9R7LoeeVGZMHDRumFMHRPLsPzJHWJ5EBSaej84jMONggkRbkx2JeyXFYiyCjDiWj0xcTWIAJGHK2Ua6ZRVIb3WatXqWw1RRwlcR1uW3tD1hZQ7JZGldylqG09DNvJXiZu2py6tWOL7n6jFLIFAc4qyx3kdZzUTTlnceLHh81zPFfKwI9jOu9w4L9FevZipgwHwBEvINQHh2uT5FMSQjdNi3Z3g6F4MU35MntiA1V734ejoYwiQPhDzNPR5miF10BRVweAA"
+              data-poster="assets/images/intro-02.webp"
               src="assets/videos/intro-02.mp4"
             >
               <a href="assets/videos/intro-02.mp4">Play video — Setting a condition</a></video
             ><video
               aria-label="Choosing an action"
-              controls
               playsinline
               muted
-              loop
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-describedby="playback"
+              style="--ratio: 0.491667"
               preload="none"
               width="708"
               height="1440"
-              poster="assets/images/intro-03.webp"
+              poster="data:image/webp;base64,UklGRjoBAABXRUJQVlA4IC4BAAAQCgCdASosAFkAPvlork6qpiSiLjQOYVAfCWkAABJNHRQ1CkuibVze2JwlWPm1ew6xYECulLIrMpxMtJx3AjMIAKWVyO3OTgAaxH67pkR6wBznSD+7b3ieQAD+6/y6vbuPecTUftDpQiRumPDWB+bpetIEK/rN1JSIM9gFl2Ao/+whX8eguD37lLai6gLwcv5NaGsoUPH/H2mUls1kum8hU9ulhMxsCURPxaDfhuqH3BJ7bX7BGLjann272WHePcC3LIqcFJEnkZuspJ8EgUCgEAnhLhsvQvXwL1/9liYMho95H4Y1Wtd8pRAsGbIy9whk/KBNowggJtJHcwArgLnOrScOeTnEut3DZiG20tTORFXNWOR6S2TvKq9Y1fUH4cc+HcgU+oTD2PqXeEAAAA=="
+              data-poster="assets/images/intro-03.webp"
               src="assets/videos/intro-03.mp4"
             >
               <a href="assets/videos/intro-03.mp4">Play video — Choosing an action</a>
@@ -136,7 +150,16 @@
                 href="assets/images/competitive-analysis.png"
                 aria-label="Enlarge image — Competitive analysis"
                 ><img
-                  src="assets/images/competitive-analysis.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRpYCAABXRUJQVlA4WAoAAAAQAAAAKwAAOQAAQUxQSDcAAAABN0CYbeSvut/lAKoREYFrQFPbSv4H3Y1ABCMQhf5J3nF2iOj/BGwLrBF62pBeul+JNiRom6gBAFZQOCA4AgAAsAoAnQEqLAA6AD8BcrNTqyYkoqgVWqlgIAlpABXAHanXebR1iA0gX5f/gOfT0CU0RhrZzm/ALmi3n892yi6zB3+lo8F7w/jvmkhEsPVE9tPTBa5VQcGZc6TlgYHHAAD+YDJheeGI5h3ahAZ5/CtwpcM7KuRuabWdi1B3m2zdvZ3aLwah/04uf9k+zZ5QCiUS9xaJuafDShqCKwHQ3rwv6HTGwfEKf6zm1Flft0X8r33BVfAWZZWVAyhn5CuAyD3dHe724chNPyrTG06Ha/DtuaXB0ErVlBoK/BRwg7mr3Z9ErHqJviiWCw7ZVYuXf3q+pLyzjOxOlVSptZRvnIxcHbAKXb2fFUz1OiHw+b6mWIZI+L49oDQgR0TahAgvBetzgqjE0zsPqSDCsFbovJgZRzhigJ8MoUmUmCPs+IwwJli8PxcIrhM9NHSfuMHO1MN2ytfaA7dEPqSRwrfj91+3sdo4/zqg5S7M/1hOQkJ9vcmR64kpf7OyTXJfebdeh+b/Trw64rof+JhGymW1IEpZmq4YfGlLdme94725YqdCuX3ltean/hG/YjUX363PW8C/0+ri7Z1wyMKZEeHJd4O0fQWgMdFrwUSgmbMUEIEtn/UT3rUaX3DIT8gXp+mEmPn7RsZE5MK407jwAdmeJLtulsIQE9Jjc60JvqOjB1s3ZeMKKlV+deUfleaqE3U5St2FZchhjESmZD/4rFXQZCSnkJUzQFmTbpuI/n8omHaJwu+AuuejVAAAAA==);
+                  "
+                  src="assets/display/competitive-analysis-980.webp"
+                  srcset="
+                    assets/display/competitive-analysis-980.webp   980w,
+                    assets/display/competitive-analysis-1800.webp 1800w
+                  "
+                  sizes="850px"
                   alt="Competitive analysis"
                   width="3191"
                   height="4176"
@@ -163,7 +186,16 @@
                 href="assets/images/user-flow-01.png"
                 aria-label="Enlarge image — Smart scenarios user flow chart"
                 ><img
-                  src="assets/images/user-flow-01.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRjYBAABXRUJQVlA4WAoAAAAQAAAAKwAAIQAAQUxQSDwAAAABT6CobRuIP9vuek6mERGBIfsHNZEkRbu8KRJOwklAApKQgOyJiSL6PwHDAuMKXWlmi8kfpTBHTE4T8QBWUDgg1AAAADAGAJ0BKiwAIgA+9WqpTqqmI6Ix2ZwBUB6JYwBWAQ/43gDZg7UJsu8ab80RmoVd21cV8ghp1+IS/AAA/vGn03Af5PPxBhGgz0Cys1Hy7Iv9h2u5JojTevcYY9O7sBHXJNWbUVmzmbabKl2GbS3c/CnNL9cPYb/0XvSRnVsLEh5lsLyY96Frb8Mu+FPmMuMnXbFJPUq0yQeI0VJWqwQoUniEFHeqPz6t7jSKIRYj19SvIHeQMvMpzMEKVhX8t/DVoiPkC8IBGoVDFnLik28p0nGkIAAA);
+                  "
+                  src="assets/display/user-flow-01-1300.webp"
+                  srcset="
+                    assets/display/user-flow-01-1300.webp 1300w,
+                    assets/display/user-flow-01-2250.webp 2250w
+                  "
+                  sizes="1160px"
                   alt="Smart scenarios user flow chart"
                   width="3191"
                   height="2451"
@@ -174,7 +206,16 @@
                 href="assets/images/user-flow-02.png"
                 aria-label="Enlarge image — Smart scenarios user flow details"
                 ><img
-                  src="assets/images/user-flow-02.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRkoBAABXRUJQVlA4WAoAAAAQAAAAKwAAHwAAQUxQSDkAAAABT0AmbeNfb992sxER8Z/fCGoiSYp2eVMknISTgAQkIQHZExNF9H8ChgXGFbrSzBaTv4SZIyaniXgAVlA4IOoAAAAQBgCdASosACAAPu1gp06ppaOiOrZoATAdiWUAfyUwQWQB6CGx0Uui4naLy9zl9jkDqN2GIyoV/QAA/vNenSlAbprxC7SsDKt16AXF6UgnQ7R847ymCYiUDxsTUoxswE7T6l7xe+tkwm9JZEN0MnaSacgRDspSOTgLVuWMzVbN1xn02alTD8lcC4wC+bB9GFy4wCh05Peakc4KCRbF/Rcc16g8aBSs05WqhWkmk1g2LjeDgJw2Oajuzt7t2qXLh+tWssPVWtCMFuTKDGCCE4DltaUPJiUi5elbTZylyrJwVHMyAdRAbuMAAAA=);
+                  "
+                  src="assets/display/user-flow-02-1300.webp"
+                  srcset="
+                    assets/display/user-flow-02-1300.webp 1300w,
+                    assets/display/user-flow-02-2250.webp 2250w
+                  "
+                  sizes="1160px"
                   alt="Smart scenarios user flow details"
                   width="3191"
                   height="2337"
@@ -201,7 +242,13 @@
                 href="assets/images/prototype.png"
                 aria-label="Enlarge image — Wireframe sequence for building a routine"
                 ><img
-                  src="assets/images/prototype.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRv4CAABXRUJQVlA4WAoAAAAQAAAAKwAATgAAQUxQSD4AAAABT6CgbRuGP979GxoREYCATrRBTSRJ0f2kSDgJSEACkpCA7DFAEtF/AUli0JhSAfUV1FzKbLr/gjGHbijRD1ZQOCCaAgAA0AsAnQEqLABPAD8BbK1SKyWkIqib/FlgIAlpABSC4Jtnv/FeB8vxgVp8mllKtiGeQsvC8il9VwEPuk3Rg7O+q+tSDTvBZG95O2F2+GZmUK1z7xVPlnpQsOjJkysz4mWjvHcF7MT0AAD+8b4nj0+r0ioe7C0C5n4mr4rnK/2nS2TwJLDMIAxfVPfsbkuLDAIPFv9fmB01bPE+/fYG2sCNlDUYIEbmlSAfOaqwL0Pe/5a8qnmJzcCsiB3oPc9sZ6DpstAbfnL3MR643KigW8jHsWy2exD6vsGu1hPZWO2cK924ZEiFjrxSlvfMCHd0w5CmcMn1W6zI7vxoEIziQW/pq8H62w5TmDdvg0+x8nam3Qi8zwZjN5G5mvmK3lg2Or8gRSGJs82/WeArexX6eylLdZQri0PasXMFrQuIOGFJDrMiIjq+t3HaFEHU/TahEI+ZfdxAZRXQypi607+sCEKcu7VtIB3DexZsXaE/kUcrdpu541fbWzrTCTeuyQr/dU87hlnSdOk32A1fMOObE8DoXIU9nKyNiLvavujgx4vFdQhILv0FVK9d6TMXghFaOjVyHvudKL7Tb6rg+0xynRlLlmgD/i/yMaNDtfdaoB4oNgXOLW2Hzs5ivnf/L0ZsG+z9l/q0TeKl31L1cAssypJSe0TV57HDakBj6wHZLPV9ZLvAkaiw3j1m7JpYxDbwePgQWWttFMHa4MgR9hsLDrRLaSsw6telht12OTT+UePiH8mtmj6PhNxFR7l4gvbnthIahDH1JkFGDI0ylXdX/ioIEYBD/7OL8cAmhocl9xzsaSlWt2B8N/mmDC+/n+W/TheQkClt2sZbKuv1mXFMBpJ7yDtaC56DRtp2vKwvGSv7ZCPCgTnVBHIdAQAA);
+                  "
+                  src="assets/display/prototype-980.webp"
+                  srcset="assets/display/prototype-980.webp 980w, assets/display/prototype-1800.webp 1800w"
+                  sizes="850px"
                   alt="Wireframe sequence for building a routine"
                   width="3191"
                   height="5727"
@@ -235,7 +282,11 @@
                 href="assets/images/device-list.png"
                 aria-label="Enlarge image — Condition and action device list"
                 ><img
-                  src="assets/images/device-list.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRrgAAABXRUJQVlA4WAoAAAAQAAAAKwAARQAAQUxQSEQAAAABZ6CobSSHP9r91SumERGBfyDyl0FNJDtVUtIFB2CDGnx8BSAhktCAuhNAFdH/CQgqYLqCWlfGhTk/rYhmF9R6aRXcD1ZQOCBOAAAAkAMAnQEqLABGAD8BfrhWqyelI6IokWAgCWkAABBKelqiacA3YAD+8FhujGGwjwOuNcUx3UqE3WrdVza8F3J0ZhSvjv3hnma6hkJE/QAA);
+                  "
+                  src="assets/display/device-list-1322.webp"
                   alt="Condition and action device list"
                   width="1322"
                   height="2099"
@@ -252,7 +303,11 @@
                 href="assets/images/condition-action-logic.png"
                 aria-label="Enlarge image — Conditions and actions operation logic"
                 ><img
-                  src="assets/images/condition-action-logic.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRogAAABXRUJQVlA4WAoAAAAQAAAAKwAADQAAQUxQSDgAAAABT0AmDNE/p0sIViMiAv3IoCaSpGiv6gQ8Ds7FGQEH5HjB9ETEEf2fADeBcQUbE/ruSrQFz17geVZQOCAqAAAA0AIAnQEqLAAOAD8BcrBSKyakoqqoAWAgCWkAAFH2AAD+8FKXGRYUBsAA);
+                  "
+                  src="assets/display/condition-action-logic-1545.webp"
                   alt="Conditions and actions operation logic"
                   width="1545"
                   height="479"
@@ -281,7 +336,11 @@
                 href="assets/images/begin-01.png"
                 aria-label="Enlarge image — Smart scenarios list"
                 ><img
-                  src="assets/images/begin-01.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRlACAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSAkBAAABgGvbturkjFgFX+HyG5Aar+FH8gEpU6VK70mFS+3uEjc6573k3nc3LhvpGCMiJkBc0hbaq99alvXwyZZl3V7uh3vEJS4ZvwKustls1obBJzZz2Wz2GrifFJf0N6B046U2n+o0XmplzKD4VqFAqXHY4ocDUo3RABSLQjDCoxGNQ/NMpZhm0kyzf68iDNH1j7UNhygF/UMtwyHKwvDMUC0TGZSp6jmm2jlTfQaaKE11AIcoB0OUZapRVYkcrOR4NGbW4PDMpaB5ZjNU6X+bUkwzcaapCBRPLMCjEPTDGBKNUd8aFIfGUasMNKG0+SqjmwZD4pKxaxh8ucH9hLjEJR2hQ+ur7JNwn7gEAFZQOCAgAQAAEAgAnQEqLABZAD75aq9OqqYpoi42DZlQHwlnANUFjQJLxSOWhRuJgyCkGRlD7R69TfCVV0qwAp06FModUy/kRmgCKKK8V+LFAAD+fItbfeZcL+PU79Q76aG8fTxz3TolsfPfoeGIf/yoFI5n7idOU1FseqN2kccErweoAmA+BmXgwL/+CtQNgg8ZWWJp3/9cX45ZuyOH7QTfFbOxKexF5QEi2AWmWe9B6YYjj5btUxXRhGSgvye63O/LX1DIKbPjUIlT1Ht9hQbkr+Ag5gsE/6JaO6kcO0hqEm84HoGDACYfOT1tfcRz1NC/FhSske7biz0sC9ePElDhvobGAthA3eHpd8Uh8CgOU9CvnGDyCogZCmaRBCTMufd15wtNrAAA);
+                  "
+                  src="assets/display/begin-01-624.webp"
                   alt="Smart scenarios list"
                   width="624"
                   height="1269"
@@ -289,7 +348,11 @@
                   loading="lazy" /></a
               ><a class="zoom" href="assets/images/begin-02.png" aria-label="Enlarge image — Start screen"
                 ><img
-                  src="assets/images/begin-02.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRnACAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSPgAAAABgGvbturkjFgFX+HyG5Aar+FH8gEpU6VK76Fyq93dHUqN3nPPbnkb6RgjIiZAQtKW2nt+rwb6/nKQ7pGQhGT8FWa1SqVq+FKrVio1M1QmJST9DTi1oL06s0GJrcGBUnHUEocHqWI0AcfikMzwKLJ5KM90iWm2zDT397qDEb39WDvwRCXoD7UCT3QF45mlWiEyPFC9XDM9XzC9zEKJylSH8ETXMKIrpmeqJyKP1Wsexew6PM98CcozN0VV/repxDSbZ5rOwPHkEjwOyTjMSBSjsXU4DsVxqww04dSCMm0ahiQkY28wBG6oTEhIQtKROqoFVT9N90lIAFZQOCBSAQAAMAoAnQEqLABZAD8Baq1QKyWkIq40DZlgIAlnANRxXKDXBW8mxm76hr6pljR+HaHm3vQG/YPwe6xUzj4M+u3pbynxKIvxRAzEHKKg/P0/wPNqLS+TPCGXa9iAAP58i4hIh3Ob8ep36h300N48990x0S2Pnv0PK+qySBUq9x9J0WxvEGVAKTewFXW58D3WKXTsRtCRaiMBB4+776n/Egcl87l4vJIOv52DGXMGRPuppASdherlJql+h4iM5lRteMgQE82CzunOK8QWtStMHilbXzP1vx0wf/F9aYMAcHQ68u2526IzrfEIICu7VAnMqlcd+saX3JlAkfzGPP4icuwszPktCSQ4Q8giFxULxGwJlPCqcnBMsRjONtUTnR5FBiQcKkrW3RFUuE8CAfA5tWDGAtg9wBNmP70CHClD0aFwVJcUC4K2k/tLA092UJ1J+bDbcAA=);
+                  "
+                  src="assets/display/begin-02-624.webp"
                   alt="Start screen"
                   width="624"
                   height="1269"
@@ -297,7 +360,11 @@
                   loading="lazy" /></a
               ><a class="zoom" href="assets/images/begin-03.png" aria-label="Enlarge image — Choosing an icon"
                 ><img
-                  src="assets/images/begin-03.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRiYDAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IBICAABwCwCdASosAFkAPu1mqE6ppaQiM5i9sTAdiWQnmFWAbwB0aPhCTt2jd0H3pn3vlDml1ZNAIGlxODCM9CtRqZaZAouSRTYiw8TkK7cG/BWiS4CVfB/0dIcRb1kZZiucDGwLf/AAAP7bMA9NR1sMM0v9ZWVtlsJQxg5LqhgKj7psDI0La9teWojInjM+hQVMT+2iyoKoabGj35nEv5vPaQcpBelg8wRleNKxQlUBUmv0+SN7cibrYF2GpnvNzCx3kRYyVwlxXTMpFXxfBitHi0n9S3GmMq//9js1HeRm7xhXOJb+NIrjL4ALXfr0CJa78NeRgvcQNjoX6Ys9xPUWrLw0xjCc7vJBglM1uWJdd3XEA9mKJvoZ5YSkNu4vEy/WLL43nKqX8o7aNYkEkGIdFrcXdfLE5z6r0i7OnfulIFwJ5/ouaTmjoobZx2NqzhuuHGkJO7ZxTcjqqY1J2XrRR/ior00SghpSNIIvZ+eCcWhxdbnGz7UK0ZwTwB4J46UI4LGd0MAj+E9VIrQHNICuEs5leVV7ftT/hvfnJuho4DN5Cwb/nuKyJQjuravjw1NjVxJCXiOMNmRSJFIWGXVhWwvAe3/iMlh9WP2HEKUukfD3nYJjRvGY4hdDJqDMTmGslJ7X5dFyVrbxBz3eMWicS8Uyk/MwTFBtND9/DsDhAEfKaixZvsk6NEz3n+zCqP6yGIAAAA==);
+                  "
+                  src="assets/display/begin-03-624.webp"
                   alt="Choosing an icon"
                   width="624"
                   height="1269"
@@ -326,7 +393,11 @@
                 href="assets/images/condition-01.png"
                 aria-label="Enlarge image — Condition setting"
                 ><img
-                  src="assets/images/condition-01.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRl4CAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IEoBAAAwCgCdASosAFkAPvVmrk6qpaSiMdZs+VAeiWkAC/XAmknBnMOux1Rv8pps79BeIQLAqzIkLDZ4jLNax3DyLfAhyVdqK+5wFLlHdONiXjUscg1fEs+DXuZyUQAA/r3NzxD64HOTkJjZimdoij/8a3MQy41Ku9iTG3A/EVx7HCTUFCSfA9BZtZsNjagkq8Ouln27ptD80OczbDFzCWyrSHWGXflCe5RArkXfTVeRtT5VG0IzOL/sgAj1wVlklMtMoPkmSf1WvQSxa0FmDGsForCWxa4ClWv2mwBKxaOszuNBrOsbhub/J+4TkDXkxD62F8FzLUeaRpM2kUot2lQjlPL5ehKgdYvMuT+7SSoRkRNy1Tj3SgPzrBujjBPMDD9o8BbacmoUHGJcOSDwjB+qwJqavkQ/QFqZAEQS44a3OiyYfjy++8HEf8Ew8AA=);
+                  "
+                  src="assets/display/condition-01-624.webp"
                   alt="Condition setting"
                   width="624"
                   height="1269"
@@ -337,7 +408,11 @@
                 href="assets/images/condition-02.png"
                 aria-label="Enlarge image — Condition type"
                 ><img
-                  src="assets/images/condition-02.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRkwCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IDgBAACwCQCdASosAFkAPwFmr06rJSSiMdM8+WAgCWkAABJq4fCHtJ1RxyzMj3FTl10v2B70fxjzbz4354J6juwSHdM3v9g6ha7vrCxWLcu6CryZ7/AAaWweAAD+vc1HD58xXybXf3OKNjk8rFDPV3MRu87AlV/aNAKvkcGsw+juYXEyE60S8GVQXxxL+Pn80OczbrnN296GnHTq4vhfLxFd4Ot77Efbl9TEMjkmuUw1/EUDf2QAR+BWhDThw0NbK9C/UNUKhNMEXPfqRWQyg/SKriAuoCOPHTuAzmwBFRj537wbK30b2z+KrDHBV6YG1YNOK+O6Hl5MHT/oyBkvgPIL73fCZ7O5AJ8i6fG+KOOTkCAJ0enJCDKjTNcL1lfHhgy3rZPxZfgfE5SgryFPMFC3no4bR62GDACAAAA=);
+                  "
+                  src="assets/display/condition-02-624.webp"
                   alt="Condition type"
                   width="624"
                   height="1269"
@@ -348,7 +423,11 @@
                 href="assets/images/condition-03.png"
                 aria-label="Enlarge image — Time condition"
                 ><img
-                  src="assets/images/condition-03.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRtYCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IMIBAABwCwCdASosAFkAPvFgqU6ppaQiMds9+TAeCWMA1ZEAOfVPCeXwJvjGKkl+Dv8J1ocNKGML9dz7QdIEw0sTR3iKR7catrNBr7IqVnvbpvk2RRy8cNXVTscCQrHLiZtJ3ySWjzrAAP69NGpYVBJwLTKfTlf41/CcfvUz6ZOZTexFNc5zhSgpOaUQpR7Ro5DtvYKkzeeHVMxCr7nLNBDPiX/0XDOvPZ+6ezRnU2KDU/noyXALOUu1cGhB/aEN145djOncbTfK8uagoHXLjqzrIkE/YNlS/5GVh+FUHs5Ob1L8QqoHxLJI68mseksA2V7DG0TNFQFroLhLUaLGYUJFLAcDodxw+U+/0sdvN/rrJi0PD1Qxs2G1A/8UqETU5NnTIHR2eo1yCsVPgZpApt27cxRzHtto7DewwFi54xfjZ4ItgWtuUIKVXPjODD1EoWIzaB0mrqkAcn2IBnfAWW1kUN9G8Dj9yq/07G97wH/9WMbWFXYqpflcOf8CGpYShLCkSzdjFFJ0Dzo1mQg80RldoXmLnDvPiWFUGD5bLorNjjx/0AlwctY54HEtgb98ZhOznJvCcP7C/JEtG09qt0GDbLUAAAA=);
+                  "
+                  src="assets/display/condition-03-624.webp"
                   alt="Time condition"
                   width="624"
                   height="1269"
@@ -375,7 +454,11 @@
                 href="assets/images/condition-04.png"
                 aria-label="Enlarge image — Condition list"
                 ><img
-                  src="assets/images/condition-04.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRqICAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4II4BAAAwCgCdASosAFkAPwF0s1OrJqSkKPM6cWAgCWcA1YAIHaEBfMGxFZxhPPZMweB5TwEMnEmpZHPbbsrTz6ywsGl3PNScesF667uM4533Pbf4XZEm+/AjJ4XuhgAA/nqTHF7xAVP49ePPwiPne4LbGxS7LNnZaR/dVuwtOh1UWlg0+hi+LcyjOE8w9sYD41PSlSADO5T+m4Hlex1B9gyYSsZYF75kmzI+camm/KQPMIsFuNVCEwLmAZXc2WhmofdOTvvWN9JKd5EbigILFrEMHKnGoydl0jIAoSStH1j7JUd7wisVa+y07uuR+2bE2+y/UWX6/jo61IDOomMxslJFwrDCOTLZxTJvYjAoDRpgzVRLI4w154weMCZVrlda6PIVSjAJDTdOmcQPTaLuQOheuDDwXl5P4fNgGupj4yX4+uQeZpaNiFq1WPHN9N0ztPKptqRFtTgBKmHXUCKqxvWPi4WSWVkcv0dDYwFjYTrJF3lqoKUOOTfXkgCDRkXr4+2SK9kwULesYGdFlel48gAAAA==);
+                  "
+                  src="assets/display/condition-04-624.webp"
                   alt="Condition list"
                   width="624"
                   height="1269"
@@ -386,7 +469,11 @@
                 href="assets/images/condition-05.png"
                 aria-label="Enlarge image — Air sensor selection"
                 ><img
-                  src="assets/images/condition-05.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRkwCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IDgBAABQCQCdASosAFkAPvFgp06pryOiPHMMAeAeCWkACBVBUmdSO0HZejOPURYUE1jCY20Lz+7wT/WcPhdc9OtBDlYUBbSJJAsNY5FU6EFRpvyUTqDjAAD+fIyA73iAqfx6nfsSXaZyYPKTZDw5cXktbBlbG6zLAMQWPIkxa8CPA+lGnscKMn4eYeFn4iC75wLlOtM6QPFK1Lr6L2rq3fuhW6TsU87E5yn/t36ScZqmpYYAo8iNmNlE+FHuuJjg/mxCSQe2U3JUxE/jdwGzOb/1U58nQPf/F1eI9vrAMapEuiniNGXLHhkHPpzJsXE5Ty2Za4tR9ecA8D6KF0CRlIGqQ77AaJQ8zpPZdUOiD86wbo4iqW1d1v1bAYhfyCnWc6YPzsmu6pyvWitW3SdEh/BdzsEWoGT+CzAAAAA=);
+                  "
+                  src="assets/display/condition-05-624.webp"
                   alt="Air sensor selection"
                   width="624"
                   height="1269"
@@ -397,7 +484,16 @@
                 href="assets/images/condition-06.png"
                 aria-label="Enlarge image — Temperature condition"
                 ><img
-                  src="assets/images/condition-06.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRvQCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IOABAAAwDACdASosAFkAPwFor1ArJaQisBVbiWAgCWMAzoX/54cY0XIgurFO+Pj3c2AWwHXTb97YWB0nl7EUHpaMbGVJUC2M6WWzCSDLjnCnLmZ9F4hYhx5vb0u4cM+NdISUWqr4CBlYykTWyuYAAP7bMTfYR4ud7NSS7pY+Lh535Xo3bFiONdr6SCkjew3Ng9h1DWvSKiiHUI4NKGW/ShkJMhgobFBmZsPg/agT7ysTDrwkK95wL03H3xMwunAGgPOTWWVUp5ChKmuu0kp/O4gIf6kCkh8CWXo/OfThTg1j1C+iU6bcpxkoA4+ChVDB1hB5GEXsLFoNfIxz/oOQVQq6FCHh4AiCEf6H8LfMg4CNZRUa7X+oHhCoZBxtlU5P55OWh/AHhnfKKXIjrcDEislzMG8FMB44AyOGGa/z5iYVMHmiaIay8h3nsZPnkIG0IOQ2Z18Czg5EWMTF5ytRIPt5521aqPvP3vqBy/DxO1V/GVeh9sJF04t/jRUsrXrvfVeamYXo33Hwur21+OQb21uyFmbdm5RBnGAGw7ofDaORS8pWP/eBw3XeHPuL124Zoi2TnJok2S1Ldr7VEWFwOeee7ClqRntM5oPZzNrNHURtMnFu3R6aAaBr8yqNtuGzBIUeAAA=);
+                  "
+                  src="assets/display/condition-06-310.webp"
+                  srcset="
+                    assets/display/condition-06-310.webp 310w,
+                    assets/display/condition-06-624.webp 624w
+                  "
+                  sizes="min(73vw,360px)"
                   alt="Temperature condition"
                   width="624"
                   height="1269"
@@ -426,7 +522,11 @@
             <div class="stage phones">
               <a class="zoom" href="assets/images/action-01.png" aria-label="Enlarge image — Action settings"
                 ><img
-                  src="assets/images/action-01.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRmICAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IE4BAAAQCgCdASosAFkAPv1or06rJiSiLjYNmWAfiWkAABwBUnwBXAphm8k098GMGvatWZ8H4aMHytRmF1jbS+mD2NrJE5UI2VDrq0sHiG2YEUdR9oQ6VitwHmZr4AD+vc1HD58xXydapQMgBNnMf18pQQJfzsfxLtCVc0hmz00er/VobzeePYD0p1bb98+fKK+qnPbCgHiBxdUDxX3JLOE/licxX+M9uHs/KQllDbciKiOCLHohFsiQBmypAEPqQgb7UYBECbCbYIPiNhNufCEAUo+FgCnoiRvkAV/5WJvAwtW/3NfV3qGywHilGBwZNQR3qZvbxijghT6SuyrDondIzmFNNGHighUCgvMWwqqCpqC3z/UoSR1nlEhz1R6ckIfZ4vvyw6cmoUHH8s0WTSDAy17kN7NNjByA7Gyw2A+nGrgngujevr5AsQQr6QWJHgAA);
+                  "
+                  src="assets/display/action-01-624.webp"
                   alt="Action settings"
                   width="624"
                   height="1269"
@@ -437,7 +537,11 @@
                 href="assets/images/action-02.png"
                 aria-label="Enlarge image — Action selection"
                 ><img
-                  src="assets/images/action-02.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRlQCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IEABAADQCQCdASosAFkAPwFmr06rJSSiMdM8+WAgCWkAABJq4fCHtJ1RxyzMj3FTl10v2B70fxjzbz4354J6juwSHdM2nnq4AQZsjFiGKPJpait5iAl1KSc2KwAA/r3NRw+fMV8m139zijY5PKxQz1dzEbvOwJVf2jQCr5HBrMPo7mFxMhOtEvBlUF8cS/j5/NDnM265zdvehpx06uL4Xy8RXeDre+xH25fUxDI5JrlMNfxFA39kAEfgVoQ04cNDWyvQv1DVCoTTBFz36kVkMoP0iq4gLqAjjx07gM5sARUY+d+8Gyt9G9s/iqwxwVemBtWDS0rOtF0WAlJsl8kn2o6g+asvle5MHt1wJy5paZrNRKKSqI5IcfsOI9OSEGVGma4XrK+PDEPb27t1Sq23xQZ+Hgqnr8yaxjSJ1cyNYbbo4oQAAA==);
+                  "
+                  src="assets/display/action-02-624.webp"
                   alt="Action selection"
                   width="624"
                   height="1269"
@@ -445,7 +549,11 @@
                   loading="lazy" /></a
               ><a class="zoom" href="assets/images/action-03.png" aria-label="Enlarge image — Postpone action"
                 ><img
-                  src="assets/images/action-03.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRpYCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IIIBAACwCgCdASosAFkAPvVirE6qpaSiM5XdsVAeiWUA1GH/5eBxQ2ibhD7oj9wCvhJ12W7fw+ln1TygB7vTRHpQLRdfn0SJDN0LYMCjVru56iO0F0HeZMCoIS8PcDx0EKgAAP69zc8Q+uB0EGb5q//rPgiBZSHHrfDW8SXRhj5CjtE7OaKaIplmMQ3UbdDjkWK46+5qMoavq98x4Qzo5ZovUH2qJTduUqtuurO9vCbas6T546lxMJ/0HPfuk0vNa8E/Ln9ZRgnp6YZIKnBwxPTEvrZwQUEkKL1PCXsAIUPTN/PL0arscD1cBqgC19qseaUWenxl5lFGEZJ/r67DkANldU8sPl8xGicIkU1ghlCnJVkFXSdfPyK65dWmJ19q4dHmQkPrAZHRxrttL3hlcq/8YRp4e1z/uAiS6NziuuLWdGVPEjcUmd0Sfyx+ode5outsXsdeMm6jLP606JjffSyWqoTBGJPCzT8daK+v3VfCroi2jmd3esDIMYXjRWMo3tTzCoIAAA==);
+                  "
+                  src="assets/display/action-03-624.webp"
                   alt="Postpone action"
                   width="624"
                   height="1269"
@@ -468,7 +576,11 @@
             <div class="stage phones">
               <a class="zoom" href="assets/images/action-04.png" aria-label="Enlarge image — Action list"
                 ><img
-                  src="assets/images/action-04.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRqQCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IJABAABwCgCdASosAFkAPwF0sVOrJqQoKrK6AWAgCWcA09wJhbRBjBmQyRdIFwVBWepsxMa/rJMZcRjLvq0TLamcOuaI+Iva2dlGoDCWjXJlOStHDffHJ2Odb+QFiUGb4AD+erVHZq0Yv/j149KlqSjw7ZlPyHNvCiBLsyq68WY7WsArIgG8vdiXZSj1XcI1sE2+jZhD+yAlBhKLSlhwXBj4rB2ykJv55V9aAsMHb699hFPrpf1+m93r077Wp9K2P4FXDUB0TlsMnwHbRuBL5EM+nUaXjuEkI8R6Btobp4yaE9aUG/p6yOy0S3NEwhQAw9RYOLFBt1J6DooNIJkAiZEPGAtD0KjyDYpBfrVuXuPkcF1HhkimtR0IWeyQ/vQJwxaRIwLPm3eAC5B8tokB6bRjs5/2Ln22fk4Zjc61YxUWmP+PrkRZmxozgb2CqpEuiuu5hC7RU+JetknyyXPpfa+ONB5nXwvO3qqFq64vnbYb1PIA9nVvaN1j1bjeUUiYWm+DQu9/2XUShjF4ZHPQlDX4AAAA);
+                  "
+                  src="assets/display/action-04-624.webp"
                   alt="Action list"
                   width="624"
                   height="1269"
@@ -479,7 +591,11 @@
                 href="assets/images/action-05.png"
                 aria-label="Enlarge image — Chandelier action"
                 ><img
-                  src="assets/images/action-05.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRmYCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IFIBAAAQCgCdASosAFkAPwFqrFCrJaSisBOdUWAgCWkA1JAIAERVk96tX0EpS7afpsSm8mPQ/8SGuAdUpAd6F51jm2mMJdmPoTDXXOK0voYHiD8jabJPn9sh74h0AAD+epMcXvEBU/j148/CI+d7gtsbFLss2dlxCLLgBIaBEu4jKrX3yHa6aa6oiTfNJaR1vYSr7TrnZUE1AeKcjeX7v2sDsCgo4NdINivXXhivcs1bwJRFVYv1oF3unN2ZCXdCGEkWD6VvooXsL2JG/UlxilBSqqP+tAhP3zYSUMQYWFyzEUmMn1XZzph61Yn/Jv2ohbti9poBJDwNl4RVqhUv9XbPn0DVM0Jr1eMVLLfdqp22yYPO/R/0oZ4s3Gt19n1nTKfetlRBVRuwRHiJk1AvAzI0Erf14yayvjB6FCkstkDvKq+SqXmlT2KEwROHhv930gsOWEAAAA==);
+                  "
+                  src="assets/display/action-05-624.webp"
                   alt="Chandelier action"
                   width="624"
                   height="1269"
@@ -490,7 +606,11 @@
                 href="assets/images/action-06.png"
                 aria-label="Enlarge image — Chandelier setting"
                 ><img
-                  src="assets/images/action-06.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRpADAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IHwCAABQDwCdASosAFkAPwFwsFIrJiSiqPZsSWAgCWYAzP/MTAZoYTe28u0BsbyPvhG8SrsgaU5OLUjMZ8oXKxespVjpMAQCSJ1LSprD5K9pYsMCJxd/LzRHHOrEEUkkkqLldFvbpEKQwdk+ogcnXxd4RWN8cd/GyJ1BxrhRx+5pj/UMF3D4wAD+28tKaCPWIm14GHydvH1sLCF2Ywc0VGj6sDq3jHzXjdUOeTk/QTwvnGZxsQej34YDO+VjLxRIAdhbESdNAcbGLL8Y4gKckBi+m0jMp0CpaPDJvWxybuAdCGAaXvRq+2hAGj4t+yZzQhWvs5LeYeZXOLcVGlqIEl44UUcBHWd7F5dUwKXAEfjvnU4nPDQqTHUcmYBtJLsiopvzx5Kk1mtintwkVZPCm/5csQ9LezCkHjCDmipwffo4gzIgDD+eDa+o+qHk9CGSpsvt2ej7gh19msWDnbTSbCKyc9KrUvC/2U4DboSnGEzkBSsjKludOSKdnuuI2Jopzqn8yrxsci6vJLCdNJbeMvzKteVKReoVifcF8P7uDyxwwgSY7CRkTTZFLPowS+klIBNM7sMggmQPfS8D/qHMFnfzd9wU+YrTJSRZxwg6Kz1juV3O7a3SikQNvJG8oxqGWS2O6p5WbaHdXwAlIOKISMNN0209P5EovEWleLLE8xFthQBsXMQqLPNUamZxmsxl3knYEux8YpQV8FChIp8nxKXekfeCESzgsvMxGwDbB0KhDOUVmrtTYYwjgvhUF1maFqHBwhu+3wCeAcTUgIAkxJdLM8ljvkCRaq+2IVoFKiA+zGnjz4+Xg3Wq/QYZpF1Y6+NF8M4+IOtf6zvgNcFr0AA=);
+                  "
+                  src="assets/display/action-06-624.webp"
                   alt="Chandelier setting"
                   width="624"
                   height="1269"
@@ -521,7 +641,13 @@
                 href="assets/images/final-01.png"
                 aria-label="Enlarge image — At least one condition is completed"
                 ><img
-                  src="assets/images/final-01.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRvACAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4INwBAACwDACdASosAFkAPvVkp06qpaQiNVVeqVAeiWMA0oH/54IzGwqwXQGzZNmR2FiCdiYyw/HBK8926ZwqgBRqkrHlgWjwZxP4q7hZtoSnffzDwlWpwq62jr5svo/oehEW5l/CG4nwuuMA9ANip2GUAAD+erQxZq0Yv/j149KlqSjsd1egGGMG/E5YFOoh4d2vaog1cnosj2XCbJ2B2M5a3g4sBRu0J66haIl/YrmlugqzkvZ0KDgboTLIiTTr6L2rq3ft36agnAiSFZqb3ewnwfBYWmyxAEkom7QgKAlV6cOc/KVS54nWb7WhrAdOPH3Q1mLz4OQ9NjJa+5CteW4t45m0qVcUnn5XJd84cDqyEcIpJeI5IaqOQVWMmOlBqCagNZORoZLCntauBKHuG6DnMpAiWJCSG2HUFoPwd0IJ7LCMcN/w3vfuPEWluWmSrITGOnW55eWrjO7rRtynwYSEYSUdV3XVd3fJxZ/Eh68WGjicQ4O6/2akgiXJ3UyJ5+ncA1OdQEu4vwuD4YiedJtkNNnJWuuMn2w4zYFfieji8bbcBECv9PJDSJ+my5UVPIA8rp8TrqsJApMeOqAZHzERpYBjbabHHm1gdAsWTzCZ7Wa450WCKOor6qtvIyAAAA==);
+                  "
+                  src="assets/display/final-01-310.webp"
+                  srcset="assets/display/final-01-310.webp 310w, assets/display/final-01-624.webp 624w"
+                  sizes="min(73vw,360px)"
                   alt="At least one condition is completed"
                   width="624"
                   height="1269"
@@ -532,7 +658,11 @@
                 href="assets/images/final-02.png"
                 aria-label="Enlarge image — All conditions are completed"
                 ><img
-                  src="assets/images/final-02.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRuoCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4INYBAABwDQCdASosAFkAPvVip06qpSMiNVatUVAeiWMA1DUhif54VzKYi3JOFSC6A2bIbIt/3iYOepV/sXVXQ+kNUPWZysB49NGULfknCFEdh174VdYAP5Jr2ailMXwufVAkh4d1A86q+WAcl7bYUbv4AOnvo1okAAD+eugXB1N0J/Hrx6VfD53aRhNGtm34U5OTTxofmDacPWa4jKzs97Yk1hbM7MFhL4h97rDyBRvVEqBeKaXmlShtOQN0JjeKxvl9U1A+FsOThndusVkAYP0rY5Oe29hFkIvpVkcS/RRbj/7uTBRfeL4dtbU3jxTouDYRucLT8IGeoJrOkxOijJr7KT6Ae6M8nEWaKBfxbnk/bJtlJIb2rVACGk4PILpULPlroPd3oOr7QQ0uVAcGtG4DikCGY0UCewkwn0a2X3QHF/ATKnOLyAs7Omu0zxIJeq0R5iANc3Ou1BKqBuy4HLYCX9rtBCeOB82fLe9WSRFJYnG4Ob9oEQRun+Qh8+aC4dq2HWWFAJ5IX07zlta8hVbQELzw/kZVjPDkbi68HCBX+oAlXgJXl0HQ64SXf8eG0x11WEnKXJOBRPGelNggtnHIoj2UY6IH92fqwMmIxFUBXZhvTKDzjvEAAA==);
+                  "
+                  src="assets/display/final-02-624.webp"
                   alt="All conditions are completed"
                   width="624"
                   height="1269"
@@ -560,7 +690,11 @@
             <div class="stage phones">
               <a class="zoom" href="assets/images/sensors-01.png" aria-label="Enlarge image — Air sensor"
                 ><img
-                  src="assets/images/sensors-01.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRkoCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IDYBAAAwCQCdASosAFkAPvFgp06ptCOiPHMMAoAeCWkACBohUmdSO0HZejItAlNPjEr0IkcVOX+HhtJgag/O9jWzz4pzDGC4qpzL/2MtSD/lKDoSCOgAAP58jIDveICp/Hqd+xJdpnJg8pNkPDlxeS1sN2ABZjUSNJZye6mO1ZhXk1Q35+Bjl+9yZeCg5hp95wLlKZBgYYIb/r32EU9lJ06ybJhfWlUm2XFUrRwh8KRSR07Z3xfOfsOSV2ivmI6mnz2/d+pO1fDMa3td2xSHJ+AM/beooXMHJ4nImCXocS4UqbC6dtlR+tC0J5+LWWRtWz/7ide168Z4HXcLoEjKQNUh32WEEazOk9l1Q6IPzrBujiKpcbhm/VsBiF/IKdZzpg/OyaYB/EthXMXdDgujevr5AknnAkHWsAAA);
+                  "
+                  src="assets/display/sensors-01-624.webp"
                   alt="Air sensor"
                   width="624"
                   height="1269"
@@ -571,7 +705,11 @@
                 href="assets/images/sensors-02.png"
                 aria-label="Enlarge image — Air sensor threshold for carbon dioxide"
                 ><img
-                  src="assets/images/sensors-02.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRgwDAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IPgBAACwDQCdASosAFkAPwFwrlCrJqQiqPmdiWAgCWMA0lT7OgOfgeKq+wt1I7U/ADJSqLUxDN7XcRMWAWwi94arLidyYpObbNz9GLrFddWtlRNLMf87+qBGFE9om57ksXv3moyW2P16T/a5/wN1387MQl6CAh/CwaOAAP46BpR1rZIWpVly+mdKNMmPHXibxjTYRLu0hOIk/hMl5YU/vKFlgCmxHKyYhEl7A8G0o84PPSF0mBc8KDbudngTbIdcY3vd0vKLJCVDgKac45ViY4aOv3oSbQmYJR4Jpv1Sa5COqC3JdRuwHgssvgNoCtE+rWFWln4vhNwLgZBP+c2KDuS5ZCde3UZu2w5N2U4zhGRQysgthU5ND17npkc10jT6GL/M1E0Oi8427W5qy4pUAzncV/MK9OCc3NmJzNX58V9BOc7qkQ/UVNWxr37Uw6y+aGivj/rM7faQs3orzIvI1lO9MzB9cCvrBwBE6C/OTMF4RVQaTYXCQXz3itjgvFDGGU5lRwkkGXbks5+pga6NlFr9zst8BNH7pux9yW4lMKWdrXE9KazSp7b10LMyz+nGdHVnMtWpGrDMGu4hvtrsrU6iYVf75SH+T9YVrAuOb3K6hAIzgURVr8rVmAnqGiYdXxsolC5an9ddUwBMYjeiB/99DQfvWODKykAAAAA=);
+                  "
+                  src="assets/display/sensors-02-624.webp"
                   alt="Air sensor threshold for carbon dioxide"
                   width="624"
                   height="1269"
@@ -582,7 +720,11 @@
                 href="assets/images/sensors-03.png"
                 aria-label="Enlarge image — Air sensor humidity threshold"
                 ><img
-                  src="assets/images/sensors-03.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRvoCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IOYBAADQCwCdASosAFkAPwFusFIrJiSirHSa6WAgCWMA0aDwOgBUKC30AJtR8RlGEqkoxFh98TTw/0MXM404t+Y73BlG2sq0ARPulF1BwNjzgLIjAekxJEqRO4KIc4mLhDFReXCSZJuXCm4AAP7O74asPvJbpeBh8g3eQE5tm/e7YsRxsknBi6EcC+uFz5n9dduRQudG9qVH4Zczaq72a8Qyy3EKAMbVwMBlWSMvDYVs6Zl7pDfC+/En1O8AaA95kmu+AF0Gw+2U4iCQdxInlaoDrfSZKH0m8QLPhKmIHehhHwslQ0/RqquG6zmP+k5jQrbT3VQPl9BY06T9A8RfN/WpsHHhdBPn9oj+KLArYnLGs7oRS8AiCSUWmuiBkQGP/a+t7dRafQ6qWReur8pEcH/8l+Jdo2bFi2tOoGHiAcEmQTwqBkn+6isvv6UpyIrRMRne/bzfui92qfvK8g8xOybZNngXjws5vgznBshmHSHBA7+NCklJHCOPdC4LLTbc+grWW1whespmEV0cxl53smia4Q4PuN9242Ey2HPPjFEy2j+RpbfOzUGho4Z3VUVYsKlk4nyJrIDBt6Bbdos12qN5MTxEHbwPrTix+91fAVDJ0mLGqc9lsmrOIvqV5pdwXUF9lGo341NQAAA=);
+                  "
+                  src="assets/display/sensors-03-624.webp"
                   alt="Air sensor humidity threshold"
                   width="624"
                   height="1269"
@@ -596,7 +738,11 @@
             <div class="stage phones">
               <a class="zoom" href="assets/images/sensors-04.png" aria-label="Enlarge image — Leakage sensor"
                 ><img
-                  src="assets/images/sensors-04.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRiwCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IBgBAAAwCACdASosAFkAPvlor06qpi6iLHbdydAfCWkA1UAKWNQApjXIC4IbBPi/q05afrZz7R3+zgqr3vRWHrZiRqsX+fimVFIGtLYPAAD+fIyA73iAqfx68fPwiPne4LbGxS7Mgxq0bu0ALL8boQlnJ7kKzZTURk/tCeRIVc0PjFA9AWQagP6XxTl+/J2YFpRgMQxlzK17VjYhLzOw5OxNLnH09PULEtSGN9AdUNjKwoU5P1oxfzF7IDBYycMXU1wRRGcDkEWuiOMeIz3mRQbpQhWWO0Ny+9ncWnqRah7rfJDupn+e+TV0q2/SuHFOg1g3Rx+N18/FU6vgH6OhsXym07bb6V1W1PRguI4vCF7JgicPDf7vpBYYAAAA);
+                  "
+                  src="assets/display/sensors-04-624.webp"
                   alt="Leakage sensor"
                   width="624"
                   height="1269"
@@ -607,7 +753,11 @@
                 href="assets/images/sensors-05.png"
                 aria-label="Enlarge image — Leakage sensor condition"
                 ><img
-                  src="assets/images/sensors-05.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRpgCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IIQBAADQCgCdASosAFkAPu1iqk6ppaQjM5dO2TAdiWMA0uwJ4KXx5dzN84tgT/3ScjAMlLV+N+GqKF+kyryunD4lWFdRPJf0dD/eKEV9NlZRa7CYudICAImON7PXh7K9hi+MAAD+znKa1ZEIyTEIfbhYHdtO9d6N2vrm+m55W7mgupVwqAbex74DhmXSYFfSRour72QyWuwFQdW3LPiYAoAFM0+ANAhyz0n5AC4T6nwh+QdYT4t6j+eQKog6bkBv0lnRMzxRtswQS6DzdG1jyioSoraGDZ4fSnP84aVnFWpMGUK39M7h0omMXLtoFwykHXdLDpSMmBf8ryQQZ5ZK/fh8FFbdJ9nw5JshnsFPshqxC0TgedlVunwZJRIUjM2wZFr9/uq/JfSNDPxNIksvH74nQ7k3WL6FOwITcmBNkTbc6n0Ud4sBOj5t9D8Y2JcymdbVlWUtS4SXfSPezQgeL4HPHMfOupoh3IKZV/sUYKIsqcAhHW5c1oyMLlzJaIR8FXosk2E30AAA);
+                  "
+                  src="assets/display/sensors-05-624.webp"
                   alt="Leakage sensor condition"
                   width="624"
                   height="1269"
@@ -632,7 +782,11 @@
                 href="assets/images/action-devices-01.png"
                 aria-label="Enlarge image — Heater device"
                 ><img
-                  src="assets/images/action-devices-01.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRlYCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IEIBAABQCQCdASosAFkAPu1gpU6ptCOiPHQMAoAdiWkAACpJEJ2F+pzA5GleIsJ925Mol2z4yQ6BwhVqKiDF2qCjZrryhsQV9vA/j7BMv5EZlBMrIHLRwAD+fIyA8DwkPn49Tv2JLtM4Z91eFq7fuqlOD6nhrY3WZnhodsUPsG3alXjXHscKL0W3vo1xBQypbcqztHEssoFn0XtXVu/dK7syA5fLRD3FYV71Ccx71uhqmAmnjhnBBUpaYXKrtHjZKHpfBMfZgk7qXIstE2VdOp3w0goHokvn8HoOh3LplUDerry3At6IFOGvprfb8qK4RZuhNvunLyoqth8wkF7ljxjetV3Q31GZOQMPeV3hnoDFuMKLmViOBz0aqxvWFQXjtBLWriFF7tbDRMaCBx6+ACIAdl3384ME3KUgMTHmCcH+s8jgAAAA);
+                  "
+                  src="assets/display/action-devices-01-624.webp"
                   alt="Heater device"
                   width="624"
                   height="1269"
@@ -643,7 +797,11 @@
                 href="assets/images/action-devices-02.png"
                 aria-label="Enlarge image — Heater setting"
                 ><img
-                  src="assets/images/action-devices-02.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRtICAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IL4BAAAwCwCdASosAFkAPwFurlErJiQiqrVdUWAgCWUA0ym+kg4Kdzb0riEv21nI3x/wBJLFzBV9G61aejYQdaVjaP7rxN9Kb6g9OXO2ktvVQW/MQ87PTgqaTEVv17R7YoPAASh8AAD+zu+J+D7/Bcxzbl9R2BOlURpbKRM862VhQT1U/V2r3BRDVg94HkVFEKApkoa+WseL4HkkqukM+9rI13NTI7/Tovlx0uWfnQZD5iJDwEAXkxHA+bRNbQv/G6j3W0LyvM/2vDNI/BjNnkZ2HCJ9qmcia+0i8Sie/e25DRG9B2uv8K/EToTXsrriAaHDao9LAZveMSNEU5Wbug3mABLI1h8tIYrllQK0MzqmrExfuyKSg3ILbPc/brx8oL7Ns3fmed9BzrRdlmn/BO69bZ/oeW1Q6mk8icZaCUu0fXDaGSlV9QJnD1bmyleuDBnFbiSqpKiOvXGAWd/3HokT4Ha1bwjMay1xBwfenAmIHaaMwnyhIEF7ESQ/efPtE4h5pyA0oRX5yJRlkNHcLf+e0CiP6MWtUPqLgc8+GM3ggEVF4OPqDdB04f7HFKwdcaBjAeUK4+7W8IhfcalFj5PYAA==);
+                  "
+                  src="assets/display/action-devices-02-624.webp"
                   alt="Heater setting"
                   width="624"
                   height="1269"
@@ -654,7 +812,11 @@
                 href="assets/images/action-devices-03.png"
                 aria-label="Enlarge image — Heater action"
                 ><img
-                  src="assets/images/action-devices-03.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRpgCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IIQBAABwCwCdASosAFkAPu1gqE6ppaQiNxYuYTAdiWNrLF51f/ngAEMQ8AynlIi/DpukFw/zy0R77mO0wcSddoxUmxnm/+poSzGRuTV5hWoZlfjfsFScui/OIqgXIb1P+vDRHJySEw7AAP7OZbd/8KNQ8On9uFf5Gv4Tno3a+ub6bnlNaDDFhWp1X+8A2WtMVdcB9O8h8iMYqSoMJ+4oEdeD1BcYYCfcFexGg0CHLPQgnR+OrgWxE/nMJW+vNzP018GNcvvbrGTfVih4ALqkvgLbIKSj8BdrfNy91RjhliIJsxn9ogk7K+EoVd4RPkpXfwjxnIEZX/8I5JWAG7UxuzPbNs7i/091Ps+ICcP9iXhQFGjKsZUpyMOe5jPfmdYP6CSKv99XP5OKRt6dCxAPUnkozkJaxJ2PQXGSIEhuLWdGbN0gcfkFD+aIeLJROE1gQlnGSdsN6nokJmbNCB4vmqfCbr/mKYSOHjegcMXPsJ3sgHtYsMWVQ8eVy1HBM/3cXRmFgBEM1AAA);
+                  "
+                  src="assets/display/action-devices-03-624.webp"
                   alt="Heater action"
                   width="624"
                   height="1269"
@@ -671,7 +833,11 @@
                 href="assets/images/action-devices-04.png"
                 aria-label="Enlarge image — Chandelier device"
                 ><img
-                  src="assets/images/action-devices-04.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRloCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IEYBAAAwCgCdASosAFkAPwForE8rJaSiMBVdUWAgCWkA1Ms0C6qDs5oLRCgL/1rPkoupBH7y99g34YyCMkvJTWRXZKfRCVechQlE1GosUwIBc0m0wp8u1SJTIWkNVXgA/nyLg763B9fj14+ezFZNW7/b6g1GoZmp5/7Nx6K7zxYBUdBO3lDTpptkeYpdKKTlkyV+cC3meX9mMyaIIs0rc7xfkTiWA0/MIc45ZRXk9wd+2OGFkcODCMIiwXAZya3zM7OsW4/7JMPjfilfRlNUyxOaANpCR8ANaOIJjtavoyiV61Yn/Jv2p0n34nv92NdejEBCLmK1wKg65bZDPSTEnXv0kBZRNcZ+jIX4pgVE9fReiT+oHRohSnqsaOk/BFTTxEVSqA+qmPAcH8qKnkKt+1v4LIDBM9kYeBgJ/W5SJRIgvt2UethovVIAAA==);
+                  "
+                  src="assets/display/action-devices-04-624.webp"
                   alt="Chandelier device"
                   width="624"
                   height="1269"
@@ -682,7 +848,11 @@
                 href="assets/images/action-devices-05.png"
                 aria-label="Enlarge image — Chandelier action setting"
                 ><img
-                  src="assets/images/action-devices-05.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRpADAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IHwCAABQDwCdASosAFkAPwFwsFIrJiSiqPZsSWAgCWYAzP/MTAZoYTe28u0BsbyPvhG8SrsgaU5OLUjMZ8oXKxespVjpMAQCSJ1LSprD5K9pYsMCJxd/LzRHHOrEEUkkkqLldFvbpEKQwdk+ogcnXxd4RWN8cd/GyJ1BxrhRx+5pj/UMF3D4wAD+28tKaCPWIm14GHydvH1sLCF2Ywc0VGj6sDq3jHzXjdUOeTk/QTwvnGZxsQej34YDO+VjLxRIAdhbESdNAcbGLL8Y4gKckBi+m0jMp0CpaPDJvWxybuAdCGAaXvRq+2hAGj4t+yZzQhWvs5LeYeZXOLcVGlqIEl44UUcBHWd7F5dUwKXAEfjvnU4nPDQqTHUcmYBtJLsiopvzx5Kk1mtintwkVZPCm/5csQ9LezCkHjCDmipwffo4gzIgDD+eDa+o+qHk9CGSpsvt2ej7gh19msWDnbTSbCKyc9KrUvC/2U4DboSnGEzkBSsjKludOSKdnuuI2Jopzqn8yrxsci6vJLCdNJbeMvzKteVKReoVifcF8P7uDyxwwgSY7CRkTTZFLPowS+klIBNM7sMggmQPfS8D/qHMFnfzd9wU+YrTJSRZxwg6Kz1juV3O7a3SikQNvJG8oxqGWS2O6p5WbaHdXwAlIOKISMNN0209P5EovEWleLLE8xFthQBsXMQqLPNUamZxmsxl3knYEux8YpQV8FChIp8nxKXekfeCESzgsvMxGwDbB0KhDOUVmrtTYYwjgvhUF1maFqHBwhu+3wCeAcTUgIAkxJdLM8ljvkCRaq+2IVoFKiA+zGnjz4+Xg3Wq/QYZpF1Y6+NF8M4+IOtf6zvgNcFr0AA=);
+                  "
+                  src="assets/display/action-devices-05-624.webp"
                   alt="Chandelier action setting"
                   width="624"
                   height="1269"
@@ -693,7 +863,11 @@
                 href="assets/images/action-devices-06.png"
                 aria-label="Enlarge image — Chandelier parameter setting"
                 ><img
-                  src="assets/images/action-devices-06.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRvQCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IOABAACQDACdASosAFkAPwFurlArJqQiqrgNUWAgCWMA0pFeiAbYDn4BbQzfBdWWPS5jESlIH6Dzt18B4/DgqVxzbA6ddrvTpNw03eoCs0e7SZSQXxVA5BpY5Zpfkd3asahTTO/keRvR5vaBah0Pku2gAP7O74XAPuYPtYUdMWORKOejev5uOe6O097jZq8rDWMdOiAfEDLbMNwgRCCebYf1wcCKBFvKwoP6pjAQzJ+xTID449neE9dQpaY7GANYMUmrnAa6u/9yRbJ2HnHZ0k4OxxPWwljE5e7gFHWOAYGQDuhE/2tHbJbZ/nX5Y/FgeBXAcrxzp1S2iDy+sZ5v/qZceGwnPCFqFNo62nAR5hdQ1H46FvMJPQ9F4Rc2wpPajpWzKOJLWMAw7j0Pr1gINuxh/hnIuw1Ntz1QT8FU29J69otk2fLMsERitpluBSTMo/WIxjmXmy65i0dIi9vCthQGTk/FaVnnEmUj2Ik6Fg2kO6EsidnAmBqKt5jQu3MoJ332n8kFNayJ+umXjvCv9jhp+tAL3wnKSYAQz3rZ/dPQBOe0vsHNICaSecNBRPyQnFSeSGMkdcUK9ecmpbHyifnu6KuYgG5+x36o+Tti6MOP7fkU2S/JuVdZLcPyE8+FmCQo8AA=);
+                  "
+                  src="assets/display/action-devices-06-624.webp"
                   alt="Chandelier parameter setting"
                   width="624"
                   height="1269"
@@ -722,7 +896,11 @@
                 href="assets/images/admin-list.png"
                 aria-label="Enlarge image — Admin panel scenario list"
                 ><img
-                  src="assets/images/admin-list.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4WAoAAAAQAAAAKwAAGgAAQUxQSDEAAAABL6CmbQOGP9r8nTQiIv4jwUwbKf8BAS8BKUjAv6Jb2SL6PwFlgVnBZqJnNjOC20QOAFZQOCBKAAAAkAMAnQEqLAAbAD8BdrVUKyclIyVpmWAgCWlsIQARnEfuEqSEsAD+8BME/V2XXf6vavT8pTxW9eyJ/Bo1yc7qHXpzSt+miWUIAAA=);
+                  "
+                  src="assets/display/admin-list-2130.webp"
                   alt="Admin panel scenario list"
                   width="2130"
                   height="1311"
@@ -747,7 +925,11 @@
                 href="assets/images/admin-new.png"
                 aria-label="Enlarge image — Create a new scenario in the admin panel"
                 ><img
-                  src="assets/images/admin-new.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRugAAABXRUJQVlA4WAoAAAAQAAAAKwAALgAAQUxQSDUAAAABT6AgbQPGv+ad2IiIYGgFaiJJinb54pWDAHCAELSgenKSiP5PwLDAXMFmok/YTATPvcDzAABWUDggjAAAALAEAJ0BKiwALwA/AXazUqsnJKKnOAtpYCAJZwBU4AXOnsdTaqdiw3u5V87UzoAA/vB96Yet6NJBkBRE1oYTC0P74Z1hv0DJZfsIfHEl1Zee2hACgBczv+fRaIbcFssbgqhOVV4r+WDYBZQ85o4HdkmLSPPCujWySyJWAVhr5Wdz+jFMl/fG6P5yCAAA);
+                  "
+                  src="assets/display/admin-new-2130.webp"
                   alt="Create a new scenario in the admin panel"
                   width="2130"
                   height="2297"

@@ -16,8 +16,17 @@
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css?v=4" />
-    <script src="assets/site.js?v=3" defer></script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/newsreader-460.woff2" />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/display/ekaterina-studio-440.avif"
+      imagesrcset="assets/display/ekaterina-studio-440.avif 440w, assets/display/ekaterina-studio-700.avif 700w, assets/display/ekaterina-studio-960.avif 960w, assets/display/ekaterina-studio-1122.avif 1122w"
+      imagesizes="(max-width: 670px) min(85vw, 400px), min(47vw, 670px)"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="assets/site.css?v=6" />
+    <script src="assets/site.js?v=6" defer></script>
   </head>
   <body class="index">
     <a class="skip" href="#main">Skip to content</a>
@@ -56,7 +65,17 @@
         </div>
         <div class="portrait">
           <img
-            src="assets/images/ekaterina-studio.webp"
+            style="
+              --preview: url(data:image/webp;base64,UklGRlwBAABXRUJQVlA4IFABAACQCQCdASosADcAPwFyrlGrJqQiqBVeMWAgCWkADpmcVk4TTJ1WBBxbWXP2eike92cFMlldNTXufrMydnEVGCElpD62/lavd3xKzX5UJ8ytfJe+KuvAAP70bRj33EyPZJkbzCXzKDjVaX1z1W0RTBRfylQCPGRgdF/J3kZbU+u9dmgNWITs4RDQrvVGMB3hxati79L2Qwb1nPVlaIhQZiqYXbpyBESGYN9L52iUPZ75eAyilfJEDozSIW4qBbh23wRF6kH0LPpszM0tDAyTW5Kb5gtjAAyTIwFvG6jiVp5oneDC99YCjG8U5BGN/BMUgpDnaWRLbs9SL9fLHR+lpGNDRJc5JObs/NdnrrdBramKsddmdXr/1X/4NuNsdiM6++kRJgZDdVKzQTcobOTO9/UfAgoriI2vKIymWTqHsueOffOyIuBU4gnvCyWsG4AAAAA=);
+            "
+            src="assets/display/ekaterina-studio-440.avif"
+            srcset="
+              assets/display/ekaterina-studio-440.avif   440w,
+              assets/display/ekaterina-studio-700.avif   700w,
+              assets/display/ekaterina-studio-960.avif   960w,
+              assets/display/ekaterina-studio-1122.avif 1122w
+            "
+            sizes="(max-width: 670px) min(85vw, 400px), min(47vw, 670px)"
             alt="Ekaterina Melnikova"
             width="1122"
             height="1402"
@@ -86,13 +105,23 @@
             </span>
             <div class="pic">
               <img
-                src="assets/images/accommodation-settings.webp"
+                style="
+                  --preview: url(data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAACQBgCdASosACAAPulcp06pJSOiOrmYASAdCWMAzdH/43ox6KA5yovKIALwrbsfyhU/BJdWufgzikbFPAIAAP7vZHKrPQ4NM285uWc+058inCmEPcapJNOybgiAFAGvJ7QEp+vrntAuMgvOVhvXiao3o8Dzf6yPMHdB7FxD2yWVakb3IpWsCUA6zmfXbuCQrvWQYoj9PoCLAuIhF4ETHz5zNTXAzq+WAdxx02UVdvs/5WuxbZjFwoiLy0EIl/hubL0jUje8UApXpr6S012EBF06dGcGEjiBuAzGDDiCX4SxCV+rgAA=);
+                "
+                decoding="async"
+                src="assets/display/accommodation-settings-640.webp"
+                srcset="
+                  assets/display/accommodation-settings-640.webp   640w,
+                  assets/display/accommodation-settings-1080.webp 1080w,
+                  assets/images/accommodation-settings.webp       1420w
+                "
+                sizes="(max-width:670px) 80vw, min(39vw,555px)"
                 data-preview="accommodation-settings"
                 alt=""
                 width="1420"
                 height="1040"
                 class="admin"
-                fetchpriority="high"
+                loading="lazy"
               />
             </div>
           </a>
@@ -112,7 +141,17 @@
             <span class="detail">One layout adapts to different devices and screen orientations.</span>
             <div class="pic">
               <img
-                src="assets/images/hero.webp"
+                style="
+                  --preview: url(data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAwBgCdASosABwAPwFkr08rJSSiKrgN+WAgCUAYyAFm2fIb6jXdqHG1gTQ5PGSc6ZfJfpGfSqbyjA1gAP7ZczB5aivMzMf3Ypc2AD4Nd380LtAt0niFd9XO37yH89F3Mo6/oOQQEALs2m40sAlUtpdZJZdI0Ma2XSZxPxQxt+QM9zRQjJMKOjovC796T5Rqu5CpRmjaxzwjhYkWXgpqq43Sc3cQPK/fPw0h0MAxpz6kx2R0/ZV25wNHNf4E2kkB0KDhfcPx0jkeZi34MAAAAA==);
+                "
+                decoding="async"
+                src="assets/display/hero-640.webp"
+                srcset="
+                  assets/display/hero-640.webp   640w,
+                  assets/display/hero-1080.webp 1080w,
+                  assets/images/hero.webp       1728w
+                "
+                sizes="(max-width:670px) 75vw, min(37vw,520px)"
                 data-preview="hero"
                 alt=""
                 width="1728"
@@ -138,7 +177,13 @@
             <span class="detail">Residents can set up routines that respond to time or sensor readings.</span>
             <div class="pic">
               <img
-                src="assets/images/final-01.png"
+                style="
+                  --preview: url(data:image/webp;base64,UklGRvACAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4INwBAACwDACdASosAFkAPvVkp06qpaQiNVVeqVAeiWMA0oH/54IzGwqwXQGzZNmR2FiCdiYyw/HBK8926ZwqgBRqkrHlgWjwZxP4q7hZtoSnffzDwlWpwq62jr5svo/oehEW5l/CG4nwuuMA9ANip2GUAAD+erQxZq0Yv/j149KlqSjsd1egGGMG/E5YFOoh4d2vaog1cnosj2XCbJ2B2M5a3g4sBRu0J66haIl/YrmlugqzkvZ0KDgboTLIiTTr6L2rq3ft36agnAiSFZqb3ewnwfBYWmyxAEkom7QgKAlV6cOc/KVS54nWb7WhrAdOPH3Q1mLz4OQ9NjJa+5CteW4t45m0qVcUnn5XJd84cDqyEcIpJeI5IaqOQVWMmOlBqCagNZORoZLCntauBKHuG6DnMpAiWJCSG2HUFoPwd0IJ7LCMcN/w3vfuPEWluWmSrITGOnW55eWrjO7rRtynwYSEYSUdV3XVd3fJxZ/Eh68WGjicQ4O6/2akgiXJ3UyJ5+ncA1OdQEu4vwuD4YiedJtkNNnJWuuMn2w4zYFfieji8bbcBECv9PJDSJ+my5UVPIA8rp8TrqsJApMeOqAZHzERpYBjbabHHm1gdAsWTzCZ7Wa450WCKOor6qtvIyAAAA==);
+                "
+                decoding="async"
+                src="assets/display/final-01-310.webp"
+                srcset="assets/display/final-01-310.webp 310w, assets/display/final-01-624.webp 624w"
+                sizes="(max-width:670px) 37vw, min(20vw,260px)"
                 data-preview="intro-03"
                 alt=""
                 width="624"
@@ -147,7 +192,13 @@
                 loading="lazy"
               />
               <img
-                src="assets/images/condition-06.png"
+                style="
+                  --preview: url(data:image/webp;base64,UklGRvQCAABXRUJQVlA4WAoAAAAQAAAAKwAAWAAAQUxQSO4AAAABgGvbturkjFiVfAUOvwGp8Rp+JB+QMlWq9J5UuNTu7g6l6z337PpupGOMiJgAiUhTbvPu6S3o8/12vkMiEpHhBxiCG15HJSLdn3Bqob06s15JLMKBUrGbTMODVDGYgWNxyBZ4FMUylGesxjRRZ5r8e13CiB5/rHV4ohr0h5qHJzqF8UxQzRMZrqnuz5jujpnuJ6BEdaodeKIzGNEp0x3VLZHHwhmPYmIJnmeqBuWZbFDV/22qMU2UmcYKcDylDI9DNg0zEsVgYgmOQ7GXkp4vOLVQpl+GPonI0CMMwQ2vIxKRiLTkdt9DfRzkuyQiVlA4IOABAAAwDACdASosAFkAPwFor1ArJaQisBVbiWAgCWMAzoX/54cY0XIgurFO+Pj3c2AWwHXTb97YWB0nl7EUHpaMbGVJUC2M6WWzCSDLjnCnLmZ9F4hYhx5vb0u4cM+NdISUWqr4CBlYykTWyuYAAP7bMTfYR4ud7NSS7pY+Lh535Xo3bFiONdr6SCkjew3Ng9h1DWvSKiiHUI4NKGW/ShkJMhgobFBmZsPg/agT7ysTDrwkK95wL03H3xMwunAGgPOTWWVUp5ChKmuu0kp/O4gIf6kCkh8CWXo/OfThTg1j1C+iU6bcpxkoA4+ChVDB1hB5GEXsLFoNfIxz/oOQVQq6FCHh4AiCEf6H8LfMg4CNZRUa7X+oHhCoZBxtlU5P55OWh/AHhnfKKXIjrcDEislzMG8FMB44AyOGGa/z5iYVMHmiaIay8h3nsZPnkIG0IOQ2Z18Czg5EWMTF5ytRIPt5521aqPvP3vqBy/DxO1V/GVeh9sJF04t/jRUsrXrvfVeamYXo33Hwur21+OQb21uyFmbdm5RBnGAGw7ofDaORS8pWP/eBw3XeHPuL124Zoi2TnJok2S1Ldr7VEWFwOeee7ClqRntM5oPZzNrNHURtMnFu3R6aAaBr8yqNtuGzBIUeAAA=);
+                "
+                decoding="async"
+                src="assets/display/condition-06-310.webp"
+                srcset="assets/display/condition-06-310.webp 310w, assets/display/condition-06-624.webp 624w"
+                sizes="(max-width:670px) 37vw, min(20vw,260px)"
                 data-preview="intro-02"
                 alt=""
                 width="624"
@@ -175,7 +226,16 @@
             </span>
             <div class="pic">
               <img
-                src="assets/images/big-route-map-timescroll.webp"
+                style="
+                  --preview: url(data:image/webp;base64,UklGRhwDAABXRUJQVlA4IBADAABQEACdASosAFcAPwF0r1KrJqQiqPZsSWAgCWwAzXx/gFHW7cXn/9Md3nZ9bGKdx0OnkUq1u9g08sY4LclbZyl5UxsWy4ocGc2ENLzzwg0IO/Idi5dDh4hQFxbNaockM0W/JurrlCoMdALjoQ3zoALZV6f8w4njz1awixgkDQ6zASK8XZv99RBdRUGAAP7um1/U20l/34Ph7iRh06CKLbO4uNvjkMS2LqA3UK6Dsp3ALfVj1Kp6zY6JY76wCqd+nLLDrFtbr9VQ5OcqiiPqRpa+WtxBpzIMmK8RIRsyCsa9MP44yy+ZaRQC+TI/ngVh0gMweu8C534huk3Cjzyp9JacxVAXLQbYmRlAN5bu40wTsJAkFAl0Foh7PCXXIWu+S7dUD9zIObSPEE6faR+wtukOZ9y/ytT9YlS60ckDgSK5GmHvUHRaPFAvNoTgw3RV/DfybPn30+XYbZ13aTH2FWAZk9JBoL6HeF+zsIpMfLStjaUcRoTkgL6tJJsDFDWeL2ttZOXchJ/JloZSiQogFjDNiaduxshMrLpozzq++60tEu7ETiuKGdDtjnydIf6mHfsidjVd8BVViIiwRc7obW5AEKVHPvewjsEPPgUaogBFGspg4rIY70X9Rsjqndnv7UZ0tyuZoFK/x03tYoxKoXt9bNYwuw1gPtkQLQQTEYz43T6Pbz6kBSPjnNXsEYKSNC59lH0xhaPIXQx7RjiFkvsimAJ45opPdsnDBB8zCj/+oMY52S90foSAcwRU03G4+d9GLm+sHxDtGq5SygybRF3BoPHdyEAzVgMTtZ1dGuWPJrCT1qqKN3dLKcCO7QGBLULmn76ikSTH6x72KkOKU1ro6RyVQmRRwCY9v61yX2LEeBkE6lTQsv1c1LpRoBwB/WmFLl+4FCo+4FNtuApN1Ass2SYdGiekIo70ZGr7qwTd3UHyG8cfEPHu3dssrtnYVdCAO4QjUDg45D/QqYyDAusSvD8JyWpxje+Ni3tfQZmFF5HPdIasaNM0mlDIDNZAezzbRgAaNPBg2f+cktqQ4AAA);
+                "
+                decoding="async"
+                src="assets/display/big-route-map-timescroll-310.webp"
+                srcset="
+                  assets/display/big-route-map-timescroll-310.webp 310w,
+                  assets/images/big-route-map-timescroll.webp      544w
+                "
+                sizes="(max-width:670px) 37vw, min(20vw,260px)"
                 data-preview="big-route-map-timescroll"
                 alt=""
                 width="544"
@@ -184,7 +244,16 @@
                 loading="lazy"
               />
               <img
-                src="assets/images/big-route-map-opened-timescroll.webp"
+                style="
+                  --preview: url(data:image/webp;base64,UklGRqgCAABXRUJQVlA4IJwCAADQDQCdASosAFcAPvlkrE6qpSQiMBVfGVAfCWgAzh1vCS7bO7JWx9ainM3ZuVExZfjR8JwpU8ssCYw5ox0jSPps+s8ErU1WmyTeY7A5exNrj/G0ctMc9ZpUZ/HQmKdQ+C+Oa60buAjT5c4hV+AlFXJwKut9paVYAAD+8rUW7Z7zzQvi7cFSIBz3r4wHqeEPxpVy+7XqjuHtJ9x1+GfQQOzXkyKhbziXNiCk8vFRqQlWn44Hq+7ypMBLOp+Oimh/1JFf1XGWtiAD+EdQWcKsefi/O32gfnOu9b28ZjgGgq8hofjiuGBfQdLCQ3WPV/ykRa174ztvvk8S6F6ERdHj1/8H5DTZrLcOUJ69Flw2qAYeY+f7zghACph5zmjwnP8xDhb4a3KF83UUUdr/E118cCuLQPymhoRJtFLy7bMS6aSUNjdgfb54XxCpJCj21u+fr+m/J1jmvMSqGJP30wtY+eruoDOmzEnYlADMViveGm35t/Q8p/wbiwNJuYMz5FRba8I8Fpg7otk/2rY5DM1pXrlmCdwiIbPSMKs11tXGyoleTVFjx+87sfDfHZZMjfs9+8R5A6Skg1VTEibiJfSS0AgZeJ+rbpJGptUvCy9ixdl41SeSed7xaA/pxROMSQL5BbAniSZK3rNcfvz4V7Q8BGH0dqjoICiQg4SncFYjIVEZB8gB5Aa6HSfxdZvNJVkleJ/9B7PWkjtcVs+LKq6ieLbt/WKcM+VJ7Ez9q4tLCSEQadgkikyROaqE5HfAPDSysPsNNY60DL5xgoHXpA6i4adp8HOuABwwWX0KiGOPjLyKntbPM+A5mSQoM8BjpE7Q08LUo6HzbNYMD1l+KCy84vG8i9e4bbexWEiypY1JVUhuO0sSUFD1+/oRuE0AAA==);
+                "
+                decoding="async"
+                src="assets/display/big-route-map-opened-timescroll-310.webp"
+                srcset="
+                  assets/display/big-route-map-opened-timescroll-310.webp 310w,
+                  assets/images/big-route-map-opened-timescroll.webp      544w
+                "
+                sizes="(max-width:670px) 37vw, min(20vw,260px)"
                 data-preview="big-route-map-opened-timescroll"
                 alt=""
                 width="544"

@@ -13,8 +13,10 @@
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css?v=5" />
-    <script src="assets/site.js?v=5" defer></script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/newsreader-460.woff2" />
+    <link rel="preload" as="image" href="assets/images/hero.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="assets/site.css?v=6" />
+    <script src="assets/site.js?v=6" defer></script>
   </head>
   <body class="wall-tablet">
     <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +36,7 @@
       </nav>
     </header>
     <main id="main">
+      <span hidden id="playback">Tap or press Space to pause, resume or replay this demo.</span>
       <article class="study lilac">
         <a class="back" href="index.html#work">← All work</a>
         <div class="lead">
@@ -69,10 +72,13 @@
           <div class="stage desktop">
             <video
               aria-label="The same Favorites dashboard in light, purple and dark themes."
-              controls
               playsinline
               muted
-              loop
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-describedby="playback"
+              style="--ratio: 1.6"
               preload="none"
               width="1728"
               height="1080"
@@ -144,7 +150,11 @@
                 href="assets/images/device-grid.avif"
                 aria-label="Enlarge image — Grid for mandatory and optional smart device parameters"
                 ><img
-                  src="assets/images/device-grid.avif"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRrYAAABXRUJQVlA4WAoAAAAQAAAAKwAAIQAAQUxQSDIAAAABN0CQbeMveopt14iI+D8u1DSSAh2PgJOAJCTgX8nWVBH9n4AKgV7BwVhvNhkL7iDmAFZQOCBeAAAAsAMAnQEqLAAiAD8BeLBUqyckIyOM+WAgCWkAABTj5b3zIL1X/sAA/u7W1VmFQIHhRb+Fl/5BDBpC7QbnWRGHSIBZ0/Hi9Yj+y951H1wCVrfghHiCT9ro/IB7/XqAAA==);
+                  "
+                  src="assets/display/device-grid-1333.webp"
                   alt="Grid for mandatory and optional smart device parameters"
                   width="1333"
                   height="1023"
@@ -171,7 +181,11 @@
                 href="assets/images/blinds-screen.avif"
                 aria-label="Enlarge image — Horizontal smart blinds device screen"
                 ><img
-                  src="assets/images/blinds-screen.avif"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4WAoAAAAQAAAAKwAAGwAAQUxQSDUAAAABN6CobSOGP8ay6GvdoBER8f8QAzWNpEC8PRJOClLwr2Rbuoj+T0C6gVqDnRl78WBkcAehAwBWUDggaAAAAPAEAJ0BKiwAHAA/AXiwVCsnJCilazFgIAlAGbgBbtaJrOPtGZMNnQ2+tmEabJ72iAD+2Jy53W9Z/4JrT7+RXtsMra3KiatnpA+KYodg2F1QoSlU3lIcva3PbFTdBixD666wdeaggAAA);
+                  "
+                  src="assets/display/blinds-screen-1280.avif"
                   alt="Horizontal smart blinds device screen"
                   width="1280"
                   height="800"
@@ -205,14 +219,18 @@
             <div class="stage desktop">
               <video
                 aria-label="Landscape interaction. The large dial controls the shutters while the smaller widgets keep status information visible."
-                controls
                 playsinline
                 muted
-                loop
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-describedby="playback"
+                style="--ratio: 1.6"
                 preload="none"
                 width="1728"
                 height="1080"
-                poster="assets/images/blinds-demo.webp"
+                poster="data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACQBgCdASosABwAPwF6tVWrJySjJWgBYCAJQBlWgW08j13QcebkX0QBJPCXhHBApCn2WKqkUJoa/0eidgIAAP7ZcmgYSIYFRQR07AQKgAk/Wapd8sVT6bbNfN0SU+21D9dxaq2RguKOA6tFjnjulXV5laoaA9ME9TTa5nQAmzTh9ccAnYE7bsjqOJ+AYn0R35axjUUpgBNyKWocpwre7j9llORTWFvx1aSEJE6d1mUVFQIUCz0piR2qewAAAA=="
+                data-poster="assets/images/blinds-demo.webp"
                 src="assets/videos/blinds-demo.mp4"
               >
                 <a href="assets/videos/blinds-demo.mp4"
@@ -233,7 +251,11 @@
                 href="assets/images/portrait-grid.avif"
                 aria-label="Enlarge image — Portrait grid with several control sizes"
                 ><img
-                  src="assets/images/portrait-grid.avif"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRjoDAABXRUJQVlA4WAoAAAAQAAAAKwAARgAAQUxQSFcBAAABF9D/iAhIcm07biMm1de45V9ANbuoJaSRCFhjW4D+atLIBMRRNZ8f+HebtmeFGkf0fwLSP/BmvPzKAAJAhkrfIpwQq5/Wcdm8brKWq58e1IbY15SOuozRs0lKJnmwR1lfp/Trdf5wc5PtdUoPk0a47K9TeuBU7HVKD9Mues8nvyTvfz3I8D4l+/RjWH/LICkZunXE5pQiaCB7v3rQWMIRC+0AG2IE5+VmPB7quCvH8ZWpQmmKZqMFE+BiWo9RfOt8NGKi0qf4ZBrEpgpiAG2BEHOYadDEoOGgyAqEswMxcEC9ic1lq33DW7bO7LRoTYbamFtrdcumsIQC2WagRviSjctiqgct2vwEonoDuRkvvzLOdhDTMw1kDxPQCRlAOxQQc1oEM8haysGXY28uVqJoX2ILMSb1AJChskxBqZr37urE7GRTTh3EdN4x0/F8M569HcdX6T8WAFZQOCC8AQAA8AoAnQEqLABHAD8BerBSqygkoqiUC6FgIAliAM0Dz8dlhLQAAFe7WK73y+LaisozJqp/qPgMTNt9RdWFv6C83GGVoFXuznoezQi785exWushqnAOOod08qOooOnEw1mgAP5pizKzbzOXWvrk1tPzT4DJs2hbYIZnva01Kpe8ywlrU+WV5oh1r+/kK5VbJVc2wcAl2Srv7RhEQ4E4TnHb2zs8/jrYcNPalzl7e6+xJzzzES3r9vrIW/VGjFcCljdaPHupbkA6pi82k+as6gtUKQ2bqtKto69EklpJcZD/z+PCl07A9twKFT7nSoY+VNpjbiR/eZ3iDjWmlskJhxY2Vy5ycCg6r5+5zE5EhxcJAAKsV714FP8FJ9YLBItRG3JhJEYDR7sZ69M2PBt2gJIGJqnQWBqynMXCOO2SLeoPUIt+5Fvr77N624foCBtt4CoyUUvuKwJmaGGQd2FB5erizqHGERQzH6Sir/2Y8qnwaFszN6B9GSZVKdQn3FjxAazsLZTVIyPJT0hEGO8mnnsWmbDX4GyDo9nopWCEjr3yeEUsZKC0c15jNr6bnACHl6MhkQlhRggVoWfTugAA);
+                  "
+                  src="assets/display/portrait-grid-656.avif"
                   alt="Portrait grid with several control sizes"
                   width="656"
                   height="1052"
@@ -241,14 +263,18 @@
                   loading="lazy" /></a
               ><video
                 aria-label="Shutter control on a portrait tablet"
-                controls
                 playsinline
                 muted
-                loop
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-describedby="playback"
+                style="--ratio: 0.625"
                 preload="none"
                 width="900"
                 height="1440"
-                poster="assets/images/portrait-demo.webp"
+                poster="data:image/webp;base64,UklGRngBAABXRUJQVlA4IGwBAABwCgCdASosAEYAPwFmrVArJSQisRYLaWAgCWNnNVjef/l5xSBNAhFll8Lq9T1eqDOmuPXWSotFZnOfFJr5ioZDmOmYRV2XPN1u/K0Y8M5BcThxzvQL5byAznJNAAD+4004hbl9BuzHEYWQFNX4qrKAAzhlXq9ECLjNoSIyopWB1IPsqcoCvaknIzgVcqxFhfVA97ech1M5/6w+zNkpL+OvDZIlVEtDb7p6oZkpyE3E/8B6/Oo1IUC2gdNOh56mC2AkLZH315PbKSwNq1sQcYBsAOpK2a+RENi07WCccMbQCfQ5eD0QSjAU+qI0aFy4dXVOl8Ti6r+6WA0LDP2IEOKZeeGgYKhiQQCvidTlUmEEASSWC8DYZxgJbTLMVfvrOvdewut2P7oqH2RCyDboj77wAi5OJ+E4Z4lfXNiZqEkGHjYPBpntR03k6rtQvxB+CYptk86FMKyKGXSOPz+MxlxztHaEvOsmWIz0zwAA"
+                data-poster="assets/images/portrait-demo.webp"
                 src="assets/videos/portrait-demo.mp4"
               >
                 <a href="assets/videos/portrait-demo.mp4"
@@ -284,7 +310,11 @@
                 href="assets/images/favorites-grid.avif"
                 aria-label="Enlarge image — Favorites page main screen grid"
                 ><img
-                  src="assets/images/favorites-grid.avif"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRvoAAABXRUJQVlA4WAoAAAAQAAAAKwAAGgAAQUxQSC0AAAABJ6AgbQPGv+P92YiI+OFCTSMpEI+BlYIE/Cvb0NFF9H8COkNk4zLSN2OVwgAAVlA4IKYAAADwBQCdASosABsAPwF6tVWrJ6SjJWgBYCAJZwDI1Ar6VrChM37/kyjkPOBVYF4NDXwBtQPNGlK0AAD+7V+agb2suQpV0VJ0D62cl0x70Wsa0roVpCRgnZ+rtnvrSDn0xlRDtIgdsLV5AjOl5MuyU9L0WgQjp7Jxu6uvcb/gmDeH6WTAP8tAKPmBaB4c7OXfQItJkPu6VeejdaDaJ+Wd8673p/hgwAAA);
+                  "
+                  src="assets/display/favorites-grid-1325.avif"
                   alt="Favorites page main screen grid"
                   width="1325"
                   height="828"
@@ -311,7 +341,11 @@
                 href="assets/images/widget-options.avif"
                 aria-label="Enlarge image — Smart device widget options"
                 ><img
-                  src="assets/images/widget-options.avif"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRoQBAABXRUJQVlA4WAoAAAAQAAAAKwAAKwAAQUxQSKoAAAABN6CQbQTI33Emu0cjIuI/d4BQ2wqtCNQAnJvASyIj2L/G+4CzJkBE/yfgmbH4/sRy7lT835AbJallCaEG6QwhISEAc4LAssE2tM9uCgMc/nZxzJm9I6m9AEKPWSQROdouwGCgDXkhu1vuxravGF5EWy0bqy1fFMfiWBC/LS5zpBWrBfIEwMBEdEuzxu4FALFzXOjeOR38sCBXundgR5plRMGoYvn12Hh/AVZQOCC0AAAAkAUAnQEqLAAsAD8BbqpPKyajoi44DMlgIAlpAAApK2gwBdcViOcp3VS9WM5Q3DLi2V2zIWAA/vEL4XSIc8vvr2h14IzEc1Lsh//cWflvQ053yRx1E4NxsAN84+g5BtJtC/H/btKCV8B1QCns56VlZozgfeOxXOb5omt+oHcIEkjlHhxn511wv2V8AB0PpEIjP7ZMy03vhqpX63UmBu6Z1o46bYsttKs3wu2XedceYIbhQAAA);
+                  "
+                  src="assets/display/widget-options-1325.webp"
                   alt="Smart device widget options"
                   width="1325"
                   height="1313"
@@ -322,25 +356,22 @@
             <figcaption>Tile variants for sensors, controls, weather and cameras.</figcaption>
           </figure>
           <figure>
-            <div class="stage widgetboard">
-              <div>
-                <img
-                  src="assets/images/widget-functions.avif"
-                  alt="Examples of widget functions"
-                  width="1320"
-                  height="974"
-                  class=""
-                  loading="lazy"
-                /><video
+            <div class="stage desktop">
+              <div class="widget-frame">
+                <video
                   aria-label="How Favorites tiles respond for different device types"
-                  controls
                   playsinline
                   muted
-                  loop
+                  tabindex="0"
+                  role="button"
+                  aria-pressed="false"
+                  aria-describedby="playback"
+                  style="--ratio: 1.146296"
                   preload="none"
                   width="1238"
                   height="1080"
-                  poster="assets/images/favorites-demo.webp"
+                  poster="data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQBACdASosACYAPwFspk+rJiMiLjv8yWAgCWkAAE9dTmdX+VsQk+B5LkORZVqLYAD+8Dx4OGYIUIjdKlUs7lqQVDFV7SvhqbE6j/SfoQVd4qoXx7b7nrQZZRPRGfZSZf8H3y4xH78Ei6g1I8wwAAAA"
+                  data-poster="assets/images/favorites-demo.webp"
                   src="assets/videos/favorites-demo.mp4"
                 >
                   <a href="assets/videos/favorites-demo.mp4"
@@ -350,8 +381,8 @@
               </div>
             </div>
             <figcaption>
-              The quick controls change with the device. A sensor reports its state, while a controllable
-              device offers an action.
+              Widget controls change with the device. A sensor reports its state, while a controllable device
+              offers an action.
             </figcaption>
           </figure>
         </section>
@@ -371,7 +402,11 @@
             <div class="stage detailshot">
               <a class="zoom" href="assets/images/intercoms.avif" aria-label="Enlarge image — Intercoms page"
                 ><img
-                  src="assets/images/intercoms.avif"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRlwCAABXRUJQVlA4WAoAAAAQAAAAKwAAGgAAQUxQSKoAAAABL6AgbQPGv+Tu2oiI+I8LCG0kSZJyHgCdiWArkByE40+nqlsDIaL/E/Be+nD96/Nl24NtX21JRWW1FXCaJENqICcFZALuIzZ1Ungq4NoBE8C9cV+2L9u+bFvbIokkrUCujeGuoeA6iqeidgAZIOxCsqmjUFPiAypMOLvLXdKSbV9SASVJC0g0F+S3u0+STClOYAN1H7Hjkzpx7RyTtjS7S9Jyf6bAPUHVH1ZQOCCMAQAAcAgAnQEqLAAbAD8BcqtQqycjoqq4DflgIAlAGJu2hKKTgJYC3tiw3zSHXSvtbx4enizQDJlNQRb0rd1OjGcGYy/qN9wwqwvAwUKIAAD+6+OBhbAvBRJjKoA1y/d+A/imzV8VsJ3Blohib2I2UVg8DTAcCo24pD9QwUsAqeMbwl+mHRVdHZSXHF5he4+GOxfknHkLkN9M2s/hjblnkc+o/ZWvGoSniO3WnU3k6q1V9ZWipr62ZvVdV+KRXXk/2TiStDaQlbqJw5lLKhGWsDo74+MHwR08ouEH6k7o0i/r1r8zv+eETDLbRHN2yxLFbR0hxQ+6XEXSYMKMWX2S+u48h00BrhF+nmihw750JbC3YNb3HN9xBIpt7qEsDSUHug3y7I0jz7nISiysBlytDnYFlZIe4VyAylkiuZR1R31uS2ooW4bnF69MCHTNWCeADDnOBVkV/0XSkl5HsE9IXxzDblEzS4YZCC7BJCgpTfIMXhGmXX2cDaOrXj+wfH4pbsOadHAApxgAt+xcXgAA);
+                  "
+                  src="assets/display/intercoms-1325.avif"
                   alt="Intercoms page"
                   width="1325"
                   height="828"
@@ -385,7 +420,11 @@
             <div class="stage detailshot">
               <a class="zoom" href="assets/images/cameras.avif" aria-label="Enlarge image — Cameras page"
                 ><img
-                  src="assets/images/cameras.avif"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRvQBAABXRUJQVlA4WAoAAAAQAAAAKwAAGgAAQUxQSC0AAAABJ6AgbQPGv+P92YiI+JFATSMpEI+BlYIE/Cvb0NFF9H8COkNk4zLSN2OVwgAAVlA4IKABAABQCACdASosABsAPv1oq06rJiOiKq35YB+JZAC9XrptnMoHgpptmjA6FGBeB7ELyCy1s7xJ621VTkOla0o0/SeFZtgxJDZ7Fhr9WQAA/uwEXROayg1aO35S5uz9h8+hnDRTIWPp8XG/KIHQ0EnZo275SAJa4lxSyCw34UMC6ISoeb37lqzqHF/u7ipbGb3i+wAK678ZzlghyXo/1dNshIwEZ6D43+k3Nl37U3p58V5P2zp+z5ot6D21+dDeA9IEZ6CFoS25ONDbeJBWLwG82j90yUNCmdm51hMUAmYZAvug80FigkSrNn3soQA4uDw95CiU9eAJIbE4gwqEAke5HCS26mDcSZDlhjZcA5WDdHQlMBlPvdiIr8KPZdjWHDNXGY10GpC+WtMxQzzHSk8xjOsfOejLebUHgCq3GHZXDG9A9HmODxTqAqnYINQjTXCYr0S7YDKNgkw9OMkyMnv2B/qOTNVpH6/edkhddtBEfMlEkV4EriIwH6w6VT0/Lr4Q6sdcJJ1VNqauut08TykxGVckWSxjUq4Xjt77kX6P5MoAAA==);
+                  "
+                  src="assets/display/cameras-1325.avif"
                   alt="Cameras page"
                   width="1325"
                   height="828"
@@ -412,7 +451,11 @@
                 href="assets/images/intercom-video.avif"
                 aria-label="Enlarge image — Intercom video and controls"
                 ><img
-                  src="assets/images/intercom-video.avif"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRpABAABXRUJQVlA4WAoAAAAQAAAAKwAAGgAAQUxQSC0AAAABJ6AgbQPGv+P92YiI+JFATSMpEI+BlYIE/Cvb0NFF9H8COkNk4zLSN2OVwgAAVlA4IDwBAAAQBwCdASosABsAPwFurVArJqQiqqwBYCAJbACdM2c+QPFTEDRvn6kiw/DjHrc/3oluyBUuduENE4R0HrS2/WQUgAD+8rTHYDueHl0Mb3fWd3bHTn8+3YYP2/M+PuyBVBNUign+W+9xCIHmFIHQvHShKKr0+vMQWYCFbSwrYQa18TbewVSTcWNr7c6/WiI1snugAKfscsGGP1Y4dh0m+PQFAgV49lIKjDiBakqxi6W7Ke3detSOEYwEvtk5mLvMFU0utZGZ7hsYpRvuhMOC6f5kf5vgFANXwUjdB/oHz0eLMYtOonjjjEtPuxwyI1VCyMm3oxQPftnldoMkLz5JuSHQ9O8Ca0qE3B7heziJl6XoPIym/FY0E2xE50KNYbXJOV2LMQQ/mvKly0GJdgN5tf2AfhetomXY3Zj8sAAA);
+                  "
+                  src="assets/display/intercom-video-1325.avif"
                   alt="Intercom video and controls"
                   width="1325"
                   height="828"
@@ -441,7 +484,11 @@
                 href="assets/images/video-call.avif"
                 aria-label="Enlarge image — Incoming intercom video call"
                 ><img
-                  src="assets/images/video-call.avif"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRoIBAABXRUJQVlA4WAoAAAAQAAAAKwAAGgAAQUxQSC0AAAABJ6AgbQPGv+P92YiI+JFATSMpEI+BlYIE/Cvb0NFF9H8COkNk4zLSN2OVwgAAVlA4IC4BAADwBgCdASosABsAPwFusFIrJiSisBVYAWAgCUAXwbvjyVfJzzAKajm8FzdoZYyVdu8l3nE4SZSsxtA/G0HaUugAAPalZU0fOKmvjBuWbozO/lm8jC9wBf49iP3fuK0+rnEhkUyggDh2W19iEJ4wKi3sIqW+t2tOQWJjKQ9AUyON0vix87pkpHBDBIAeuZ8K7OlM2w6RGk7eRplpL7If+TfanCSUSgSL02/ksU8bRXZxoQ3HkSLgw8zIoq/g95FNAuFt+zubOyK4x1jr0Mjw/Y5AIsHS2JMo2SsybeXbFqsU73wTvEzwXBnURTY3XAD+x/YoLLCcBv/0pQ2E/zza7d/yLDoKfanIlXPBsN7IezNWxKB8Cst8UZwu2yQ20DOyGtRC5YoazTzy+gD/sKAAAA==);
+                  "
+                  src="assets/display/video-call-1325.avif"
                   alt="Incoming intercom video call"
                   width="1325"
                   height="828"
@@ -467,7 +514,11 @@
                 href="assets/images/audio-call.avif"
                 aria-label="Enlarge image — Incoming intercom audio call"
                 ><img
-                  src="assets/images/audio-call.avif"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRsYAAABXRUJQVlA4WAoAAAAQAAAAKwAAGwAAQUxQSDMAAAABN6CobSOGP8ay6GvdoBER8f8QA7WQJEF7n8eiHMr5k0x6WUT/J6BCoFdwQD+ejAVPEj4AVlA4IGwAAACQBACdASosABwAPwF0r1KrJqQiqrgKAWAgCWMA0MwitrF32KbwXpMbuQUIu1gA/vC6CHDeyaJF2YRwN1cHFCn7nUJMqM0zWgW+kiou0NtLl9Bg+c4OqgiNRrg2q56tu2njYIQwHop6t0D9CAA=);
+                  "
+                  src="assets/display/audio-call-1280.avif"
                   alt="Incoming intercom audio call"
                   width="1280"
                   height="800"

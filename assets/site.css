@@ -7,9 +7,9 @@
 @font-face {
   font-family: Newsreader;
   font-style: italic;
-  font-weight: 400 600;
+  font-weight: 460;
   font-display: swap;
-  src: url(fonts/newsreader-italic.woff2) format("woff2");
+  src: url(fonts/newsreader-460.woff2) format("woff2");
 }
 * {
   box-sizing: border-box;
@@ -546,9 +546,7 @@ dd {
   border-radius: 8px;
 }
 .desktop video {
-  width: 80%;
-  max-width: 950px;
-  max-height: 78vh;
+  width: min(94%, 950px, calc(80svh * var(--ratio)));
   object-fit: contain;
 }
 .zoom {
@@ -888,24 +886,6 @@ dialog button:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.widgetboard > div {
-  position: relative;
-  width: 90%;
-}
-.widgetboard video {
-  position: absolute;
-  left: 2.75%;
-  top: 18.8%;
-  width: 69.93%;
-  height: 74.45%;
-  object-fit: cover;
-  box-shadow: none;
-  border-radius: 0;
-  background: #0a0a0a;
-}
-.widgetboard img {
-  border-radius: 7px;
-}
 .study video:focus-visible {
   outline-offset: 4px;
 }
@@ -980,9 +960,7 @@ dialog button:hover {
   .notes > div:last-child {
     padding-bottom: 0;
   }
-  .widgetboard > div {
-    width: 100%;
-  }
+
   .up {
     right: 9px;
     bottom: max(9px, env(safe-area-inset-bottom));
@@ -1298,5 +1276,57 @@ dialog button:disabled {
   }
   .strip-tools .meter {
     width: 50px;
+  }
+}
+
+/* Keep the original 60 fps recording intact. Only its empty upper margin is outside the frame. */
+.stage .widget-frame {
+  width: min(94%, 950px, 128svh);
+  position: relative;
+  aspect-ratio: 1.6;
+  background: #0a0a0a;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 15px 30px -15px #18181855;
+}
+.widget-frame video {
+  position: absolute;
+  inset: auto 4% 3.7%;
+  width: 92%;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (max-width: 670px) {
+  .stage .widget-frame {
+    width: 100%;
+  }
+}
+.study video {
+  cursor: pointer;
+}
+.study video:focus-visible {
+  outline-offset: -4px;
+}
+img[style*="--preview"] {
+  background-image: var(--preview);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+img[style*="--preview"].ready {
+  background-image: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage .zoom img.ready {
+    animation: resolve-image 0.22s ease-out;
+  }
+  @keyframes resolve-image {
+    from {
+      filter: blur(1.4px);
+    }
+    to {
+      filter: blur(0);
+    }
   }
 }

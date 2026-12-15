@@ -16,8 +16,10 @@
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css?v=5" />
-    <script src="assets/site.js?v=5" defer></script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/newsreader-460.woff2" />
+    <link rel="preload" as="image" href="assets/images/big-common-weather.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="assets/site.css?v=6" />
+    <script src="assets/site.js?v=6" defer></script>
   </head>
   <body class="weather-integration">
     <a class="skip" href="#main">Skip to content</a>
@@ -37,6 +39,7 @@
       </nav>
     </header>
     <main id="main">
+      <span hidden id="playback">Tap or press Space to pause, resume or replay this demo.</span>
       <article class="study sky">
         <a class="back" href="index.html#work">← All work</a>
         <div class="lead">
@@ -74,10 +77,13 @@
           <div class="stage phones reels">
             <video
               aria-label="Exploring the hourly weather layer"
-              controls
               playsinline
               muted
-              loop
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-describedby="playback"
+              style="--ratio: 0.503704"
               preload="none"
               width="544"
               height="1080"
@@ -89,14 +95,18 @@
               ></video
             ><video
               aria-label="Changing the departure time"
-              controls
               playsinline
               muted
-              loop
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-describedby="playback"
+              style="--ratio: 0.503704"
               preload="none"
               width="544"
               height="1080"
-              poster="assets/images/big-route-map-timescroll.webp"
+              poster="data:image/webp;base64,UklGRhwDAABXRUJQVlA4IBADAABQEACdASosAFcAPwF0r1KrJqQiqPZsSWAgCWwAzXx/gFHW7cXn/9Md3nZ9bGKdx0OnkUq1u9g08sY4LclbZyl5UxsWy4ocGc2ENLzzwg0IO/Idi5dDh4hQFxbNaockM0W/JurrlCoMdALjoQ3zoALZV6f8w4njz1awixgkDQ6zASK8XZv99RBdRUGAAP7um1/U20l/34Ph7iRh06CKLbO4uNvjkMS2LqA3UK6Dsp3ALfVj1Kp6zY6JY76wCqd+nLLDrFtbr9VQ5OcqiiPqRpa+WtxBpzIMmK8RIRsyCsa9MP44yy+ZaRQC+TI/ngVh0gMweu8C534huk3Cjzyp9JacxVAXLQbYmRlAN5bu40wTsJAkFAl0Foh7PCXXIWu+S7dUD9zIObSPEE6faR+wtukOZ9y/ytT9YlS60ckDgSK5GmHvUHRaPFAvNoTgw3RV/DfybPn30+XYbZ13aTH2FWAZk9JBoL6HeF+zsIpMfLStjaUcRoTkgL6tJJsDFDWeL2ttZOXchJ/JloZSiQogFjDNiaduxshMrLpozzq++60tEu7ETiuKGdDtjnydIf6mHfsidjVd8BVViIiwRc7obW5AEKVHPvewjsEPPgUaogBFGspg4rIY70X9Rsjqndnv7UZ0tyuZoFK/x03tYoxKoXt9bNYwuw1gPtkQLQQTEYz43T6Pbz6kBSPjnNXsEYKSNC59lH0xhaPIXQx7RjiFkvsimAJ45opPdsnDBB8zCj/+oMY52S90foSAcwRU03G4+d9GLm+sHxDtGq5SygybRF3BoPHdyEAzVgMTtZ1dGuWPJrCT1qqKN3dLKcCO7QGBLULmn76ikSTH6x72KkOKU1ro6RyVQmRRwCY9v61yX2LEeBkE6lTQsv1c1LpRoBwB/WmFLl+4FCo+4FNtuApN1Ass2SYdGiekIo70ZGr7qwTd3UHyG8cfEPHu3dssrtnYVdCAO4QjUDg45D/QqYyDAusSvD8JyWpxje+Ni3tfQZmFF5HPdIasaNM0mlDIDNZAezzbRgAaNPBg2f+cktqQ4AAA"
+              data-poster="assets/images/big-route-map-timescroll.webp"
               src="assets/videos/big-route-map-timescroll.mp4"
             >
               <a href="assets/videos/big-route-map-timescroll.mp4"
@@ -104,14 +114,18 @@
               ></video
             ><video
               aria-label="Reviewing the forecast at each stop"
-              controls
               playsinline
               muted
-              loop
+              tabindex="0"
+              role="button"
+              aria-pressed="false"
+              aria-describedby="playback"
+              style="--ratio: 0.503704"
               preload="none"
               width="544"
               height="1080"
-              poster="assets/images/big-route-map-opened-timescroll.webp"
+              poster="data:image/webp;base64,UklGRqgCAABXRUJQVlA4IJwCAADQDQCdASosAFcAPvlkrE6qpSQiMBVfGVAfCWgAzh1vCS7bO7JWx9ainM3ZuVExZfjR8JwpU8ssCYw5ox0jSPps+s8ErU1WmyTeY7A5exNrj/G0ctMc9ZpUZ/HQmKdQ+C+Oa60buAjT5c4hV+AlFXJwKut9paVYAAD+8rUW7Z7zzQvi7cFSIBz3r4wHqeEPxpVy+7XqjuHtJ9x1+GfQQOzXkyKhbziXNiCk8vFRqQlWn44Hq+7ypMBLOp+Oimh/1JFf1XGWtiAD+EdQWcKsefi/O32gfnOu9b28ZjgGgq8hofjiuGBfQdLCQ3WPV/ykRa174ztvvk8S6F6ERdHj1/8H5DTZrLcOUJ69Flw2qAYeY+f7zghACph5zmjwnP8xDhb4a3KF83UUUdr/E118cCuLQPymhoRJtFLy7bMS6aSUNjdgfb54XxCpJCj21u+fr+m/J1jmvMSqGJP30wtY+eruoDOmzEnYlADMViveGm35t/Q8p/wbiwNJuYMz5FRba8I8Fpg7otk/2rY5DM1pXrlmCdwiIbPSMKs11tXGyoleTVFjx+87sfDfHZZMjfs9+8R5A6Skg1VTEibiJfSS0AgZeJ+rbpJGptUvCy9ixdl41SeSed7xaA/pxROMSQL5BbAniSZK3rNcfvz4V7Q8BGH0dqjoICiQg4SncFYjIVEZB8gB5Aa6HSfxdZvNJVkleJ/9B7PWkjtcVs+LKq6ieLbt/WKcM+VJ7Ez9q4tLCSEQadgkikyROaqE5HfAPDSysPsNNY60DL5xgoHXpA6i4adp8HOuABwwWX0KiGOPjLyKntbPM+A5mSQoM8BjpE7Q08LUo6HzbNYMD1l+KCy84vG8i9e4bbexWEiypY1JVUhuO0sSUFD1+/oRuE0AAA=="
+              data-poster="assets/images/big-route-map-opened-timescroll.webp"
               src="assets/videos/big-route-map-opened-timescroll.mp4"
             >
               <a href="assets/videos/big-route-map-opened-timescroll.mp4"
@@ -171,7 +185,16 @@
                 href="assets/images/competitor-feature-analysis.png"
                 aria-label="Enlarge image — Competitor feature analysis"
                 ><img
-                  src="assets/images/competitor-feature-analysis.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRogBAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSCgAAAABH6AgbQPGv+P92YiI+GGYCZgESEZ4qrnXN6L/ExDdEzWofm9Q0YABVlA4IDoBAAAQBwCdASosAB0APwFmrVArJSQitVQIAWAgCWIAwbDhWDAFUE5YwVd3CXKGrFD/PzMIJqHEFauHGzTx1Bb/milwAAD+6xcxJ4DbDel5k1jLdHbcmG125xyDOAb7WEASg+CboG/OhMMEaMWfRbqMkDiwnsPZ4CY+3Te+8tXkL+c6amPSVjMnhy4WqNpu+2eNZKxIeWSei/JM6mp//N/xrv4nZ6DXfbsH0V1eC5YN7O/31geCwQ9u/cm/432RR03qvJj0Yi0G86VAni3naQ3K+K6EcIq9eRvwkhmDeebkAJS/lFROSSpklCPS8dtI+vTqfqiHNVxflsRzJLBLUGYcSXwNMmxelnp7lHCTGBqe13EhHwr4wAtTBGYACL+wZwGPIwrEHUJHCCvvAYe0u85pzEKzFaHc6vDhc2TQAA==);
+                  "
+                  src="assets/display/competitor-feature-analysis-1300.avif"
+                  srcset="
+                    assets/display/competitor-feature-analysis-1300.avif 1300w,
+                    assets/display/competitor-feature-analysis-2250.avif 2250w
+                  "
+                  sizes="1160px"
                   alt="Competitor feature analysis"
                   width="3306"
                   height="2204"
@@ -209,7 +232,16 @@
                 href="assets/images/weather-along-the-route.png"
                 aria-label="Enlarge image — Weather along the route competitor analysis"
                 ><img
-                  src="assets/images/weather-along-the-route.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRsgBAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSKcAAAAJgFtre/Lmkcy1R/AAuI1bZqpdMlNgANglJytkhqTlTwrphzpNRExAJfuu+NOk7m/IdBRuc/1Iufiq+dOkHq46o6GzNUlTGnT6zvawRHrVHPT/HjQuIuIRIkQQj0TQCnEaSaqIRzQoIh4BFBGPWhGm+vWv14ZiwXqyVjxiwCIe4Zd4tBLxiBU+iXjkEzFEnDry0jhtts7z+Im7xXbl3C1ueR4eVu5DHQBWUDgg+gAAAJAGAJ0BKiwAHQA+7WCoTqmlpCI6tmgBMB2JZgDDo5OCU/dAXQIdGd+idLAUGeqDadxeRUKF1F5N+ce1ckgA/tl+13Hoc74Hbc5YATGY36didZXW6dzGwcLhn51PIaP1TAlHcKGHz3flOIxi09Y6T56h53YuMiZXTi4GOhDDs7dpEdeK5NTA4TUh0VrjVhvksTlnBJI2fOjldeKaO+vgRcXnMVo6n8XqYuj9QFKAIjJ3nVpg/gZdD/3znI05sAlY15jOB9yCK6zkrrmn0ov2WtZEYJwL63YIysqfsbZDoj1ZZOQp0xwcPzaWCh+d/xdf+8aUcd4LjbfAAAA=);
+                  "
+                  src="assets/display/weather-along-the-route-1300.avif"
+                  srcset="
+                    assets/display/weather-along-the-route-1300.avif 1300w,
+                    assets/display/weather-along-the-route-2250.avif 2250w
+                  "
+                  sizes="1160px"
                   alt="Weather along the route competitor analysis"
                   width="3306"
                   height="2204"
@@ -236,7 +268,16 @@
                 href="assets/images/common-weather-info.png"
                 aria-label="Enlarge image — Common weather info competitor analysis"
                 ><img
-                  src="assets/images/common-weather-info.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRpIBAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSJAAAAABcFzbtprcBpBWkj4YuUMdXkBcSsCtMGggfrH/s9afMokIskmbBDpn6hGj0LJ/tTwdqCw9S8zY1AHdlWSFvYiiGQ9AgxkFc/aBLVP+WvCZZ6Ixb0CLsdiRcAacZR1ZXkjnDjTlMwUusg4WLAEtObMSyP8bav9D7S8p/bvHwDfMXw1HAypzxxAzVjVAsyVZfgdWUDgg3AAAAPAFAJ0BKiwAHQA/AXCtT6smpCIquA35YCAJZQDOdCK7wCQyKNqnwLyJFOepZ+DVRJZt0HmVr0cAAP7r9WIT3IjpG4/yeedkG8k7jAO9WcVPHt9iFRJOAbDCAGW4RovdGT7+Gr+wsYUriFm0phaMMuGufAQbw6sX1imnnQqF88bqQgl2qn1EbG9vidf4mtb0BSAAzGMmYI/27SiixHXPK9O2mVwjzkTKPxIilFejDRIzol6zpsQaoO61i3FIuO7QOsAjh8hp3G9/jwIuaRAEJiQipvqfgLo/ngAAAAA=);
+                  "
+                  src="assets/display/common-weather-info-1300.avif"
+                  srcset="
+                    assets/display/common-weather-info-1300.avif 1300w,
+                    assets/display/common-weather-info-2250.avif 2250w
+                  "
+                  sizes="1160px"
                   alt="Common weather info competitor analysis"
                   width="3306"
                   height="2204"
@@ -275,7 +316,16 @@
                 href="assets/images/user-personas.png"
                 aria-label="Enlarge image — User personas"
                 ><img
-                  src="assets/images/user-personas.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRv4AAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSEAAAAABX6AmANAET0xyLphLiYjI/VukkyEUBQALzX0fERZBJBFEEEUEIW0BvCL6PwEGSNxBwxsX0OMmqk/BOCxg3A8DVlA4IJgAAACQBACdASosAB0APwFysFIrJqSiqqgBYCAJZwDQkBHzEAMKQHCa+vk38+g8NgAA/tXr2oJgX9D9CtYOoQUFsZaK2cSpXWu1URvy/SLAjK1wmVaODTayP43qsivjkfsZqUmJhQ8zIJE9x/eYEGRmyvkoOjKDs9bFY9EcaGwevTzLvYGUb2wPEQ+TRzh0dBR4ATdi/TQ2LwAAAA==);
+                  "
+                  src="assets/display/user-personas-1300.avif"
+                  srcset="
+                    assets/display/user-personas-1300.avif 1300w,
+                    assets/display/user-personas-2250.avif 2250w
+                  "
+                  sizes="1160px"
                   alt="User personas"
                   width="3306"
                   height="2204"
@@ -317,7 +367,13 @@
             <div class="stage detailshot research-board">
               <a class="zoom" href="assets/images/cjm.png" aria-label="Enlarge image — Customer Journey Maps"
                 ><img
-                  src="assets/images/cjm.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRkABAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSCgAAAABH6AgbQPGv+P92YiI+GGYCZgESEZ4qrnXN6L/ExDdEzWofm9Q0YABVlA4IPIAAAAQBgCdASosAB0APwFssE+rJiSiJW5hYCAJZACBwpABosPtT8I497W6mLqa7owPTeyBjrFN7of3sAAA/vPIjPbgKsV0PbYujmmVR18KwUwlu+etAGr281OjOLdK7XPjICXPYn2lVPJLKefqFH+25VHy771kqQCACr0L017ZwKwTXdoDu+yZY34sFZnFXsBJuPUSLckOTp/0bhQcOZvUk2if1Jz5CiXMlFt06oQQ6dxnCQL5VjrSvKtaJeyA2ZAWJNRf2KhkUeWsotBpai5QujDakItGX14w4RIOua2UiCQU9cgO0O7mnFbrS9UZzpFcKrQAAA==);
+                  "
+                  src="assets/display/cjm-1300.webp"
+                  srcset="assets/display/cjm-1300.webp 1300w, assets/display/cjm-2250.webp 2250w"
+                  sizes="1160px"
                   alt="Customer Journey Maps"
                   width="3306"
                   height="2204"
@@ -348,7 +404,16 @@
             <div class="stage detailshot">
               <a class="zoom" href="assets/images/job-stories.png" aria-label="Enlarge image — Job stories"
                 ><img
-                  src="assets/images/job-stories.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSCgAAAABH6AgbQPGv+P92YiI+GGYCZgESEZ4qrnXN6L/ExDdEzWofm9Q0YABVlA4IIIAAABQBQCdASosAB0APvloqU6qpiOiMAqpUB8JZwAAW+qluhZD6t2tpGCRsEHnktv81qqPiAAA/u+1qfGPmK2WMr0uLA09TuKWz0Tii/PJ8Dw9DtP8hpoVXwI36ST17Dr0kPK20qCflWbDzsE6LwR9eo6RiVKaa20JZpZDKQLZN3MXQgAA);
+                  "
+                  src="assets/display/job-stories-1300.webp"
+                  srcset="
+                    assets/display/job-stories-1300.webp 1300w,
+                    assets/display/job-stories-2250.webp 2250w
+                  "
+                  sizes="1160px"
                   alt="Job stories"
                   width="3306"
                   height="2204"
@@ -416,7 +481,16 @@
                 aria-label="Open original hypothesis 1"
                 aria-describedby="hypothesis-1"
                 ><img
-                  src="assets/images/hypothesis-no1.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRsYAAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSC0AAAABH6CmbQOGP9986aAREfEjzLSR8m8BDL04pGGNW1kj+j8BrXtFDaLfG0S0wAAAVlA4IHIAAAAwBQCdASosAB0APwF4slOrJySiqrgIAWAgCWcAAB7+WMTy3splD2OH4xeTz3RilObeqAD+8ECkbD9+HbLHlqM83phLxqtIFblnmUHSBKM2Y/AauYxj9jWD5sRgjfPb0YoDFSvN/C4aRWU2vtaTRAwggAA=);
+                  "
+                  src="assets/display/hypothesis-no1-900.webp"
+                  srcset="
+                    assets/display/hypothesis-no1-900.webp   900w,
+                    assets/display/hypothesis-no1-1424.webp 1424w
+                  "
+                  sizes="min(64vw,820px)"
                   alt="Hypothesis №1"
                   width="1424"
                   height="948"
@@ -440,7 +514,16 @@
                 aria-label="Open original hypothesis 2"
                 aria-describedby="hypothesis-2"
                 ><img
-                  src="assets/images/hypothesis-no2.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRsoAAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSC0AAAABH6CmbQOGP9986aAREfEjzLSR8m8BDL04pGGNW1kj+j8BrXtFDaLfG0S0wAAAVlA4IHYAAAAwBQCdASosAB0APwF6slOrJ6SiqrgIAWAgCWcAAB8ztUmGbDvWKuXDqFotpkE3eSDqIAD+8ECkbDNco+xKccWjVXR7bEzPHtN9UxjVi6ziUncOOhndESgZwzNidqqH77S0itCJDgWGmTD8+O7TdN1zvtYQ2MAA);
+                  "
+                  src="assets/display/hypothesis-no2-900.webp"
+                  srcset="
+                    assets/display/hypothesis-no2-900.webp   900w,
+                    assets/display/hypothesis-no2-1424.webp 1424w
+                  "
+                  sizes="min(64vw,820px)"
                   alt="Hypothesis №2"
                   width="1424"
                   height="948"
@@ -463,7 +546,16 @@
                 aria-label="Open original hypothesis 3"
                 aria-describedby="hypothesis-3"
                 ><img
-                  src="assets/images/hypothesis-no3.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSC0AAAABH6CmbQOGP9986aAREfEjzLSR8m8BDL04pGGNW1kj+j8BrXtFDaLfG0S0wAAAVlA4IHAAAABwBQCdASosAB0APwF6slMrKCSiqrgIAWAgCWcAAB8ztUmGa5jjOhye7EtdU74YC3Vx53kAAP7wQKRsM1yj7EpxxaNVdHtsTM8e031TGNWLx5xQpVj6/kOYsVmzUzgy421nMvnVLkT9JBm1FPdmQAAA);
+                  "
+                  src="assets/display/hypothesis-no3-900.webp"
+                  srcset="
+                    assets/display/hypothesis-no3-900.webp   900w,
+                    assets/display/hypothesis-no3-1424.webp 1424w
+                  "
+                  sizes="min(64vw,820px)"
                   alt="Hypothesis №3"
                   width="1424"
                   height="948"
@@ -487,7 +579,16 @@
                 aria-label="Open original hypothesis 4"
                 aria-describedby="hypothesis-4"
                 ><img
-                  src="assets/images/hypothesis-no4.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRsYAAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSC0AAAABH6CmbQOGP9986aAREfEjzLSR8m8BDL04pGGNW1kj+j8BrXtFDaLfG0S0wAAAVlA4IHIAAACQBQCdASosAB0APwF6slMrKCSiqrgIAWAgCWcAAB8ztCjHW4uC6sAJyhxoX2hZzpo428TAAAD+8DhDYzaJpaf7qN8KtbVLte0mezDUuMBjO7GvXoD4DVzF5mtg+cLn17n7Gh0cllsY+6jGo/cSJiAAAAA=);
+                  "
+                  src="assets/display/hypothesis-no4-900.webp"
+                  srcset="
+                    assets/display/hypothesis-no4-900.webp   900w,
+                    assets/display/hypothesis-no4-1424.webp 1424w
+                  "
+                  sizes="min(64vw,820px)"
                   alt="Hypothesis №4"
                   width="1424"
                   height="948"
@@ -509,7 +610,16 @@
                 aria-label="Open original hypothesis 5"
                 aria-describedby="hypothesis-5"
                 ><img
-                  src="assets/images/hypothesis-no5.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSC0AAAABH6CmbQOGP9986aAREfEjzLSR8m8BDL04pGGNW1kj+j8BrXtFDaLfG0S0wAAAVlA4IHAAAACQBQCdASosAB0APwF6slMrKCSiqrgIAWAgCWcAAB8ztUmGbD76g9N4j/IQzei9XDt71TemQAD+8ECkbDNco+xKccWjVXR7bEzPHtN9UxjVi62Kys12mqeybGFGDt4O2eFAEvAwKeh7DqvqVEPlAAAA);
+                  "
+                  src="assets/display/hypothesis-no5-900.webp"
+                  srcset="
+                    assets/display/hypothesis-no5-900.webp   900w,
+                    assets/display/hypothesis-no5-1424.webp 1424w
+                  "
+                  sizes="min(64vw,820px)"
                   alt="Hypothesis №5"
                   width="1424"
                   height="948"
@@ -549,7 +659,11 @@
                 href="assets/images/effort-matrix.png"
                 aria-label="Enlarge image — Impact / Effort Matrix"
                 ><img
-                  src="assets/images/effort-matrix.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRhYBAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSC0AAAABH6CmbQOGP9986aAREfEjzLSR8m8BDL04pGGNW1kj+j8BrXtFDaLfG0S0wAAAVlA4IMIAAAAwBgCdASosAB0APu1mqE6ppiQiNVgMATAdiWYAASEtq3wzzlxIUkkF+UxjJAQwywxF3xE6L+hD/WAAAP75kSGwPm22F0b8bQcu4PwTlqXhlbYE4uCNnrgI8A8Txy/Ts7YJuECOPSR6IXch5WfHQXR/1kIs96pCnsDkarOc3/xmDfGfRJMfTqTeLJder5jxpLv/F9Y+6hW1fOEcaYam8ka52d5Qwi43v9guMl/tGFNmaZmmWBja0dauOYgk45h4BagAAA==);
+                  "
+                  src="assets/display/effort-matrix-1424.webp"
                   alt="Impact / Effort Matrix"
                   width="1424"
                   height="948"
@@ -588,7 +702,16 @@
                 href="assets/images/general-weather-data.png"
                 aria-label="Enlarge image — General weather data flow and wireframes"
                 ><img
-                  src="assets/images/general-weather-data.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRroAAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSCgAAAABH6AgbQPGv+P92YiI+GGYCZgESEZ4qrnXN6L/ExDdEzWofm9Q0YABVlA4IGwAAABwBACdASosAB0APvFiqU6ppaQiMA1RMB4JZWj8ADnTJnwxuM+w+TWy9/BAoAD+7/TUF0ohM76uDYlJaFA6Kj0xW7/tt55/veX3MIZ5Ob2qZdUf8e9YWdQ8IFUgKx/4ztD36yKKincwiT84AAA=);
+                  "
+                  src="assets/display/general-weather-data-1300.avif"
+                  srcset="
+                    assets/display/general-weather-data-1300.avif 1300w,
+                    assets/display/general-weather-data-2250.avif 2250w
+                  "
+                  sizes="1160px"
                   alt="General weather data flow and wireframes"
                   width="3306"
                   height="2204"
@@ -626,7 +749,16 @@
                 href="assets/images/weather-data-for-drivers.png"
                 aria-label="Enlarge image — Weather data for drivers flow and wireframes"
                 ><img
-                  src="assets/images/weather-data-for-drivers.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRg4BAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSCgAAAABH6AgbQPGv+P92YiI+GGYCZgESEZ4qrnXN6L/ExDdEzWofm9Q0YABVlA4IMAAAACQBQCdASosAB0APvVkqU6qpaQiOrM4AVAeiWNkeVwMoxPYgkxHCJw2sNQlSOiVkW2xkU8AAAD+8QQSqcUrroHn0LEaBxSAcMwo8si3u8HuvMEr7mcIo6sv5CgunOsOfydcBn4YOlBQFqmkcL6vLQzDW8WLnaJNhGlK04KCkYHC/EWzjQYWENiGi4aCCagZ5ISIVyGVcC9oIwrClj1pK99ndTSw3TKySfMMZOosTPPO2BrJa3dosxP22m0AnGMAAAA=);
+                  "
+                  src="assets/display/weather-data-for-drivers-1300.webp"
+                  srcset="
+                    assets/display/weather-data-for-drivers-1300.webp 1300w,
+                    assets/display/weather-data-for-drivers-2250.webp 2250w
+                  "
+                  sizes="1160px"
                   alt="Weather data for drivers flow and wireframes"
                   width="3306"
                   height="2204"
@@ -667,14 +799,18 @@
             <div class="stage phones reels">
               <video
                 aria-label="Early local weather prototype"
-                controls
                 playsinline
                 muted
-                loop
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-describedby="playback"
+                style="--ratio: 0.488889"
                 preload="none"
                 width="528"
                 height="1080"
-                poster="assets/images/testing-flow-1.webp"
+                poster="data:image/webp;base64,UklGRhoCAABXRUJQVlA4IA4CAABQDACdASosAFoAPwFwrE+rJqQiLjYMyWAgCUAZqTwDSSXpSOG/UwkWX24pHGeVTFYFbiJFzpxynZYbAf77JQX6heOB23eBBDSEHczbBwuuPmX3WNgJmG3TN9dbG7NBXpXKRJMmzk3TAZDxQAD+6/z/bzMT7A721zelmH76i68Hu+qjbR1u2o89PUBKHRJomC7mgLP8ygvtVBlYFFIxwgyJtsgXJ1Y3mxo1kmXES5Ccx1kNf3yDFSy9vkA77cB/Gl2v1h4szaE+Qo5W8+Gd2keitD8y9PssUy/D/D4KznD8FDnwg1Sy8k0PRQx1o51jH3hlJSAIRRohixn8nSMHtMLQrXz2dkBX5vV+bbfKW+HZITxB/WZAVuJ9ID8K1GxWfbh96Jyq3SidF3eCr6kYDoWVDReP2WrSzKv2RadGhS0G7h+cma9qDPxx3fIQBsuw9hpHjaUY3J4CgtakOuVhMO8jlRC1iFN4HOmTPDZzcArNy3SvNIZQpNAVH3Li79g6oYIHkJcdmUBeywAP7DkMdmtVCHSdl/lgYv8SS0VhRIgRJoF21wmQ4am2Y0POOQuSzSV6kRKEJPaewQKGkgLjLzCQl3GFMAbAKHSCKy+IJCDQ+Myg6AqW2LJiU6gEU2Y/g768HDwlTJDEVfEfHtvwZ++JJzKKaMqYGNK+FTv/WjMgWiWRbo39uaprqXYYAAAA"
+                data-poster="assets/images/testing-flow-1.webp"
                 src="assets/videos/testing-flow-1.mp4"
               >
                 <a href="assets/videos/testing-flow-1.mp4"
@@ -682,14 +818,18 @@
                 ></video
               ><video
                 aria-label="Early route weather prototype"
-                controls
                 playsinline
                 muted
-                loop
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-describedby="playback"
+                style="--ratio: 0.488889"
                 preload="none"
                 width="528"
                 height="1080"
-                poster="assets/images/testing-flow-2.webp"
+                poster="data:image/webp;base64,UklGRmIDAABXRUJQVlA4IFYDAACQEACdASosAFoAPwFur1KrJaQipzgNIWAgCWgAyyRnyzXQbcDnqtNgbDDrldvLZ05zQ+8qYglfxrrcW61zqLQX1lUc/QmMkeEuf14gJskcFh6e1WqwovqFa/jWMARn+uV75zfeDTzhUGpQMQvhrl7M/pb15ygE1sbgNx4ihcUW/H3DHhR00qfSHeFuctAA/vkpUblZzS1rO0JZ2D2Xse6WWvd5y6veCEdPD8zpzceAHqGxVOT8GZdqytKD20uPMxvAMe2b4M7cBu8C8qP+O1CyFaRXDIComEQt/he6Pwg3jJuVHmhd0iKPLLwPmS1T9a6r4xX5zrtq7r8A3YLYh2Rka82t9f+be+a5n1fOP1ppbHRp3i8EAHd5B6i+SN7INAh/bIQbEk+0dLTW9LQ9L6eIkMa4uja4vpfATWw6VF5iuBwLILK8KJUkvDsro1d//BHseLHWekLfv65TFyXvpYMzDX4Sc111TGnoirVcbMDcgwE34KkLigFiDV2CVrqNE5vbh3w+sIALAfdA9AWxk3t/IwEyxcceUKhCdaYXc+dalmbVc50rwkEMDojzUy6kD5jdUhvWzd1xMcmv58Mcu/BWZmyro3lWpfBY3icDjhvCsXa+2IMVirKuiHituUSjvBS8LYRra7ig54y/LOExMYuAe0N6a+148jesQf+XJRiP1/ZWu8EvNSPfn3t+5/ITEY3p0fjX3hRHa9K78IqfxZTh+5PM/I4Xe5b0cFZKpLMUvILGupCq9MKxoEqGCO4f+xETtPnwqj4Z0URlnxw5icfpHpHRuIZUXxJtosL7UzzmxKUQiimNLSUFznLU172eQGgMd30N5L1SYX0BNIoNMSjh5K5RrWn4GLG97P+qIU+ULdYRjVOQYZSmbw54FisTVDLUlMOE4x5vMUr91Qs9JT0HFanTgsQq9t4Mp+A8hKApjU4SzQTsitrpkrR61efm6+qb+MZG916CGYeBD6OiNqXVUIxYdr8+HU3ficw9fdwpGXtJNr6Nam7ceUjggBGD2mDxOM2pTsEUf0+ZE1Yhcg1yneGE76UdkwIdHtQqOawUNUZi5wfzbOVsRl3sSmCtT9pZ/nNwskFbTyiQi9ihmOMcjY7vFfZIiml6ga9RpmE4F5CM0MgAAA=="
+                data-poster="assets/images/testing-flow-2.webp"
                 src="assets/videos/testing-flow-2.mp4"
               >
                 <a href="assets/videos/testing-flow-2.mp4">Play video — Early route weather prototype</a>
@@ -724,7 +864,11 @@
                 href="assets/images/improvements.png"
                 aria-label="Enlarge image — Improvements and final UI"
                 ><img
-                  src="assets/images/improvements.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRiABAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSC0AAAABH6CmbQOGP9986aAREfEjzLSR8m8BDL04pGGNW1kj+j8BrXtFDaLfG0S0wAAAVlA4IMwAAACwBgCdASosAB0APv1mrk6rJSSiMBVdUWAfiWIAvXlyhBK/MokuSu5p8SiTauDRU6u4Ne55QR49ybRNwWuAAAD+8jvRjoWAYrDnpbHzt8deVDchZyetwLe0YY56VgqBhATi4BchA8waeMzzi+FicokSgSkNlC2lngMtkbYoMX3yEjKpRo3i+y8kU0jvk7qK6zFa2fF3uJT6NmjcxoXoniYKuVsSyGfGT/rpxIAMs8SJ75NZ/lBVMQCwZHpVIEdi0SIUVcBwOIyZSA0AAAA=);
+                  "
+                  src="assets/display/improvements-1424.avif"
                   alt="Improvements and final UI"
                   width="1424"
                   height="948"
@@ -761,14 +905,18 @@
             <div class="stage phones reels">
               <video
                 aria-label="Hourly precipitation moving across the map"
-                controls
                 playsinline
                 muted
-                loop
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-describedby="playback"
+                style="--ratio: 0.503704"
                 preload="none"
                 width="544"
                 height="1080"
-                poster="assets/images/final-weather-data-map.webp"
+                poster="data:image/webp;base64,UklGRgACAABXRUJQVlA4IPQBAACwCgCdASosAFcAPwF4s1SrJySjJzgJIWAgCWNlfGAEE8kAAIPL5P1N4qYcDiRpIkDlA01s0eBol/1koS2l7z7PvmNmHu2jIzEYHrKfrQLC6ScncVzdKV7iNjZtzkgAAP7r/eTZ33rTG3VbwHiXiAjdfeP4ecIOC1AekTdvm0zR7nvpqQg6+j2splqIelPQmNTuRefNf1hz4w06+KCv5FVrKo914tb+IzappGaXO+46for44bix+d1Tptc15NCGnn0XQv1zwjFc7gBWp+RscuXDkwucF1tKmFOYVBfJ1Q6DdjQEYVGxgdjA7ovEUBbXsH/xbNLMAWVtUsAZDQo9UIi8Az7/ShJGcczp5oTWUEbNDyGWxFiTY2JldXRe7fuU/GwyC3jzgF/7mNujgUr/QOFWYsBRIDCTVe/JkzbOda2C8GfceqDT8GIyBmP6bEgdIbV9JJvWspKlmx+OSTf2fsEXibTle/xpc+2+XJ80F378dxNo9gR48M6ScbIBeWkl34nM344ukBFvMArBAWiZWtGE9GUNCdWG8O+Zc6LsLREXwgQK8b2H7xcMAKpy6PcvTg2k6gNu5JsJhrXzm/aVl3ZoyWE+iSWSY0RP+rXcil75VQmblwx9z2Zwq/pKE7w4MOXc79uM21qVDsxgmmMFoB+3HIAAAA=="
+                data-poster="assets/images/final-weather-data-map.webp"
                 src="assets/videos/final-weather-data-map.mp4"
               >
                 <a href="assets/videos/final-weather-data-map.mp4"
@@ -776,14 +924,18 @@
                 ></video
               ><video
                 aria-label="Detailed weather readings linked to the selected hour"
-                controls
                 playsinline
                 muted
-                loop
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-describedby="playback"
+                style="--ratio: 0.503704"
                 preload="none"
                 width="544"
                 height="1080"
-                poster="assets/images/final-weather-data-opened.webp"
+                poster="data:image/webp;base64,UklGRvQBAABXRUJQVlA4IOgBAABQCwCdASosAFcAPwForU+rJaQiMBOdUWAgCWcADq0WbzGgfFp8EzNTdx7Gld8q6U9R3s2iOpxfQsES/qjFL1MSQgRIkHY9PNj1pNDra37FEQUC1sLzewM66Xa1e3fQ9YbSpQAA/uv95Nneq9wGPf2ijiv/vobCrkp8qCZB5lnHV+2s/4DXCX3jnZgBs4/YsxCNKC2DT2DlfQEmmrTa9szq3Vfsr4Dntpq/PJCD2eIZqHr/m5h97hkRr5LAu2wB3bOkT9woWIEzAJXeh6XoO72+lUYazYmOwOt0005THeqWByku7rVMseqDVBMz19sMyvW8B+wkuQxpgk4/w42cd5bxhhG1nYY9ta9CDkbuyE0sScqzvm5Az3keAXnSo1XIDc8Cnsg6ieiczQ9bFtK5D2PN6PyBqX3TW83h5Ueb7x6jOaWmtfl+c9xTuaHDJm5RjCWD6ECRvczT4U3XKjHAxju71lawxufGm2iF7BAXt6s64/JQpazMPaNOnt6AfUF4hOVoYOR4Zzt8jT9XXoAlS5Er8TyKUYSL66bHoKX7vfJoX1+4w4TzX+W91x4ytyIrzO0w4ix+do79jcS8JTTX1PR+Emcq/s8mQvSWWD4JaXMVbcM8PDgdViqC1I1g2GPcBb/TSDlSYAAAAA=="
+                data-poster="assets/images/final-weather-data-opened.webp"
                 src="assets/videos/final-weather-data-opened.mp4"
               >
                 <a href="assets/videos/final-weather-data-opened.mp4"
@@ -791,14 +943,18 @@
                 ></video
               ><video
                 aria-label="Opening the ten-day forecast"
-                controls
                 playsinline
                 muted
-                loop
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-describedby="playback"
+                style="--ratio: 0.503704"
                 preload="none"
                 width="544"
                 height="1080"
-                poster="assets/images/final-10-day-forecast.webp"
+                poster="data:image/webp;base64,UklGRsABAABXRUJQVlA4ILQBAAAwDACdASosAFcAPwFwrFIrJiOiqrVdUWAgCWkRQABLkvUj8+GgabBL3AMnFsJMwTR94K/kuRsKMx5L9zOAC2a338XyJjioNp2vmqlLYVyxSu+9i0wJ87VkemO5VswKg2yUl4HWkc5mF3lkAP7r/eTZ3oD6ycO8B4IPr3l0HPQKMvye8BSjyt4JybC8K2kDND6NGez7dKEoB3LEMQuTFAy/6WjJWXWu4FqFItiByjQaVn8CaRf5zDTNM+xhomRPl+Dm8i/aN5Co8yjF47AevJI0+ZBL9GE6DTde44vMyqtbxgT4oOdYt0xUylwF0i/kEfVYbnYm4zI4Kpf7KKDaAMlM6jvd5bzIMB8BKSu/5EDFY0EDZ8P1Ctua2rsqw4KOG/aKi/P2Q79rWhU0qC0Oqi2gv7mUUkz/z4nGYioyD34n8mm+aIq8GTIJZc5/49XcF2ek72BQcqF6Gv4rTUjfLosxJjmUe8+nXxBPpPsXvSrbwvwz/7mxMLiPJuAD5kg04oJOO2gy4vPeWpSN3WFQD0q/OJG6x2cG52E937GdNmqrRZdnvhQIJmeTA+S48GW4swE5QAAA"
+                data-poster="assets/images/final-10-day-forecast.webp"
                 src="assets/videos/final-10-day-forecast.mp4"
               >
                 <a href="assets/videos/final-10-day-forecast.mp4"
@@ -832,14 +988,18 @@
             <div class="stage phones reels">
               <video
                 aria-label="Seeing a weather warning when choosing a route"
-                controls
                 playsinline
                 muted
-                loop
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-describedby="playback"
+                style="--ratio: 0.503704"
                 preload="none"
                 width="544"
                 height="1080"
-                poster="assets/images/route-weather-alarm.webp"
+                poster="data:image/webp;base64,UklGRiQDAABXRUJQVlA4IBgDAACQDwCdASosAFcAPwF2rlKrJyQiqPZsSWAgCWwAyBRByjlrdt3dju8+vqQyAuOTPlajewaeWNCoUc5q+txx37jc9NhchIHqLeKzb/yhgFBkVo/v2NYOMO61y/qF5BbxOkooz7kAKHUYvHnCTRmvgKjozZvrUozTjlmdreCPNS6hwg0e53gAAP7um1vU2jG+EsPv1EmTa2pdKopzgNX2u/aD26cLAS1Lf5ZJjZa7o4yVp4QusM6c9rmBTEyZKFWNn9GpD0RYzmznl684MCYIxvRnR2OUOxFqcTesvrg+ctJTESrEF7/d10Q3QKnqMeglzv6oqRU77rQVTskWi2UyfVXJMmjJThUm+DOJlwJ+yVJE8/AbJPvW65KKPBwpqp6i5DBTFhAhoYrrrqJn5ozs2BfAyDWOp/9YJMIC4Z4z/WgBxJFZqGeW9T+14H2ir+G/k2fPdacUK6I8gCq9v9zMIei9BwDQMYvsl2siikkUUkpLB9le2S5wP510A8irXzzA3q0LKDlJButB7Gel+X3XkJeYwRcOJ1Zf1jbdLsKbMD0QBLZbhqD13cT2jyjOpXy3/7FyZo86+hh68wOoA89ulouYbRppWs64goWSz4+sMpdMNHbqQJ8I2z2a3hC22IGvy11gKMnvEpGDTzSfSPf1vaxyCVQvWMVaZEP+1l5Fd3EXtSJ0/8eIanwN0L1G/816qQMFYAc6fEN/0yfhfz2pdMWXoA1XXKlLQl+0bysGc9UOH1bgFYmizEMG6u8vpkCNB/cbj5V8jnaesHzYqi8qZbXoMdIzbr0KMepwwwrLT5E8uNEdySSE7MjiUSim6pY/XmsTuI/tDcQaElBf6Ebfv8PvJfmkdncZVNITSpOGsj6Qcv5LNw4utPbYeLoDxx/ZDRGna0GeeOb5T/CQUhqiZF36D+fgH/f36MF+NmRUZPierAiSGnZwfSdTUNuNqXa04IcGfGdo5xNe2jhI1lee7QGLHwElcha+uZ5xVHNHnYuaowGn+xOsM8vsDzztxXHtw/FSWoH7zXia5O8fnXBHhY/AfRBtg0xqqAA="
+                data-poster="assets/images/route-weather-alarm.webp"
                 src="assets/videos/route-weather-alarm.mp4"
               >
                 <a href="assets/videos/route-weather-alarm.mp4"
@@ -847,14 +1007,18 @@
                 ></video
               ><video
                 aria-label="Comparing departure times"
-                controls
                 playsinline
                 muted
-                loop
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-describedby="playback"
+                style="--ratio: 0.503704"
                 preload="none"
                 width="544"
                 height="1080"
-                poster="assets/images/route-weather-time-chips.webp"
+                poster="data:image/webp;base64,UklGRhgDAABXRUJQVlA4IAwDAADQDgCdASosAFcAPwFysFIrJqSipzgMkWAgCWQAzV0VZpyfixnxapGXq9O9txwn5zjG2gOH307CfWFquaal8mr9nWZc4NegJpBe6971NsNGp7LsVLo/s3uJwOihZXdnM8r0SgYqb9p7cwdKc+cLu+EfAeV5EGKcq/17VrEAXRMAAP70MwiGJ6Z5W68XUt8SjPqEQicuoGneeJqYQP4ukeBNg+er2n8OaWv8f0w0NpbsZlYdcuVfDtXq8c70ARPLHgPgFGg/zAwg2PN+a3Z3QHNRsNIxzjNQCxUX5pdwvzaRSnzDI5L91AeDfDo32UJa1q6hC1p8xqq1LOz356U6I88qvNjRx5BEpUMyT5w8aL9bAXcabLX2AsoRPvNt2EkfNhQeFBGAdYIe56H/cSOAV29vf+s8gT8TAGRkjHIuid3n0BmTXrJxIjOmYpvzMjz5gellJX/u7N1neXE6xIn2KopMy3D04lwmUVqEG4kc4k/u+TDVHC4Syoxu4KE76y7ZfMi7mu2jlWQ7NMxTzBq77/0SBbHwzrE+JT4TKhW9s4GfdABk8l4yx8u3P9YkGin27xiYAlVBm1eWCdsvkiANhACyAHGrOXYGYp2+3EnMmQMwNGdqQPlFIQ44IdcIVmQR9R1Ld+b7T52c2BZntuVzMvaWWp3f/2unHq4jvC9mwG+dQaIJldYzTHGQtDDMgG81E4blozrwoEesMp0FgdVBLYL8cAYrArNp7E3iU46HM1e1YYHXbAiTZ+9yvxzvSW181npVDXC8L4YJAr65QPW7DHsVRkmkaI4jxXnVnNaRzA/qVOn904JD1vYVhWJA8oO6GBDlWZz0AX5xNQ1+pfWZpad4LNOV2saXAi/X0irUlSAcXUUzDXjYmrdbEP0ZNuJhv8Eq1jNRejQpXRC9f/3ZFXbNGAecp0K+QJD/sYI/7zJPNDbezjkBiJHAoHYhXehE8ZinepXFL3cN1xoD85diwe1oJEL7yhN2GjOZUYIgGPJgviCyHITs1NemHytNWgC0Rfxluy3M1uP4EAAAAAA="
+                data-poster="assets/images/route-weather-time-chips.webp"
                 src="assets/videos/route-weather-time-chips.mp4"
               >
                 <a href="assets/videos/route-weather-time-chips.mp4"
@@ -862,14 +1026,18 @@
                 ></video
               ><video
                 aria-label="Checking weather at individual points along the route"
-                controls
                 playsinline
                 muted
-                loop
+                tabindex="0"
+                role="button"
+                aria-pressed="false"
+                aria-describedby="playback"
+                style="--ratio: 0.503704"
                 preload="none"
                 width="544"
                 height="1080"
-                poster="assets/images/route-weather-on-the-route.webp"
+                poster="data:image/webp;base64,UklGRp4CAABXRUJQVlA4IJICAABQDwCdASosAFcAPv1mrE6rJSQiM5LtsWAfiWYAzFCJBznAbcTn/9MAbKFovcLdoJh3E0M6lceD3BFkH9OT2QdKw04WJQ4a07zmjj8FyCct1ar49H4j9K4cvptjLLKqEI9u6yWAJJOTfudY4VdJ4o9o0vZr01o1fZ8Uez8sD6Qp8tER8AD+6/inwy6+pU1ftFGlFe6eXOnyptBXXhJRXCzeOr9v3qfHn3pKYRMdZceCEXMdDjAliGO7Q+Cavq8dw5rGUHm2y1PcGmPCGm2dWgjI5LV30+AZy9EgAhcYsAevBovBYtEIpr/O+db83ZRsa5Rrdekp+syoiYUqxIPsiRmSNPmOhNby9n+KyR+CgsFk+DpTLYjyWfJ4bkfMZj7YgP869P2EDNQv9NvjvYxw9sRsKIFOW47ZMsUrVJolDLHZYs6Uqw2EjF1+lObpmMHmBESw3axZ70Z7Q/hrL4GeeOGezeEUJiYB921AFsEIbHkFuANVy0tDhI0dXmbTqRHbV9R2Cy0YbP96T9UTAJZDGc+PmLtCwaMRj0kqcqrFkOpuAgjQueiV4s4IHoXdaidayXvYZ3UWT4Se8PuXFk5ApVwnomae9E+a5MQaljJWonlWwKbvd//A90Dkcg320bb9oSZuReytOT06xXoglmKNUTdlQaMJD892sAKtw7OoNNTBF+l6ifju1uQSrdS62dJd4quXDeOCK0xV4PcrKUb6iUli6BoeU6uO7y4Zn1XVcH70kBDOmv1NiSZP5zZSpedLHD4NzimOqXdZbYgUdFOaCaurD/p/MRaD8BxoFXihGqEYVFZE4DJa65ZP9gLyftcIHr43+9mpfr6+F1DSuRS7dCND1qkm3+aWCjwTN2aXYCCUgAAA"
+                data-poster="assets/images/route-weather-on-the-route.webp"
                 src="assets/videos/route-weather-on-the-route.mp4"
               >
                 <a href="assets/videos/route-weather-on-the-route.mp4"
@@ -898,7 +1066,11 @@
                 href="assets/images/screen-13.png"
                 aria-label="Enlarge image — Weather alert while driving screen"
                 ><img
-                  src="assets/images/screen-13.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRsACAABXRUJQVlA4ILQCAACwDgCdASosAFcAPwFyr1MrJiOiqrK8AWAgCWIA0MHmKXHh0xx158tLT9tRgTdoOu/7IGONhmoWmKtf2DyfnqGB7/Q5H6QNQrbmTD+OfVYDr7Pe8FyCuogkCfm8ivsQFiBB+wihSdK9pQayx7GyiBIdI//vUXzzHmNnM2L2OAAA/uv9zD4ZLQLpS7tVFZoAWBNpmfSiSFCIyvLWiyeJyp1OncVIORhUOQkNjlVXrkjNYPNusoNsCSLky/0rdVYHk3lMIK5Aq04TeTAe+iXdLrLpECsDVLhYZ6R6gDlXs4N5Pyh3HdPuWc7oilvif/8F32wfWPPUu3ux9sV4oNxSlXZLaVJ4IG6pZT6tBTgQmnvxKTZu0ONbq1UlCe3hfxqEDtQWibXkzB7/MYuEjp+tA53S6+eozdaGDD0sAYCAhqJ8U8c5GQbrKDbaQ6/Gv8sxKQ+rLGSYXA9SfhchWMv94Mj0EaagZKWWJsAgQ1jZ+ATrhcswfBh+DG6M955f7SvxZxkfwcYu88kUkUFgKe+diqw0Do/uMY7iySVwxNqxV+W6BgjVTGygZSL+26leu042p4q4Dzd/a2MM0LYQX2r0PgQUPZ3EKpezvXdeKK4gG3STKD5fYX7HUUdlrFQ3Owc4NMFrx95R7gpAp4NJfceSLhJFXpqWDCttkYoxQ1ZnS3Evkm+H0tOzQU4l1iexbciJJIWgG9RVrv43p0h5OQpXlvA3YspVzBeGWJbg7cqDu+w7iVoVCSH+m1MOHbqDwiBvYAhnk8kQT9GD9xPC750nZxTjvOxcdm2TuQtzRnN02BBNYLoFsJ40tPbWfwEgp25lXP7GdRaitG1YxOoSHzdlKDePJD7SQx1xr6xZmHY5RbqlG00R8AutOjSC2eS7iiVEoOyDugyWA4AM5cWJqwKkv7tKN8UAAA==);
+                  "
+                  src="assets/display/screen-13-439.avif"
                   alt="Weather alert while driving screen"
                   width="439"
                   height="870"
@@ -909,7 +1081,11 @@
                 href="assets/images/route-2.png"
                 aria-label="Enlarge image — Route weather alert screen"
                 ><img
-                  src="assets/images/route-2.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRtQCAABXRUJQVlA4IMgCAACQDgCdASosAFcAPwFurFArJqQirjYMAWAgCWIAzbPWUOxAJDe6AuSL6GmwamBwT63vf0uMRdOyiNy8rOeEA462xCM3U0/wwlrpFnmXp2F5qRxOu0mZ3vcXzjsVsVPEQWXfx6rN6C+r/0Qk2gHkwV6a6EVq1mdbS2HiR14mAAD+6/z/bzMQQwangPXnsiXYyVWcpz7Wm32zSf9Goz7loLPHTXbCCO9z8IqDUoFLFVvV7LhF5IDjpRhDin2OTSxXT1MIrxuj/LFvmF8XpsDFN9IW9sX7aEaj1rRxLzk11qSYX+bX95WY8zmPkMUt4+VyuV5PS22jL2j7gDO/KqwRbM52fu7h3xM+oDbnZBL9VNx4VKirj1w3SxxKRBpKCKH03u+0fWDH2pRNHksrgVQ8td3ALocxrlQv6hdsR1t/fCBo4dEW5FtrlJa/tEy9cxpR3BRKTe3ITaOuLMKdQFB5lYxnJbbVeFdTIwmL4vcR6GXf23ErqlidH21+EcFS/VF8P9Jd/x8/U20AWYy2UB7AN351ahp81jaKu/Dhxe5LMncdKOR8cZe0A67rsEbVc4/i+Mhbzn9ZWcb9sTH5OlypneofUByM0bt+RRHKWrLrec6akAQbnKgUIwSJNMYhAIxISFPemSuy2+2gQyBuxM4cpNHQlaf3v2EyQZvphg2RhmQX9r9qhe+ldYcLsYXNfIRHkpDx/FmH5sS+qyrVLZbNXirIMvnhFsuQ5COf1uZiFWcvmYeeXpu+xOszoc9yRoAZhJk9e22YGnS6ef0aHWOur9y+lvIFvc24wD4px3p46ghqZn2/H7+XsL9rmI2/xREALzZwZ7CcB77zfEHMHNodznW/qoTfo/nY3Fbmn0hrs9OyW/yYdkpFfNZckHkAV7PFXKM3anQh7iPcAh5foYCiqrfF5eqUtlYMm05pLGjDe6jLE+qzSgSAAAAA);
+                  "
+                  src="assets/display/route-2-439.avif"
                   alt="Route weather alert screen"
                   width="439"
                   height="870"
@@ -944,7 +1120,13 @@
             <div class="stage detailshot research-board">
               <a class="zoom" href="assets/images/ui-kit.png" aria-label="Enlarge image — UI Kit"
                 ><img
-                  src="assets/images/ui-kit.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRuQAAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSCgAAAABH6AgbQPGv+P92YiI+GGYCZgESEZ4qrnXN6L/ExDdEzWofm9Q0YABVlA4IJYAAABwBACdASosAB0APuFipE6opiOiOrmYARAcCWdoTVz7EylVMJEs50W5adomQAD+8LtOb0CDKo+JFAShM6+q0rMGkzYeIblr1nG3BIQ/u288RwQV0MlasAE504nZ55GGQXasBrDwIgcxFJmSGzI9hrsCl8N5dvV+KtoyG6XxxemNcrHxfunlflaIFtq5kmE4GHXiCMP4AAA=);
+                  "
+                  src="assets/display/ui-kit-1300.webp"
+                  srcset="assets/display/ui-kit-1300.webp 1300w, assets/display/ui-kit-2250.webp 2250w"
+                  sizes="1160px"
                   alt="UI Kit"
                   width="3306"
                   height="2204"
@@ -980,7 +1162,16 @@
                 href="assets/images/specification.png"
                 aria-label="Enlarge image — Weather integration specification"
                 ><img
-                  src="assets/images/specification.png"
+                  decoding="async"
+                  style="
+                    --preview: url(data:image/webp;base64,UklGRsIAAABXRUJQVlA4WAoAAAAQAAAAKwAAHAAAQUxQSCgAAAABH6AgbQPGv+P92YiI+GGYCZgESEZ4qrnXN6L/ExDdEzWofm9Q0YABVlA4IHQAAAAwBACdASosAB0APvFop06ppqOiNVv4ATAeCUAZXgQr4roKKlFl/wSk4QAA/u/D8FnJ2TdII+deobjygqS0/IC+GL3keVXiZgEhOMQDtgqLdwnldgBSsMysIyBOFYcqsvrgqWEEq8r0f7D1q+GYXd29d0AAAA==);
+                  "
+                  src="assets/display/specification-1300.webp"
+                  srcset="
+                    assets/display/specification-1300.webp 1300w,
+                    assets/display/specification-2250.webp 2250w
+                  "
+                  sizes="1160px"
                   alt="Weather integration specification"
                   width="3306"
                   height="2204"
